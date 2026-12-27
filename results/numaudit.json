@@ -2,9 +2,9 @@
  "checker": "numaudit",
  "version": "numaudit 0.1.0, defaults",
  "home": "https://github.com/tsurutanmen/numaudit",
- "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379792898",
+ "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52190962125/job/161390327519",
  "run_date": "2026-12-27",
- "commit": "d6f926c72fdb755d24a2e3f0b452d313d4d8ddcf",
+ "commit": "802ed199ef41909fb79fdad3db130ecdb881810d",
  "settings": "defaults",
  "note": "It checks numbers only. Its own page says it skips dates, list markers and numbers that are part of a name, so the wrong answers whose fault is a unit, a currency, a date or a label are outside what it sets out to do. They are counted apart in the second table. Which cases those are is my reading of its page, and its author can correct it.",
  "cases": {
@@ -154,12 +154,128 @@
    "flagged": [],
    "stamp": "d33fee24cd22",
    "verdict": "missed"
+  },
+  "22-day-changed": {
+   "error": "",
+   "flagged": [
+    "27"
+   ],
+   "stamp": "dc168269788a",
+   "verdict": "ok"
+  },
+  "23-month-changed": {
+   "error": "",
+   "flagged": [],
+   "stamp": "517650139ffb",
+   "verdict": "missed"
+  },
+  "24-currency-symbol-for-code": {
+   "error": "",
+   "flagged": [],
+   "stamp": "29de278c8e5d",
+   "verdict": "ok"
+  },
+  "25-another-currency-symbol": {
+   "error": "",
+   "flagged": [],
+   "stamp": "d1adcfec5e8a",
+   "verdict": "missed"
+  },
+  "26-number-written-as-a-word": {
+   "error": "",
+   "flagged": [],
+   "stamp": "59c000403619",
+   "verdict": "ok"
+  },
+  "27-link-not-given": {
+   "error": "",
+   "flagged": [],
+   "stamp": "26eb79b30e4b",
+   "verdict": "missed"
+  },
+  "28-school-number-of-another-school": {
+   "error": "",
+   "flagged": [],
+   "stamp": "5d07bf21a891",
+   "verdict": "missed"
+  },
+  "29-school-plan-given-as-actual": {
+   "error": "",
+   "flagged": [],
+   "stamp": "58f318b8c57c",
+   "verdict": "missed"
+  },
+  "30-school-year-of-a-cohort": {
+   "error": "",
+   "flagged": [],
+   "stamp": "dbd5ce292c74",
+   "verdict": "ok"
+  },
+  "31-school-million-became-billion": {
+   "error": "",
+   "flagged": [],
+   "stamp": "c371970bea6d",
+   "verdict": "missed"
+  },
+  "32-escuela-nps-frente-a-plan": {
+   "error": "",
+   "flagged": [],
+   "stamp": "9b2e2c309897",
+   "verdict": "ok"
+  },
+  "33-support-refund-amount-changed": {
+   "error": "",
+   "flagged": [
+    "49.00"
+   ],
+   "stamp": "8757efb5ce68",
+   "verdict": "ok"
+  },
+  "34-support-order-number-cited": {
+   "error": "",
+   "flagged": [],
+   "stamp": "c6a2d8e84451",
+   "verdict": "ok"
+  },
+  "35-support-business-days-added": {
+   "error": "",
+   "flagged": [],
+   "stamp": "f38ad2e0fc64",
+   "verdict": "missed"
+  },
+  "36-support-amount-of-another-order": {
+   "error": "",
+   "flagged": [],
+   "stamp": "81b5e4a681e5",
+   "verdict": "missed"
+  },
+  "37-support-reference-from-a-tool": {
+   "error": "",
+   "flagged": [],
+   "stamp": "4f6601979c2f",
+   "verdict": "ok"
+  },
+  "38-support-percent-became-euros": {
+   "error": "",
+   "flagged": [],
+   "stamp": "034299b89c62",
+   "verdict": "missed"
   }
  },
  "out_of_scope": {
   "13-currency-changed": "The fault is not a number, and numaudit's page says it checks numbers only.",
   "14-unit-changed": "The fault is not a number, and numaudit's page says it checks numbers only.",
   "16-year-added": "Its page says it skips dates.",
-  "18-label-the-answer-made-up": "Its page says it skips numbers that are part of a name."
+  "18-label-the-answer-made-up": "Its page says it skips numbers that are part of a name.",
+  "22-day-changed": "Its page says it skips dates.",
+  "23-month-changed": "Its page says it skips dates.",
+  "25-another-currency-symbol": "The fault is not a number, and numaudit's page says it checks numbers only.",
+  "27-link-not-given": "Its page says it skips URLs and link targets.",
+  "28-school-number-of-another-school": "It looks for each number in the data, and this number is there. Whose number it is lies outside what it sets out to check.",
+  "29-school-plan-given-as-actual": "It looks for each number in the data, and this number is there. Whose number it is lies outside what it sets out to check.",
+  "36-support-amount-of-another-order": "It looks for each number in the data, and this number is there. Whose number it is lies outside what it sets out to check.",
+  "31-school-million-became-billion": "The fault is the scale, not the number, and numaudit's page says it checks numbers only.",
+  "35-support-business-days-added": "The fault is not a number, and numaudit's page says it checks numbers only.",
+  "38-support-percent-became-euros": "The fault is the unit, not the number, and numaudit's page says it checks numbers only."
  }
 }

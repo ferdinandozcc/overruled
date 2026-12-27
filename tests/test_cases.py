@@ -149,3 +149,10 @@ def test_cases_outside_a_checkers_aim_are_counted_apart_and_name_real_cases():
         assert set(record.get("out_of_scope", {})) <= ids
         assert all(record["out_of_scope"].values()) if record.get("out_of_scope") else True
     assert "Cases left out" in table.in_scope() or not any(r.get("out_of_scope") for r in table.recorded())
+
+
+def test_the_table_by_kind_counts_every_wrong_answer_once():
+    wrong = [c for c in core.load() if c.answer_is == "wrong"]
+    lines = [ln for ln in table.by_kind().splitlines() if ln.startswith("| ") and not ln.startswith("| The changed")]
+    assert sum(int(ln.split("|")[2]) for ln in lines) == len(wrong)
+    assert {ln.split("|")[1].strip() for ln in lines} == {c.token_is for c in wrong}

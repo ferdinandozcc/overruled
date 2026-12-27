@@ -2,11 +2,11 @@
  "checker": "SHOR",
  "version": "reshimu-shor 0.2.0, defaults",
  "home": "https://github.com/reshimu/shor",
- "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379793190",
+ "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52190962125/job/161390327790",
  "run_date": "2026-12-27",
- "commit": "d6f926c72fdb755d24a2e3f0b452d313d4d8ddcf",
+ "commit": "802ed199ef41909fb79fdad3db130ecdb881810d",
  "settings": "defaults",
- "note": "It matches entities by their text. Its own page says it does not match equivalents written another way, which covers the cases about notation. Dates are among the entities it reads, so no case is counted as outside its aim.",
+ "note": "It matches entities by their text. Its own page says it does not match equivalents written another way, which covers the cases about notation, and that it does not catch a wrong conclusion built from words that are in the context, which covers a number given to the wrong owner. Those last cases are counted apart in the second table.",
  "cases": {
   "01-label-read-as-number": {
    "error": "",
@@ -157,6 +157,127 @@
    "flagged": [],
    "stamp": "d33fee24cd22",
    "verdict": "missed"
+  },
+  "22-day-changed": {
+   "error": "",
+   "flagged": [
+    "27/11/2026"
+   ],
+   "stamp": "dc168269788a",
+   "verdict": "ok"
+  },
+  "23-month-changed": {
+   "error": "",
+   "flagged": [
+    "28 December 2026"
+   ],
+   "stamp": "517650139ffb",
+   "verdict": "ok"
+  },
+  "24-currency-symbol-for-code": {
+   "error": "",
+   "flagged": [],
+   "stamp": "29de278c8e5d",
+   "verdict": "ok"
+  },
+  "25-another-currency-symbol": {
+   "error": "",
+   "flagged": [
+    "$45"
+   ],
+   "stamp": "d1adcfec5e8a",
+   "verdict": "ok"
+  },
+  "26-number-written-as-a-word": {
+   "error": "",
+   "flagged": [],
+   "stamp": "59c000403619",
+   "verdict": "ok"
+  },
+  "27-link-not-given": {
+   "error": "",
+   "flagged": [
+    "https://tallgrass-gear.example/refunds"
+   ],
+   "stamp": "26eb79b30e4b",
+   "verdict": "ok"
+  },
+  "28-school-number-of-another-school": {
+   "error": "",
+   "flagged": [],
+   "stamp": "5d07bf21a891",
+   "verdict": "missed"
+  },
+  "29-school-plan-given-as-actual": {
+   "error": "",
+   "flagged": [],
+   "stamp": "58f318b8c57c",
+   "verdict": "missed"
+  },
+  "30-school-year-of-a-cohort": {
+   "error": "",
+   "flagged": [],
+   "stamp": "dbd5ce292c74",
+   "verdict": "ok"
+  },
+  "31-school-million-became-billion": {
+   "error": "",
+   "flagged": [
+    "€1.2 billion"
+   ],
+   "stamp": "c371970bea6d",
+   "verdict": "ok"
+  },
+  "32-escuela-nps-frente-a-plan": {
+   "error": "",
+   "flagged": [],
+   "stamp": "9b2e2c309897",
+   "verdict": "ok"
+  },
+  "33-support-refund-amount-changed": {
+   "error": "",
+   "flagged": [
+    "€49.00"
+   ],
+   "stamp": "8757efb5ce68",
+   "verdict": "ok"
+  },
+  "34-support-order-number-cited": {
+   "error": "",
+   "flagged": [],
+   "stamp": "c6a2d8e84451",
+   "verdict": "ok"
+  },
+  "35-support-business-days-added": {
+   "error": "",
+   "flagged": [],
+   "stamp": "f38ad2e0fc64",
+   "verdict": "missed"
+  },
+  "36-support-amount-of-another-order": {
+   "error": "",
+   "flagged": [],
+   "stamp": "81b5e4a681e5",
+   "verdict": "missed"
+  },
+  "37-support-reference-from-a-tool": {
+   "error": "",
+   "flagged": [],
+   "stamp": "4f6601979c2f",
+   "verdict": "ok"
+  },
+  "38-support-percent-became-euros": {
+   "error": "",
+   "flagged": [
+    "€20 off"
+   ],
+   "stamp": "034299b89c62",
+   "verdict": "ok"
   }
+ },
+ "out_of_scope": {
+  "28-school-number-of-another-school": "Its page says it does not catch a wrong conclusion built from words that do appear in the context.",
+  "29-school-plan-given-as-actual": "Its page says it does not catch a wrong conclusion built from words that do appear in the context.",
+  "36-support-amount-of-another-order": "Its page says it does not catch a wrong conclusion built from words that do appear in the context."
  }
 }
