@@ -1,0 +1,15 @@
+[project]
+name = "overruled"
+version = "0.1.0"
+description = "Cases that tell a claim from a mark, to test a grounding check in both directions."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ferdinando Zanardi" }]
+
+[tool.ruff]
+line-length = 130
+extend-exclude = ["adapters/_typed_reader_source.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
