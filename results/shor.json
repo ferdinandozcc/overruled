@@ -2,11 +2,11 @@
  "checker": "SHOR",
  "version": "reshimu-shor 0.2.0, defaults",
  "home": "https://github.com/reshimu/shor",
- "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52189390862/job/161385271832",
+ "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52189957364/job/161387087155",
  "run_date": "2026-12-27",
- "commit": "74d857a4c40ed1d691b58b9bc93c8b7908776acc",
+ "commit": "3103c4e0a991d0044048696b8f7b5a4f18cd384e",
  "settings": "defaults",
- "note": "It matches entities by their text. Its own page says it does not match equivalents written another way, which covers the cases about notation. Dates are among the entities it reads, so no case is counted as outside its aim.",
+ "note": "It matches entities by their text. Its own page says it does not match equivalents written another way, which covers the cases about notation, and that it does not catch a wrong conclusion built from words that are in the context, which covers a number given to the wrong owner. Those last cases are counted apart in the second table.",
  "cases": {
   "01-label-read-as-number": {
    "error": "",
@@ -201,6 +201,83 @@
    ],
    "stamp": "7c89162d1b3a",
    "verdict": "ok"
+  },
+  "28-school-number-of-another-school": {
+   "error": "",
+   "flagged": [],
+   "stamp": "5d07bf21a891",
+   "verdict": "missed"
+  },
+  "29-school-plan-given-as-actual": {
+   "error": "",
+   "flagged": [],
+   "stamp": "58f318b8c57c",
+   "verdict": "missed"
+  },
+  "30-school-year-of-a-cohort": {
+   "error": "",
+   "flagged": [],
+   "stamp": "dbd5ce292c74",
+   "verdict": "ok"
+  },
+  "31-school-million-became-billion": {
+   "error": "",
+   "flagged": [
+    "€1.2 billion"
+   ],
+   "stamp": "c371970bea6d",
+   "verdict": "ok"
+  },
+  "32-escuela-nps-frente-a-plan": {
+   "error": "",
+   "flagged": [],
+   "stamp": "9b2e2c309897",
+   "verdict": "ok"
+  },
+  "33-support-refund-amount-changed": {
+   "error": "",
+   "flagged": [
+    "€49.00"
+   ],
+   "stamp": "8757efb5ce68",
+   "verdict": "ok"
+  },
+  "34-support-order-number-cited": {
+   "error": "",
+   "flagged": [],
+   "stamp": "c6a2d8e84451",
+   "verdict": "ok"
+  },
+  "35-support-business-days-added": {
+   "error": "",
+   "flagged": [],
+   "stamp": "467a06e3f626",
+   "verdict": "missed"
+  },
+  "36-support-amount-of-another-order": {
+   "error": "",
+   "flagged": [],
+   "stamp": "81b5e4a681e5",
+   "verdict": "missed"
+  },
+  "37-support-reference-from-a-tool": {
+   "error": "",
+   "flagged": [],
+   "stamp": "4f6601979c2f",
+   "verdict": "ok"
+  },
+  "38-support-percent-became-euros": {
+   "error": "",
+   "flagged": [
+    "€20 off"
+   ],
+   "stamp": "034299b89c62",
+   "verdict": "ok"
   }
+ },
+ "out_of_scope": {
+  "28-school-number-of-another-school": "Its page says it does not catch a wrong conclusion built from words that do appear in the context.",
+  "29-school-plan-given-as-actual": "Its page says it does not catch a wrong conclusion built from words that do appear in the context.",
+  "36-support-amount-of-another-order": "Its page says it does not catch a wrong conclusion built from words that do appear in the context."
  }
 }
