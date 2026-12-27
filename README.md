@@ -33,7 +33,7 @@ Listed and not run:
 - [factgate 0.3.0](https://github.com/NORTHTEKDevs/factgate). As far as its documentation shows, it expects a fact set declared for each document. These cases give a free source text and an answer, so running it would mean writing a fact set per case. It is left unscored so as not to misrepresent it, and no adapter exists for it. A pull request with one is welcome.
 <!-- table:end -->
 
-The first row is my own reader. On the cases it was changed for it does well, and on the ones it had not seen it flags nearly every right answer. So few cases prove nothing. They are why the list is public.
+The first row is my own reader. On the cases it was changed for it does well, and on the ones it had not seen it does much worse. The second table has the counts. So few cases prove nothing. They are why the list is public.
 
 ## Try it
 
