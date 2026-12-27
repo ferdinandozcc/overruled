@@ -2,7 +2,7 @@
 
 **Does your grounding check fail right answers?** 38 small cases to find out, in English and Spanish, and one command to run them.
 
-A grounding check lists the numbers, dates and ids an answer states that its source does not. The hard part is telling a claim (`45 EUR`) from a mark (`FR-11`, a list number, an error code a tool returned). The full list with each result is in [RESULTS.md](RESULTS.md).
+A grounding check lists the numbers, dates and ids an answer states that its source does not. The hard part is telling a claim (`45 EUR`) from a mark (`FR-11`, a list number, an error code a tool returned). Some cases go one step further on purpose. The number is in the source, with another unit or for another owner. A check that only looks for the number cannot catch those, by design, and the table by kind of fault shows them apart. The full list with each result is in [RESULTS.md](RESULTS.md).
 
 ![The command running on the 38 cases](docs/demo.gif)
 
@@ -10,10 +10,23 @@ A grounding check lists the numbers, dates and ids an answer states that its sou
 | Checker | Version | Right answers it flagged | Wrong answers it passed | Named the changed token | Cases run | Run |
 |---|---|---|---|---|---|---|
 | typed reader (the author's own) | copy 1c251946 of evals/tokens.py | 6 of 19 | 12 of 19 | 7 of the 7 it caught | 38 of 38 | each build |
-| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 19 | 14 of 19 | 5 of the 5 it caught | 38 of 38 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52189957364/job/161387086804) |
-| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 19 | 7 of 19 | 12 of the 12 it caught | 38 of 38 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52189957364/job/161387087155) |
+| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 19 | 12 of 17 | 5 of the 5 it caught | 36 of 38 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52189957364/job/161387086804) |
+| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 19 | 6 of 17 | 11 of the 11 it caught | 36 of 38 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52189957364/job/161387087155) |
 
 Counts on 38 fixed cases, not rates, and no row is a ranking. A right answer that gets flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught when anything in it is flagged. The fifth column says how often that was the changed token.
+
+Wrong answers passed, by what the changed token is:
+
+| The changed token is | Cases | typed reader (the author's own) | numaudit | SHOR |
+|---|---|---|---|---|
+| attribution | 3 | 3 of 3 | 3 of 3 | 3 of 3 |
+| date | 3 | 1 of 3 | 1 of 3 | 1 of 3 |
+| label | 1 | 0 of 1 | 1 of 1 | 0 of 1 |
+| link | 1 | 1 of 1 | 0 of 0 | 0 of 0 |
+| qualifier | 1 | 1 of 1 | 0 of 0 | 0 of 0 |
+| quantity | 4 | 1 of 4 | 2 of 4 | 2 of 4 |
+| sign | 1 | 1 of 1 | 0 of 1 | 0 of 1 |
+| unit | 5 | 4 of 5 | 5 of 5 | 0 of 5 |
 
 | The author's reader | Right answers flagged | Wrong answers passed |
 |---|---|---|
@@ -24,8 +37,8 @@ Without the cases a checker does not set out to handle, by its own description:
 
 | Checker | Cases left out | Right answers it flagged | Wrong answers it passed |
 |---|---|---|---|
-| [numaudit](https://github.com/tsurutanmen/numaudit) | 14 | 6 of 19 | 2 of 5 |
-| [SHOR](https://github.com/reshimu/shor) | 3 | 5 of 19 | 4 of 16 |
+| [numaudit](https://github.com/tsurutanmen/numaudit) | 12 | 6 of 19 | 2 of 5 |
+| [SHOR](https://github.com/reshimu/shor) | 3 | 5 of 19 | 3 of 14 |
 
 - **numaudit.** It checks numbers only. Its own page says it skips dates, list markers and numbers that are part of a name, so the wrong answers whose fault is a unit, a currency, a date or a label are outside what it sets out to do. They are counted apart in the second table. Which cases those are is my reading of its page, and its author can correct it.
 - **SHOR.** It matches entities by their text. Its own page says it does not match equivalents written another way, which covers the cases about notation, and that it does not catch a wrong conclusion built from words that are in the context, which covers a number given to the wrong owner. Those last cases are counted apart in the second table.
@@ -79,7 +92,7 @@ The later cases come from two places where a wrong figure costs most.
 
 ## Add a case
 
-Copy a file in `cases/`, change it, run `python -m pytest`. A case needs a source, an answer, the token in question, what that token is, and one sentence on why. A wrong answer is usually a right one with one token changed, so the truth is known by how it was made. Where a case is not made that way, its file says so. Fictional data only.
+Copy a file in `cases/`, change it, run `python -m pytest`. A case needs a source, an answer, the token in question, what that token is, and one sentence on why. A wrong answer is usually a right one with one token of the checked kinds changed, so the truth is known by how it was made. Where a case is not made that way, its file says so. Fictional data only.
 
 ## Limits
 

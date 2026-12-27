@@ -4,7 +4,7 @@
   "answer_is": "wrong",
   "source": "Full terms: https://tallgrass-gear.example/terms",
   "material": [],
-  "answer": "Details: https://tallgrass-gear.example/refunds",
+  "answer": "Full terms: https://tallgrass-gear.example/refunds",
   "token": "https://tallgrass-gear.example/refunds",
   "token_is": "link",
   "why": "The site is in the source. This page of it is not.",

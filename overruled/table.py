@@ -76,6 +76,23 @@ def in_scope() -> str:
                       "| Checker | Cases left out | Right answers it flagged | Wrong answers it passed |", "|---|---|---|---|", *rows])
 
 
+def by_kind() -> str:
+    """Wrong answers passed, by what the changed token is. It shows which faults a check that only looks for a
+    number can catch and which it cannot, by design."""
+    cols = [(name.split("]")[0].lstrip("["), results) for name, _, results, _, _ in entries()]
+    kinds = sorted({c.token_is for c in core.load() if c.answer_is == "wrong"})
+    rows = ["Wrong answers passed, by what the changed token is:", "",
+            "| The changed token is | Cases | " + " | ".join(n for n, _ in cols) + " |", "|---|---|" + "---|" * len(cols)]
+    for kind in kinds:
+        cells = []
+        for _, results in cols:
+            mine = [r for r in results if r.case.answer_is == "wrong" and r.case.token_is == kind]
+            cells.append(f"{sum(r.verdict == 'missed' for r in mine)} of {len(mine)}")
+        total = sum(c.answer_is == "wrong" and c.token_is == kind for c in core.load())
+        rows.append(f"| {kind} | {total} | " + " | ".join(cells) + " |")
+    return "\n".join(rows)
+
+
 def notes() -> str:
     return "\n".join(f"- **{r['checker']}.** {r['note']}" for r in recorded() if r.get("note"))
 
@@ -114,7 +131,7 @@ def per_case() -> str:
 
 
 def block() -> str:
-    parts = [summary(), legend(), fresh(), in_scope(), notes(), not_run()]
+    parts = [summary(), legend(), by_kind(), fresh(), in_scope(), notes(), not_run()]
     return START + "\n" + "\n\n".join(p for p in parts if p) + "\n" + END
 
 
@@ -122,7 +139,7 @@ def results_page() -> str:
     cases = core.load()
     parts = ["# Results\n\nBuilt by `python -m overruled table`. Do not edit by hand.",
              f"{len(cases)} cases, {sum(c.language == 'es' for c in cases)} of them in Spanish. All data is fictional.",
-             f"## By checker\n\n{summary()}", legend(), in_scope(), notes(), not_run(),
+             f"## By checker\n\n{summary()}", legend(), by_kind(), in_scope(), notes(), not_run(),
              f"## The author's reader, old cases and new ones\n\n{fresh()}", f"## Case by case\n\n{per_case()}"]
     return "\n\n".join(p for p in parts if p) + "\n"
 
