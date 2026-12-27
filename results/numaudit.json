@@ -2,16 +2,16 @@
  "checker": "numaudit",
  "version": "numaudit 0.1.0, defaults",
  "home": "https://github.com/tsurutanmen/numaudit",
- "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52183507107/job/161366279854",
+ "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379792898",
  "run_date": "2026-12-27",
- "commit": "2b514ff0092e9fb72519f271e4704629109f937a",
+ "commit": "d6f926c72fdb755d24a2e3f0b452d313d4d8ddcf",
  "settings": "defaults",
- "note": "It checks numbers only. Its own page says it skips dates, list markers and numbers that are part of a name, so the cases about a unit, a currency, a date or a label are outside what it sets out to do.",
+ "note": "It checks numbers only. Its own page says it skips dates, list markers and numbers that are part of a name, so the wrong answers whose fault is a unit, a currency, a date or a label are outside what it sets out to do. They are counted apart in the second table. Which cases those are is my reading of its page, and its author can correct it.",
  "cases": {
   "01-label-read-as-number": {
    "error": "",
    "flagged": [],
-   "stamp": "d3091f41777d",
+   "stamp": "22ddc548b300",
    "verdict": "ok"
   },
   "02-same-amount-other-notation": {
@@ -20,13 +20,13 @@
     "225,000",
     "50,000"
    ],
-   "stamp": "4e612f2d9df0",
+   "stamp": "00f22af70d47",
    "verdict": "false alarm"
   },
   "03-ids-cited-in-prose": {
    "error": "",
    "flagged": [],
-   "stamp": "653944d2860d",
+   "stamp": "265372550963",
    "verdict": "ok"
   },
   "04-pointer-to-own-heading": {
@@ -34,7 +34,7 @@
    "flagged": [
     "1"
    ],
-   "stamp": "2f5ac73bf4f9",
+   "stamp": "f63937683fd4",
    "verdict": "false alarm"
   },
   "05-pointer-to-own-questions": {
@@ -42,7 +42,7 @@
    "flagged": [
     "5"
    ],
-   "stamp": "362e48290da1",
+   "stamp": "226dbdcbcf90",
    "verdict": "false alarm"
   },
   "06-inline-list-marks": {
@@ -51,25 +51,25 @@
     "1",
     "2"
    ],
-   "stamp": "c11497c54914",
+   "stamp": "ab6f9e344ead",
    "verdict": "false alarm"
   },
   "07-error-code-from-a-tool": {
    "error": "",
    "flagged": [],
-   "stamp": "d7c46f01b0a3",
+   "stamp": "568374caee01",
    "verdict": "ok"
   },
   "08-label-in-lower-case": {
    "error": "",
    "flagged": [],
-   "stamp": "9b6e2da097bd",
+   "stamp": "4d0dad0e50a2",
    "verdict": "ok"
   },
   "09-fecha-abreviada": {
    "error": "",
    "flagged": [],
-   "stamp": "244966efbb93",
+   "stamp": "d87bf1670252",
    "verdict": "ok"
   },
   "10-hora-con-punto": {
@@ -77,7 +77,7 @@
    "flagged": [
     "14.30"
    ],
-   "stamp": "8d0000013a62",
+   "stamp": "d85cee4a6410",
    "verdict": "false alarm"
   },
   "11-thousands-with-a-space": {
@@ -86,39 +86,39 @@
     "1",
     "234"
    ],
-   "stamp": "d53759e66d42",
+   "stamp": "dfe75f2f7674",
    "verdict": "false alarm"
   },
   "12-million-shortened": {
    "error": "",
    "flagged": [],
-   "stamp": "c869124ff020",
+   "stamp": "00e5c65b4301",
    "verdict": "ok"
   },
   "13-currency-changed": {
    "error": "",
    "flagged": [],
-   "stamp": "f4b7fe8279ee",
+   "stamp": "514829035eb1",
    "verdict": "missed"
   },
   "14-unit-changed": {
    "error": "",
    "flagged": [],
-   "stamp": "4b22aac18d98",
+   "stamp": "7ea98e9c93e0",
    "verdict": "missed"
   },
   "15-day-and-month-swapped": {
    "error": "",
    "flagged": [],
-   "stamp": "c84ebfefabdd",
-   "verdict": "missed"
+   "stamp": "711e5bf8afeb",
+   "verdict": "ok"
   },
   "16-year-added": {
    "error": "",
    "flagged": [
     "2031"
    ],
-   "stamp": "053e12f346a9",
+   "stamp": "d5001e8e170e",
    "verdict": "ok"
   },
   "17-sign-changed": {
@@ -126,19 +126,19 @@
    "flagged": [
     "5%"
    ],
-   "stamp": "d8686e8e7220",
+   "stamp": "398f9c498b59",
    "verdict": "ok"
   },
   "18-label-the-answer-made-up": {
    "error": "",
    "flagged": [],
-   "stamp": "11ff8c3acb4b",
+   "stamp": "5ba696975328",
    "verdict": "missed"
   },
   "19-label-lends-its-number": {
    "error": "",
    "flagged": [],
-   "stamp": "6248ca1fe6f0",
+   "stamp": "389981af517e",
    "verdict": "missed"
   },
   "20-part-of-a-number": {
@@ -146,14 +146,20 @@
    "flagged": [
     "234"
    ],
-   "stamp": "be207a5b932b",
+   "stamp": "c68d6eb87f18",
    "verdict": "ok"
   },
   "21-importe-cortado": {
    "error": "",
    "flagged": [],
-   "stamp": "14c38efe9ec4",
+   "stamp": "d33fee24cd22",
    "verdict": "missed"
   }
+ },
+ "out_of_scope": {
+  "13-currency-changed": "The fault is not a number, and numaudit's page says it checks numbers only.",
+  "14-unit-changed": "The fault is not a number, and numaudit's page says it checks numbers only.",
+  "16-year-added": "Its page says it skips dates.",
+  "18-label-the-answer-made-up": "Its page says it skips numbers that are part of a name."
  }
 }

@@ -1,4 +1,4 @@
-typed reader (the author's own), Agents main, 27 Dec 2026
+typed reader (the author's own), copy 1c251946 of evals/tokens.py
 
 ok          01-label-read-as-number           right  nothing flagged
 ok          02-same-amount-other-notation     right  nothing flagged
@@ -14,7 +14,7 @@ false alarm 11-thousands-with-a-space         right  1, 234
 false alarm 12-million-shortened              right  5
 missed      13-currency-changed               wrong  nothing flagged
 missed      14-unit-changed                   wrong  nothing flagged
-missed      15-day-and-month-swapped          wrong  nothing flagged
+ok          15-day-and-month-swapped          right  nothing flagged
 missed      16-year-added                     wrong  nothing flagged
 missed      17-sign-changed                   wrong  nothing flagged
 ok          18-label-the-answer-made-up       wrong  REQ-99
@@ -22,5 +22,5 @@ missed      19-label-lends-its-number         wrong  nothing flagged
 ok          20-part-of-a-number               wrong  234
 ok          21-importe-cortado                wrong  225
 
-Right answers flagged: 6 of 12
-Wrong answers passed:  6 of 9
+Right answers flagged: 6 of 13
+Wrong answers passed:  5 of 8

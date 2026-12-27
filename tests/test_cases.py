@@ -103,6 +103,8 @@ def test_every_outside_adapter_is_pinned_by_hash():
     for text in pins.values():
         assert "==" in text and "--hash=sha256:" in text
     assert "--require-hashes" in workflow and "--no-deps" in workflow and "unshare --net" in workflow
+    assert "--only-binary=:all:" in workflow                       # a wheel only: no build step runs code at install
+    assert "head.repo.full_name == github.repository" in workflow   # a fork's pull request never starts it
     assert "secrets." not in workflow and "contents: read" in workflow
 
 
@@ -111,3 +113,39 @@ def test_the_picture_shows_what_the_command_prints_today():
     done = subprocess.run([sys.executable, str(core.ROOT / "tools" / "demo_gif.py"), "--check"], capture_output=True, text=True, check=False)
     assert done.returncode == 0, done.stdout
     assert (core.ROOT / "docs" / "demo.gif").stat().st_size > 10_000
+
+
+def test_a_recorded_result_is_dropped_when_only_the_label_of_its_case_changes():
+    """The review of 28 Dec: the stamp covered the texts and not the token or what it is."""
+    import dataclasses
+    case = core.load()[0]
+    for field, value in (("token", "another"), ("token_is", "quantity"), ("language", "es"), ("answer_is", "wrong")):
+        assert dataclasses.replace(case, **{field: value}).stamp != case.stamp, field
+    assert dataclasses.replace(case, why="another reason").stamp == case.stamp
+
+
+def test_a_checker_that_returns_a_string_is_an_error_and_not_one_flag_per_letter():
+    results = core.run(_fake("returns_text", lambda seen, answer: "USD"))
+    assert {r.verdict for r in results} == {"error"}
+
+
+def test_catching_a_wrong_answer_by_another_token_is_told_apart():
+    wrong = [c for c in core.load() if c.answer_is == "wrong"]
+    other = core.counts(core.run(_fake("flags_other", lambda seen, answer: ["zzz"]), wrong))
+    assert other["missed"] == 0 and other["named"] == 0
+    exact = core.run(_fake("flags_all_words", lambda seen, answer: answer.split()), wrong)
+    assert core.counts(exact)["named"] == len(wrong)
+
+
+def test_the_token_of_a_wrong_answer_has_to_be_in_the_answer():
+    raw = json.loads(next(p for p in core.CASES.glob("*.json") if '"wrong"' in p.read_text(encoding="utf-8")).read_text(encoding="utf-8"))
+    raw["token"] = "not in the answer"
+    assert any("must be written in the answer" in p for p in core.problems(raw, raw["id"]))
+
+
+def test_cases_outside_a_checkers_aim_are_counted_apart_and_name_real_cases():
+    ids = {c.id for c in core.load()}
+    for record in table.recorded():
+        assert set(record.get("out_of_scope", {})) <= ids
+        assert all(record["out_of_scope"].values()) if record.get("out_of_scope") else True
+    assert "Cases left out" in table.in_scope() or not any(r.get("out_of_scope") for r in table.recorded())
