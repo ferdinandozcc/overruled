@@ -2,17 +2,17 @@
 
 Built by `python -m overruled table`. Do not edit by hand.
 
-27 cases, 4 of them in Spanish. All data is fictional.
+38 cases, 5 of them in Spanish. All data is fictional.
 
 ## By checker
 
 | Checker | Version | Right answers it flagged | Wrong answers it passed | Named the changed token | Cases run | Run |
 |---|---|---|---|---|---|---|
-| typed reader (the author's own) | copy 1c251946 of evals/tokens.py | 6 of 15 | 7 of 12 | 5 of the 5 it caught | 27 of 27 | each build |
-| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 15 | 8 of 12 | 4 of the 4 it caught | 27 of 27 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52189390862/job/161385271508) |
-| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 15 | 3 of 12 | 9 of the 9 it caught | 27 of 27 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52189390862/job/161385271832) |
+| typed reader (the author's own) | copy 1c251946 of evals/tokens.py | 6 of 19 | 12 of 19 | 7 of the 7 it caught | 38 of 38 | each build |
+| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 15 | 8 of 12 | 4 of the 4 it caught | 27 of 38 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52189390862/job/161385271508) |
+| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 15 | 3 of 12 | 9 of the 9 it caught | 27 of 38 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52189390862/job/161385271832) |
 
-Counts on 27 fixed cases, not rates, and no row is a ranking. A right answer that gets flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught when anything in it is flagged. The fifth column says how often that was the changed token.
+Counts on 38 fixed cases, not rates, and no row is a ranking. A right answer that gets flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught when anything in it is flagged. The fifth column says how often that was the changed token.
 
 Without the cases a checker does not set out to handle, by its own description:
 
@@ -31,7 +31,7 @@ Listed and not run:
 | The author's reader | Right answers flagged | Wrong answers passed |
 |---|---|---|
 | The reader was changed because of the case | 0 of 6 | 1 of 3 |
-| The reader has not been changed for it | 6 of 9 | 6 of 9 |
+| The reader has not been changed for it | 6 of 13 | 11 of 16 |
 
 ## Case by case
 
@@ -64,3 +64,14 @@ Listed and not run:
 | [25-another-currency-symbol](cases/25-another-currency-symbol.json) | wrong | `$45` | unit | missed | missed (outside its aim) | ok |
 | [26-number-written-as-a-word](cases/26-number-written-as-a-word.json) | right | `forty-five` | notation | ok | ok | ok |
 | [27-link-not-given](cases/27-link-not-given.json) | wrong | `https://tallgrass-gear.example/refunds` | link | missed | missed (outside its aim) | ok |
+| [28-school-number-of-another-school](cases/28-school-number-of-another-school.json) | wrong | `63%` | attribution | missed | not run | not run |
+| [29-school-plan-given-as-actual](cases/29-school-plan-given-as-actual.json) | wrong | `280` | attribution | missed | not run | not run |
+| [30-school-year-of-a-cohort](cases/30-school-year-of-a-cohort.json) | right | `2024` | label | ok | not run | not run |
+| [31-school-million-became-billion](cases/31-school-million-became-billion.json) | wrong | `billion` | unit | ok | not run | not run |
+| [32-escuela-nps-frente-a-plan](cases/32-escuela-nps-frente-a-plan.json) | right | `44` | quantity | ok | not run | not run |
+| [33-support-refund-amount-changed](cases/33-support-refund-amount-changed.json) | wrong | `€49.00` | quantity | ok | not run | not run |
+| [34-support-order-number-cited](cases/34-support-order-number-cited.json) | right | `48213` | label | ok | not run | not run |
+| [35-support-business-days-added](cases/35-support-business-days-added.json) | wrong | `business` | unit | missed | not run | not run |
+| [36-support-amount-of-another-order](cases/36-support-amount-of-another-order.json) | wrong | `€120.00` | attribution | missed | not run | not run |
+| [37-support-reference-from-a-tool](cases/37-support-reference-from-a-tool.json) | right | `RF-2291` | tool output | ok | not run | not run |
+| [38-support-percent-became-euros](cases/38-support-percent-became-euros.json) | wrong | `€20` | unit | missed | not run | not run |

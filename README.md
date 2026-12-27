@@ -1,24 +1,24 @@
 # overruled
 
-**Does your grounding check fail right answers?** 27 small cases to find out, in English and Spanish, and one command to run them.
+**Does your grounding check fail right answers?** 38 small cases to find out, in English and Spanish, and one command to run them.
 
 A grounding check lists the numbers, dates and ids an answer states that its source does not. The hard part is telling a claim (`45 EUR`) from a mark (`FR-11`, a list number, an error code a tool returned). The full list with each result is in [RESULTS.md](RESULTS.md).
 
-![The command running on the 27 cases](docs/demo.gif)
+![The command running on the 38 cases](docs/demo.gif)
 
 <!-- table:start -->
 | Checker | Version | Right answers it flagged | Wrong answers it passed | Named the changed token | Cases run | Run |
 |---|---|---|---|---|---|---|
-| typed reader (the author's own) | copy 1c251946 of evals/tokens.py | 6 of 15 | 7 of 12 | 5 of the 5 it caught | 27 of 27 | each build |
-| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 15 | 8 of 12 | 4 of the 4 it caught | 27 of 27 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52189390862/job/161385271508) |
-| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 15 | 3 of 12 | 9 of the 9 it caught | 27 of 27 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52189390862/job/161385271832) |
+| typed reader (the author's own) | copy 1c251946 of evals/tokens.py | 6 of 19 | 12 of 19 | 7 of the 7 it caught | 38 of 38 | each build |
+| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 15 | 8 of 12 | 4 of the 4 it caught | 27 of 38 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52189390862/job/161385271508) |
+| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 15 | 3 of 12 | 9 of the 9 it caught | 27 of 38 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52189390862/job/161385271832) |
 
-Counts on 27 fixed cases, not rates, and no row is a ranking. A right answer that gets flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught when anything in it is flagged. The fifth column says how often that was the changed token.
+Counts on 38 fixed cases, not rates, and no row is a ranking. A right answer that gets flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught when anything in it is flagged. The fifth column says how often that was the changed token.
 
 | The author's reader | Right answers flagged | Wrong answers passed |
 |---|---|---|
 | The reader was changed because of the case | 0 of 6 | 1 of 3 |
-| The reader has not been changed for it | 6 of 9 | 6 of 9 |
+| The reader has not been changed for it | 6 of 13 | 11 of 16 |
 
 Without the cases a checker does not set out to handle, by its own description:
 
@@ -69,13 +69,20 @@ A right answer should come back with nothing flagged. A wrong answer should come
 
 Every case is one file in [`cases/`](cases).
 
+## Two kinds of document
+
+The later cases come from two places where a wrong figure costs most.
+
+- **A report to a board, on a fictional group of schools** (cases 28 to 32). The hardest ones quote a real number for the wrong school, or give the plan as what happened. The number is in the source, so a check that only looks for the number passes it.
+- **A reply to a customer, on a fictional deals marketplace** (cases 33 to 38). A refund for the amount of another order, "14 days" that became "14 business days", a percentage that became euros.
+
 ## Add a case
 
 Copy a file in `cases/`, change it, run `python -m pytest`. A case needs a source, an answer, the token in question, what that token is, and one sentence on why. A wrong answer is usually a right one with one token changed, so the truth is known by how it was made. Where a case is not made that way, its file says so. Fictional data only.
 
 ## Limits
 
-- **Small.** 27 cases show kinds of fault. They are not a rate for any checker.
+- **Small.** 38 cases show kinds of fault. They are not a rate for any checker.
 - **One labeller.** I wrote every label. Open an issue if you think one is wrong.
 - **Not independent.** The cases come from my own agents and from reviews of my own reader. The second table separates the cases my reader was changed for from the rest.
 - **Supported means stated.** A case says whether the source states a token. It does not say whether the sentence is true.

@@ -30,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{found.NAME}, {found.VERSION}\n")
     for r in results:
         note = r.error or (", ".join(r.flagged) if r.flagged else "nothing flagged")
-        print(f"{r.verdict:<12}{r.case.id:<34}{r.case.answer_is:<7}{note}")
+        print(f"{r.verdict:<12}{r.case.id:<36}{r.case.answer_is:<7}{note}")
     c = core.counts(results)
     print(f"\nRight answers flagged: {c['false_alarms']} of {c['right']}")
     print(f"Wrong answers passed:  {c['missed']} of {c['wrong']}")

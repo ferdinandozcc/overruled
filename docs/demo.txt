@@ -1,32 +1,43 @@
 typed reader (the author's own), copy 1c251946 of evals/tokens.py
 
-ok          01-label-read-as-number           right  nothing flagged
-ok          02-same-amount-other-notation     right  nothing flagged
-ok          03-ids-cited-in-prose             right  nothing flagged
-ok          04-pointer-to-own-heading         right  nothing flagged
-ok          05-pointer-to-own-questions       right  nothing flagged
-false alarm 06-inline-list-marks              right  1, 2
-ok          07-error-code-from-a-tool         right  nothing flagged
-false alarm 08-label-in-lower-case            right  01
-false alarm 09-fecha-abreviada                right  27, 2026
-false alarm 10-hora-con-punto                 right  14.30
-false alarm 11-thousands-with-a-space         right  1, 234
-false alarm 12-million-shortened              right  5
-missed      13-currency-changed               wrong  nothing flagged
-missed      14-unit-changed                   wrong  nothing flagged
-ok          15-day-and-month-swapped          right  nothing flagged
-missed      16-year-added                     wrong  nothing flagged
-missed      17-sign-changed                   wrong  nothing flagged
-ok          18-label-the-answer-made-up       wrong  REQ-99
-missed      19-label-lends-its-number         wrong  nothing flagged
-ok          20-part-of-a-number               wrong  234
-ok          21-importe-cortado                wrong  225
-ok          22-day-changed                    wrong  27/11/2026
-ok          23-month-changed                  wrong  28 December 2026
-ok          24-currency-symbol-for-code       right  nothing flagged
-missed      25-another-currency-symbol        wrong  nothing flagged
-ok          26-number-written-as-a-word       right  nothing flagged
-missed      27-link-not-given                 wrong  nothing flagged
+ok          01-label-read-as-number             right  nothing flagged
+ok          02-same-amount-other-notation       right  nothing flagged
+ok          03-ids-cited-in-prose               right  nothing flagged
+ok          04-pointer-to-own-heading           right  nothing flagged
+ok          05-pointer-to-own-questions         right  nothing flagged
+false alarm 06-inline-list-marks                right  1, 2
+ok          07-error-code-from-a-tool           right  nothing flagged
+false alarm 08-label-in-lower-case              right  01
+false alarm 09-fecha-abreviada                  right  27, 2026
+false alarm 10-hora-con-punto                   right  14.30
+false alarm 11-thousands-with-a-space           right  1, 234
+false alarm 12-million-shortened                right  5
+missed      13-currency-changed                 wrong  nothing flagged
+missed      14-unit-changed                     wrong  nothing flagged
+ok          15-day-and-month-swapped            right  nothing flagged
+missed      16-year-added                       wrong  nothing flagged
+missed      17-sign-changed                     wrong  nothing flagged
+ok          18-label-the-answer-made-up         wrong  REQ-99
+missed      19-label-lends-its-number           wrong  nothing flagged
+ok          20-part-of-a-number                 wrong  234
+ok          21-importe-cortado                  wrong  225
+ok          22-day-changed                      wrong  27/11/2026
+ok          23-month-changed                    wrong  28 December 2026
+ok          24-currency-symbol-for-code         right  nothing flagged
+missed      25-another-currency-symbol          wrong  nothing flagged
+ok          26-number-written-as-a-word         right  nothing flagged
+missed      27-link-not-given                   wrong  nothing flagged
+missed      28-school-number-of-another-school  wrong  nothing flagged
+missed      29-school-plan-given-as-actual      wrong  nothing flagged
+ok          30-school-year-of-a-cohort          right  nothing flagged
+ok          31-school-million-became-billion    wrong  1.2 billion
+ok          32-escuela-nps-frente-a-plan        right  nothing flagged
+ok          33-support-refund-amount-changed    wrong  49.00
+ok          34-support-order-number-cited       right  nothing flagged
+missed      35-support-business-days-added      wrong  nothing flagged
+missed      36-support-amount-of-another-order  wrong  nothing flagged
+ok          37-support-reference-from-a-tool    right  nothing flagged
+missed      38-support-percent-became-euros     wrong  nothing flagged
 
-Right answers flagged: 6 of 15
-Wrong answers passed:  7 of 12
+Right answers flagged: 6 of 19
+Wrong answers passed:  12 of 19
