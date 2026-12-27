@@ -2,9 +2,9 @@
  "checker": "SHOR",
  "version": "reshimu-shor 0.2.0, defaults",
  "home": "https://github.com/reshimu/shor",
- "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52189957364/job/161387087155",
+ "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52190962125/job/161390327790",
  "run_date": "2026-12-27",
- "commit": "3103c4e0a991d0044048696b8f7b5a4f18cd384e",
+ "commit": "802ed199ef41909fb79fdad3db130ecdb881810d",
  "settings": "defaults",
  "note": "It matches entities by their text. Its own page says it does not match equivalents written another way, which covers the cases about notation, and that it does not catch a wrong conclusion built from words that are in the context, which covers a number given to the wrong owner. Those last cases are counted apart in the second table.",
  "cases": {
@@ -199,7 +199,7 @@
    "flagged": [
     "https://tallgrass-gear.example/refunds"
    ],
-   "stamp": "7c89162d1b3a",
+   "stamp": "26eb79b30e4b",
    "verdict": "ok"
   },
   "28-school-number-of-another-school": {
@@ -251,7 +251,7 @@
   "35-support-business-days-added": {
    "error": "",
    "flagged": [],
-   "stamp": "467a06e3f626",
+   "stamp": "f38ad2e0fc64",
    "verdict": "missed"
   },
   "36-support-amount-of-another-order": {

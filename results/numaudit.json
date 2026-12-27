@@ -2,9 +2,9 @@
  "checker": "numaudit",
  "version": "numaudit 0.1.0, defaults",
  "home": "https://github.com/tsurutanmen/numaudit",
- "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52189957364/job/161387086804",
+ "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52190962125/job/161390327519",
  "run_date": "2026-12-27",
- "commit": "3103c4e0a991d0044048696b8f7b5a4f18cd384e",
+ "commit": "802ed199ef41909fb79fdad3db130ecdb881810d",
  "settings": "defaults",
  "note": "It checks numbers only. Its own page says it skips dates, list markers and numbers that are part of a name, so the wrong answers whose fault is a unit, a currency, a date or a label are outside what it sets out to do. They are counted apart in the second table. Which cases those are is my reading of its page, and its author can correct it.",
  "cases": {
@@ -190,7 +190,7 @@
   "27-link-not-given": {
    "error": "",
    "flagged": [],
-   "stamp": "7c89162d1b3a",
+   "stamp": "26eb79b30e4b",
    "verdict": "missed"
   },
   "28-school-number-of-another-school": {
@@ -240,7 +240,7 @@
   "35-support-business-days-added": {
    "error": "",
    "flagged": [],
-   "stamp": "467a06e3f626",
+   "stamp": "f38ad2e0fc64",
    "verdict": "missed"
   },
   "36-support-amount-of-another-order": {
