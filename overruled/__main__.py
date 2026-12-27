@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 
 from overruled import core, table
@@ -12,6 +13,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     one = sub.add_parser("run", help="run one checker on every case")
     one.add_argument("--checker", required=True, help="a module with NAME, VERSION and check(source, answer)")
+    one.add_argument("--json", action="store_true", help="print the results as one JSON object")
     one.add_argument("--strict", action="store_true", help="exit 1 if any case is not ok")
     built = sub.add_parser("table", help="rebuild RESULTS.md and the table in the README")
     built.add_argument("--check", action="store_true", help="fail if the committed files are not what the code builds")
@@ -20,6 +22,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "table":
         return table.write(check=args.check)
 
+    if args.json:
+        print("OVERRULED-RECORD " + json.dumps(core.as_record(args.checker), ensure_ascii=False, sort_keys=True))
+        return 0
     results = core.run(args.checker)
     found = core.checker(args.checker)
     print(f"{found.NAME}, {found.VERSION}\n")

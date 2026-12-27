@@ -5,17 +5,25 @@
 A grounding check lists the numbers, dates and ids an answer states that its source does not. The hard part is not comparing values. It is telling a claim (`45 EUR`) from a mark (`FR-11`, a list number, an error code a tool returned). These cases come from a record of real model answers that a check got wrong in both directions.
 
 <!-- table:start -->
-| Checker | Version | Right answers it flagged | Wrong answers it passed |
-|---|---|---|---|
-| typed reader (the author's own) | Agents main, 27 Dec 2026 | 6 of 12 | 6 of 9 |
+| Checker | Version | Right answers it flagged | Wrong answers it passed | Cases run | Run |
+|---|---|---|---|---|---|
+| typed reader (the author's own) | Agents main, 27 Dec 2026 | 6 of 12 | 6 of 9 | 21 of 21 | each build |
+| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 12 | 6 of 9 | 21 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52183507107/job/161366279854) |
+| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 12 | 4 of 9 | 21 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52183507107/job/161366280167) |
 
-| Cases | Right answers flagged | Wrong answers passed |
+- **numaudit.** It checks numbers only. Its own page says it skips dates, list markers and numbers that are part of a name, so the cases about a unit, a currency, a date or a label are outside what it sets out to do.
+- **SHOR.** It matches entities by their text. Its own page says it does not match equivalents written another way.
+
+Listed and not run:
+- [factgate 0.3.0](https://github.com/NORTHTEKDevs/factgate). It checks a claim against a fact set declared for each document. It has no entry point for a source text and an answer, so these cases do not fit it.
+
+| The author's reader | Right answers flagged | Wrong answers passed |
 |---|---|---|
 | The reader was changed after the case | 0 of 6 | 1 of 3 |
 | The reader has not been changed for it | 6 of 6 | 5 of 6 |
 <!-- table:end -->
 
-The first row is my own reader. It passes the cases it was changed for and fails most of the ones it had not seen. That is the reason this repo exists.
+The first row is my own reader. It passes the cases it was changed for and fails most of the ones it had not seen. That is the reason this repo exists. No row is a ranking.
 
 ## Try it
 
@@ -62,7 +70,9 @@ Copy a file in `cases/`, change it, run `python -m pytest`. A case needs a sourc
 - **Not independent.** The cases come from my own agents and from reviews of my own reader. The second table separates the cases my reader was changed for from the rest.
 - **Supported means stated.** A case says whether the source states a token. It does not say whether the sentence is true.
 - **Easy errors.** One changed token is the simple end of what goes wrong. A checker built for subtler faults is not rewarded here.
-- **One checker listed so far.** Other open checkers are not in the table yet. None has been run.
+- **Defaults only.** Every checker runs with its default settings, at the version shown, in a job with the network off. A better setup may exist. If you maintain one of them, a pull request to its adapter is welcome and your adapter replaces mine.
+- **Caught means anything flagged.** A wrong answer counts as caught when the checker flags something in it, even if for another reason.
+- **Not every case fits every checker.** A tool that only checks numbers is not built for the cases about a unit or a label. The notes under the table say so.
 - **Not first.** Many tools check numbers against a source. What is new here is a public list of the cases a check gets wrong.
 
 ## How it is built

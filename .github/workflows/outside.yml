@@ -1,0 +1,30 @@
+name: Outside checkers
+# Runs other people's checkers on the cases. Each one in its own job: a read-only token, no secrets,
+# one hash-pinned package installed with no dependencies, and no network while it runs.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["adapters/**", "cases/**", ".github/workflows/outside.yml"]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        checker: [shor, numaudit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install one pinned package, nothing else
+        run: pip install --no-deps --require-hashes -r adapters/requirements/${{ matrix.checker }}.txt
+      - name: Run it on every case with the network off
+        run: |
+          sudo unshare --net -- sudo -u "$USER" env "PATH=$PATH" \
+            python -m overruled run --checker adapters.${{ matrix.checker }} --json

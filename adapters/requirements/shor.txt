@@ -1,0 +1,1 @@
+reshimu-shor==0.2.0 --hash=sha256:5d7fb76fb3d02087769c42dbd48d330afa05ffb1e7bb5d60bcb4c83e0b1877e8

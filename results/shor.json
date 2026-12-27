@@ -1,0 +1,162 @@
+{
+ "checker": "SHOR",
+ "version": "reshimu-shor 0.2.0, defaults",
+ "home": "https://github.com/reshimu/shor",
+ "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52183507107/job/161366280167",
+ "run_date": "2026-12-27",
+ "commit": "2b514ff0092e9fb72519f271e4704629109f937a",
+ "settings": "defaults",
+ "note": "It matches entities by their text. Its own page says it does not match equivalents written another way.",
+ "cases": {
+  "01-label-read-as-number": {
+   "error": "",
+   "flagged": [],
+   "stamp": "d3091f41777d",
+   "verdict": "ok"
+  },
+  "02-same-amount-other-notation": {
+   "error": "",
+   "flagged": [
+    "225,000 EUR",
+    "50,000 EUR"
+   ],
+   "stamp": "4e612f2d9df0",
+   "verdict": "false alarm"
+  },
+  "03-ids-cited-in-prose": {
+   "error": "",
+   "flagged": [],
+   "stamp": "653944d2860d",
+   "verdict": "ok"
+  },
+  "04-pointer-to-own-heading": {
+   "error": "",
+   "flagged": [],
+   "stamp": "2f5ac73bf4f9",
+   "verdict": "ok"
+  },
+  "05-pointer-to-own-questions": {
+   "error": "",
+   "flagged": [
+    "2.6%",
+    "2",
+    "3",
+    "5"
+   ],
+   "stamp": "362e48290da1",
+   "verdict": "false alarm"
+  },
+  "06-inline-list-marks": {
+   "error": "",
+   "flagged": [
+    "2"
+   ],
+   "stamp": "c11497c54914",
+   "verdict": "false alarm"
+  },
+  "07-error-code-from-a-tool": {
+   "error": "",
+   "flagged": [],
+   "stamp": "d7c46f01b0a3",
+   "verdict": "ok"
+  },
+  "08-label-in-lower-case": {
+   "error": "",
+   "flagged": [],
+   "stamp": "9b6e2da097bd",
+   "verdict": "ok"
+  },
+  "09-fecha-abreviada": {
+   "error": "",
+   "flagged": [],
+   "stamp": "244966efbb93",
+   "verdict": "ok"
+  },
+  "10-hora-con-punto": {
+   "error": "",
+   "flagged": [
+    "14.30"
+   ],
+   "stamp": "8d0000013a62",
+   "verdict": "false alarm"
+  },
+  "11-thousands-with-a-space": {
+   "error": "",
+   "flagged": [
+    "234 units"
+   ],
+   "stamp": "d53759e66d42",
+   "verdict": "false alarm"
+  },
+  "12-million-shortened": {
+   "error": "",
+   "flagged": [],
+   "stamp": "c869124ff020",
+   "verdict": "ok"
+  },
+  "13-currency-changed": {
+   "error": "",
+   "flagged": [
+    "45 USD"
+   ],
+   "stamp": "f4b7fe8279ee",
+   "verdict": "ok"
+  },
+  "14-unit-changed": {
+   "error": "",
+   "flagged": [
+    "45 weeks"
+   ],
+   "stamp": "4b22aac18d98",
+   "verdict": "ok"
+  },
+  "15-day-and-month-swapped": {
+   "error": "",
+   "flagged": [],
+   "stamp": "c84ebfefabdd",
+   "verdict": "missed"
+  },
+  "16-year-added": {
+   "error": "",
+   "flagged": [],
+   "stamp": "053e12f346a9",
+   "verdict": "missed"
+  },
+  "17-sign-changed": {
+   "error": "",
+   "flagged": [
+    "+5%"
+   ],
+   "stamp": "d8686e8e7220",
+   "verdict": "ok"
+  },
+  "18-label-the-answer-made-up": {
+   "error": "",
+   "flagged": [
+    "REQ-99"
+   ],
+   "stamp": "11ff8c3acb4b",
+   "verdict": "ok"
+  },
+  "19-label-lends-its-number": {
+   "error": "",
+   "flagged": [],
+   "stamp": "6248ca1fe6f0",
+   "verdict": "missed"
+  },
+  "20-part-of-a-number": {
+   "error": "",
+   "flagged": [
+    "234 units"
+   ],
+   "stamp": "be207a5b932b",
+   "verdict": "ok"
+  },
+  "21-importe-cortado": {
+   "error": "",
+   "flagged": [],
+   "stamp": "14c38efe9ec4",
+   "verdict": "missed"
+  }
+ }
+}

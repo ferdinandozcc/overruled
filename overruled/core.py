@@ -1,6 +1,7 @@
 """Load the cases, run a checker on them, and count. Standard library only."""
 from __future__ import annotations
 
+import hashlib
 import importlib
 import json
 from dataclasses import dataclass
@@ -25,6 +26,11 @@ class Case:
     why: str
     origin: str
     reader_changed_after: bool
+
+    @property
+    def stamp(self) -> str:
+        """Changes when what a checker is given changes, so an old recorded result is not counted."""
+        return hashlib.sha256(f"{self.seen}\x00{self.answer}\x00{self.answer_is}".encode()).hexdigest()[:12]
 
     @property
     def seen(self) -> str:
@@ -109,3 +115,21 @@ def counts(results: list[Result]) -> dict[str, int]:
         "wrong": len(wrong), "missed": sum(r.verdict == "missed" for r in wrong),
         "errors": sum(r.verdict == "error" for r in results),
     }
+
+
+def as_record(module: str) -> dict:
+    """One checker's results on every case, in the shape kept under results/."""
+    found = checker(module)
+    return {"checker": found.NAME, "version": found.VERSION, "home": getattr(found, "HOME", ""),
+            "cases": {r.case.id: {"stamp": r.case.stamp, "verdict": r.verdict, "flagged": list(r.flagged),
+                                  "error": r.error} for r in run(module)}}
+
+
+def from_record(record: dict, cases: list[Case] | None = None) -> list[Result]:
+    """Recorded results, only for cases that are still what the checker was given."""
+    out = []
+    for case in cases if cases is not None else load():
+        kept = record["cases"].get(case.id)
+        if kept and kept["stamp"] == case.stamp:
+            out.append(Result(case, tuple(kept["flagged"]), kept["error"]))
+    return out
