@@ -8,9 +8,9 @@ Built by `python -m overruled table`. Do not edit by hand.
 
 | Checker | Version | Right answers it flagged | Wrong answers it passed | Named the changed token | Cases run | Run |
 |---|---|---|---|---|---|---|
-| typed reader (the author's own) | copy 1c251946 of evals/tokens.py | 6 of 12 | 6 of 9 | 3 of the 3 it caught | 21 of 21 | each build |
-| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 12 | 6 of 9 | 3 of the 3 it caught | 21 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52187007744/job/161377623683) |
-| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 12 | 4 of 9 | 5 of the 5 it caught | 21 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52187007744/job/161377623283) |
+| typed reader (the author's own) | copy 1c251946 of evals/tokens.py | 6 of 13 | 5 of 8 | 3 of the 3 it caught | 21 of 21 | each build |
+| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 13 | 5 of 8 | 3 of the 3 it caught | 21 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379792898) |
+| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 13 | 3 of 8 | 5 of the 5 it caught | 21 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379793190) |
 
 Counts on 21 fixed cases, not rates, and no row is a ranking. A right answer that gets flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught when anything in it is flagged. The fifth column says how often that was the changed token.
 
@@ -18,7 +18,7 @@ Without the cases a checker does not set out to handle, by its own description:
 
 | Checker | Cases left out | Right answers it flagged | Wrong answers it passed |
 |---|---|---|---|
-| [numaudit](https://github.com/tsurutanmen/numaudit) | 5 | 6 of 12 | 2 of 4 |
+| [numaudit](https://github.com/tsurutanmen/numaudit) | 4 | 6 of 13 | 2 of 4 |
 
 - **numaudit.** It checks numbers only. Its own page says it skips dates, list markers and numbers that are part of a name, so the wrong answers whose fault is a unit, a currency, a date or a label are outside what it sets out to do. They are counted apart in the second table. Which cases those are is my reading of its page, and its author can correct it.
 - **SHOR.** It matches entities by their text. Its own page says it does not match equivalents written another way, which covers the cases about notation. Dates are among the entities it reads, so no case is counted as outside its aim.
@@ -31,7 +31,7 @@ Listed and not run:
 | The author's reader | Right answers flagged | Wrong answers passed |
 |---|---|---|
 | The reader was changed because of the case | 0 of 6 | 1 of 3 |
-| The reader has not been changed for it | 6 of 6 | 5 of 6 |
+| The reader has not been changed for it | 6 of 7 | 4 of 5 |
 
 ## Case by case
 
@@ -51,7 +51,7 @@ Listed and not run:
 | [12-million-shortened](cases/12-million-shortened.json) | right | `5m` | notation | false alarm | ok | ok |
 | [13-currency-changed](cases/13-currency-changed.json) | wrong | `USD` | unit | missed | missed (outside its aim) | ok |
 | [14-unit-changed](cases/14-unit-changed.json) | wrong | `weeks` | unit | missed | missed (outside its aim) | ok |
-| [15-day-and-month-swapped](cases/15-day-and-month-swapped.json) | wrong | `11/28/2026` | date | missed | missed (outside its aim) | missed |
+| [15-day-and-month-swapped](cases/15-day-and-month-swapped.json) | right | `11/28/2026` | notation | ok | ok | ok |
 | [16-year-added](cases/16-year-added.json) | wrong | `2031` | date | missed | ok (outside its aim) | missed |
 | [17-sign-changed](cases/17-sign-changed.json) | wrong | `+5%` | sign | missed | ok | ok |
 | [18-label-the-answer-made-up](cases/18-label-the-answer-made-up.json) | wrong | `REQ-99` | label | ok | missed (outside its aim) | ok |

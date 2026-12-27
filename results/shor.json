@@ -2,9 +2,9 @@
  "checker": "SHOR",
  "version": "reshimu-shor 0.2.0, defaults",
  "home": "https://github.com/reshimu/shor",
- "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52187007744/job/161377623283",
+ "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379793190",
  "run_date": "2026-12-27",
- "commit": "3de3aedce65677712b5d637a29527cc084bb3073",
+ "commit": "d6f926c72fdb755d24a2e3f0b452d313d4d8ddcf",
  "settings": "defaults",
  "note": "It matches entities by their text. Its own page says it does not match equivalents written another way, which covers the cases about notation. Dates are among the entities it reads, so no case is counted as outside its aim.",
  "cases": {
@@ -113,8 +113,8 @@
   "15-day-and-month-swapped": {
    "error": "",
    "flagged": [],
-   "stamp": "11d653024803",
-   "verdict": "missed"
+   "stamp": "711e5bf8afeb",
+   "verdict": "ok"
   },
   "16-year-added": {
    "error": "",

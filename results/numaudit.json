@@ -2,9 +2,9 @@
  "checker": "numaudit",
  "version": "numaudit 0.1.0, defaults",
  "home": "https://github.com/tsurutanmen/numaudit",
- "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52187007744/job/161377623683",
+ "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379792898",
  "run_date": "2026-12-27",
- "commit": "3de3aedce65677712b5d637a29527cc084bb3073",
+ "commit": "d6f926c72fdb755d24a2e3f0b452d313d4d8ddcf",
  "settings": "defaults",
  "note": "It checks numbers only. Its own page says it skips dates, list markers and numbers that are part of a name, so the wrong answers whose fault is a unit, a currency, a date or a label are outside what it sets out to do. They are counted apart in the second table. Which cases those are is my reading of its page, and its author can correct it.",
  "cases": {
@@ -110,8 +110,8 @@
   "15-day-and-month-swapped": {
    "error": "",
    "flagged": [],
-   "stamp": "11d653024803",
-   "verdict": "missed"
+   "stamp": "711e5bf8afeb",
+   "verdict": "ok"
   },
   "16-year-added": {
    "error": "",
@@ -159,7 +159,6 @@
  "out_of_scope": {
   "13-currency-changed": "The fault is not a number, and numaudit's page says it checks numbers only.",
   "14-unit-changed": "The fault is not a number, and numaudit's page says it checks numbers only.",
-  "15-day-and-month-swapped": "Its page says it skips dates.",
   "16-year-added": "Its page says it skips dates.",
   "18-label-the-answer-made-up": "Its page says it skips numbers that are part of a name."
  }
