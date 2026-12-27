@@ -41,6 +41,10 @@ def summary() -> str:
     return "\n".join(rows)
 
 
+def notes() -> str:
+    return "\n".join(f"- **{r['checker']}.** {r['note']}" for r in recorded() if r.get("note"))
+
+
 def not_run() -> str:
     if not NOT_RUN:
         return ""
@@ -71,7 +75,7 @@ def per_case() -> str:
 
 
 def block() -> str:
-    parts = [summary(), not_run(), fresh()]
+    parts = [summary(), notes(), not_run(), fresh()]
     return START + "\n" + "\n\n".join(p for p in parts if p) + "\n" + END
 
 
@@ -80,7 +84,7 @@ def results_page() -> str:
     return (
         "# Results\n\nBuilt by `python -m overruled table`. Do not edit by hand.\n\n"
         f"{len(cases)} cases, {sum(c.language == 'es' for c in cases)} of them in Spanish. All data is fictional.\n\n"
-        f"## By checker\n\n{summary()}\n\n{not_run()}\n\n## The author's reader, old cases and new ones\n\n{fresh()}\n\n"
+        f"## By checker\n\n{summary()}\n\n{notes()}\n\n{not_run()}\n\n## The author's reader, old cases and new ones\n\n{fresh()}\n\n"
         f"## Case by case\n\n{per_case()}\n"
     )
 
