@@ -10,8 +10,8 @@ A grounding check lists the numbers, dates and ids an answer states that its sou
 | Checker | Version | Right answers it flagged | Wrong answers it passed | Named the changed token | Cases run | Run |
 |---|---|---|---|---|---|---|
 | typed reader (the author's own) | copy 1c251946 of evals/tokens.py | 6 of 12 | 6 of 9 | 3 of the 3 it caught | 21 of 21 | each build |
-| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 0 of 0 | 0 of 0 | 0 of the 0 it caught | 0 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52183507107/job/161366279854) |
-| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 0 of 0 | 0 of 0 | 0 of the 0 it caught | 0 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52183507107/job/161366280167) |
+| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 12 | 6 of 9 | 3 of the 3 it caught | 21 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52187007744/job/161377623683) |
+| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 12 | 4 of 9 | 5 of the 5 it caught | 21 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52187007744/job/161377623283) |
 
 Counts on 21 fixed cases, not rates, and no row is a ranking. A right answer that gets flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught when anything in it is flagged. The fifth column says how often that was the changed token.
 
@@ -24,7 +24,7 @@ Without the cases a checker does not set out to handle, by its own description:
 
 | Checker | Cases left out | Right answers it flagged | Wrong answers it passed |
 |---|---|---|---|
-| [numaudit](https://github.com/tsurutanmen/numaudit) | 0 | 0 of 0 | 0 of 0 |
+| [numaudit](https://github.com/tsurutanmen/numaudit) | 5 | 6 of 12 | 2 of 4 |
 
 - **numaudit.** It checks numbers only. Its own page says it skips dates, list markers and numbers that are part of a name, so the wrong answers whose fault is a unit, a currency, a date or a label are outside what it sets out to do. They are counted apart in the second table. Which cases those are is my reading of its page, and its author can correct it.
 - **SHOR.** It matches entities by their text. Its own page says it does not match equivalents written another way, which covers the cases about notation. Dates are among the entities it reads, so no case is counted as outside its aim.
