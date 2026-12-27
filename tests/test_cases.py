@@ -104,3 +104,10 @@ def test_every_outside_adapter_is_pinned_by_hash():
         assert "==" in text and "--hash=sha256:" in text
     assert "--require-hashes" in workflow and "--no-deps" in workflow and "unshare --net" in workflow
     assert "secrets." not in workflow and "contents: read" in workflow
+
+
+def test_the_picture_shows_what_the_command_prints_today():
+    import subprocess
+    done = subprocess.run([sys.executable, str(core.ROOT / "tools" / "demo_gif.py"), "--check"], capture_output=True, text=True, check=False)
+    assert done.returncode == 0, done.stdout
+    assert (core.ROOT / "docs" / "demo.gif").stat().st_size > 10_000

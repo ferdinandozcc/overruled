@@ -17,3 +17,4 @@ jobs:
       - run: ruff check .
       - run: python -m pytest -q
       - run: python -m overruled table --check
+      - run: python tools/demo_gif.py --check

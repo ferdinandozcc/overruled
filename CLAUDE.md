@@ -11,6 +11,11 @@ Only what isn't obvious from the code. Each rule ends with the code or test that
 - No package is installed or run to list another checker without a person saying yes to that checker by name. Another checker runs only in its own CI job, pinned by hash, with no secrets and the network off, and never on a developer machine. `tests/test_cases.py::test_every_outside_adapter_is_pinned_by_hash`
 - `results/` holds each outside run as its CI job printed it, with the run it came from. A coding agent copies it from the job log and never changes a verdict in it. `overruled/core.py::from_record` `tests/test_cases.py::test_every_recorded_run_names_its_run_and_a_pinned_version` `tests/test_cases.py::test_a_recorded_result_is_dropped_when_its_case_has_changed`
 - A checker that could not be run is listed with the reason and gets no numbers. `overruled/table.py::NOT_RUN` `tests/test_cases.py::test_a_checker_that_was_not_run_has_no_numbers`
+- `docs/demo.gif` shows what the command prints today. `docs/demo.txt` is that text, and the check fails when it is stale. `tools/demo_gif.py::output` `tests/test_cases.py::test_the_picture_shows_what_the_command_prints_today`
 - The prose uses no dashes as punctuation. `tests/test_cases.py::test_the_prose_uses_no_dashes_as_punctuation`
 
-Done means `ruff check .`, `python -m pytest -q` and `python -m overruled table --check` pass. `.github/workflows/ci.yml`
+Done means `ruff check .`, `python -m pytest -q`, `python -m overruled table --check` and `python tools/demo_gif.py --check` pass. `.github/workflows/ci.yml`
+
+`tools/guard.py` is wired as a Claude Code hook (`.claude/settings.json`). It refuses a change to a case that exists,
+installing another checker on this machine, starting a workflow by hand, and edits to these rules, before they run.
+It is a seatbelt, not a security boundary. `tools/guard.py::check` `tests/test_guard.py::test_a_case_that_exists_is_not_changed_and_a_new_one_is_let_through`
