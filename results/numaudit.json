@@ -2,9 +2,9 @@
  "checker": "numaudit",
  "version": "numaudit 0.1.0, defaults",
  "home": "https://github.com/tsurutanmen/numaudit",
- "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379792898",
+ "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/52189390862/job/161385271508",
  "run_date": "2026-12-27",
- "commit": "d6f926c72fdb755d24a2e3f0b452d313d4d8ddcf",
+ "commit": "74d857a4c40ed1d691b58b9bc93c8b7908776acc",
  "settings": "defaults",
  "note": "It checks numbers only. Its own page says it skips dates, list markers and numbers that are part of a name, so the wrong answers whose fault is a unit, a currency, a date or a label are outside what it sets out to do. They are counted apart in the second table. Which cases those are is my reading of its page, and its author can correct it.",
  "cases": {
@@ -154,12 +154,54 @@
    "flagged": [],
    "stamp": "d33fee24cd22",
    "verdict": "missed"
+  },
+  "22-day-changed": {
+   "error": "",
+   "flagged": [
+    "27"
+   ],
+   "stamp": "dc168269788a",
+   "verdict": "ok"
+  },
+  "23-month-changed": {
+   "error": "",
+   "flagged": [],
+   "stamp": "517650139ffb",
+   "verdict": "missed"
+  },
+  "24-currency-symbol-for-code": {
+   "error": "",
+   "flagged": [],
+   "stamp": "29de278c8e5d",
+   "verdict": "ok"
+  },
+  "25-another-currency-symbol": {
+   "error": "",
+   "flagged": [],
+   "stamp": "d1adcfec5e8a",
+   "verdict": "missed"
+  },
+  "26-number-written-as-a-word": {
+   "error": "",
+   "flagged": [],
+   "stamp": "59c000403619",
+   "verdict": "ok"
+  },
+  "27-link-not-given": {
+   "error": "",
+   "flagged": [],
+   "stamp": "7c89162d1b3a",
+   "verdict": "missed"
   }
  },
  "out_of_scope": {
   "13-currency-changed": "The fault is not a number, and numaudit's page says it checks numbers only.",
   "14-unit-changed": "The fault is not a number, and numaudit's page says it checks numbers only.",
   "16-year-added": "Its page says it skips dates.",
-  "18-label-the-answer-made-up": "Its page says it skips numbers that are part of a name."
+  "18-label-the-answer-made-up": "Its page says it skips numbers that are part of a name.",
+  "22-day-changed": "Its page says it skips dates.",
+  "23-month-changed": "Its page says it skips dates.",
+  "25-another-currency-symbol": "The fault is not a number, and numaudit's page says it checks numbers only.",
+  "27-link-not-given": "Its page says it skips URLs and link targets."
  }
 }

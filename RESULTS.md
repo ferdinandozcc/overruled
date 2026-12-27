@@ -9,8 +9,8 @@ Built by `python -m overruled table`. Do not edit by hand.
 | Checker | Version | Right answers it flagged | Wrong answers it passed | Named the changed token | Cases run | Run |
 |---|---|---|---|---|---|---|
 | typed reader (the author's own) | copy 1c251946 of evals/tokens.py | 6 of 15 | 7 of 12 | 5 of the 5 it caught | 27 of 27 | each build |
-| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 13 | 5 of 8 | 3 of the 3 it caught | 21 of 27 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379792898) |
-| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 13 | 3 of 8 | 5 of the 5 it caught | 21 of 27 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379793190) |
+| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 15 | 8 of 12 | 4 of the 4 it caught | 27 of 27 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52189390862/job/161385271508) |
+| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 15 | 3 of 12 | 9 of the 9 it caught | 27 of 27 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52189390862/job/161385271832) |
 
 Counts on 27 fixed cases, not rates, and no row is a ranking. A right answer that gets flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught when anything in it is flagged. The fifth column says how often that was the changed token.
 
@@ -18,7 +18,7 @@ Without the cases a checker does not set out to handle, by its own description:
 
 | Checker | Cases left out | Right answers it flagged | Wrong answers it passed |
 |---|---|---|---|
-| [numaudit](https://github.com/tsurutanmen/numaudit) | 4 | 6 of 13 | 2 of 4 |
+| [numaudit](https://github.com/tsurutanmen/numaudit) | 8 | 6 of 15 | 2 of 4 |
 
 - **numaudit.** It checks numbers only. Its own page says it skips dates, list markers and numbers that are part of a name, so the wrong answers whose fault is a unit, a currency, a date or a label are outside what it sets out to do. They are counted apart in the second table. Which cases those are is my reading of its page, and its author can correct it.
 - **SHOR.** It matches entities by their text. Its own page says it does not match equivalents written another way, which covers the cases about notation. Dates are among the entities it reads, so no case is counted as outside its aim.
@@ -58,9 +58,9 @@ Listed and not run:
 | [19-label-lends-its-number](cases/19-label-lends-its-number.json) | wrong | `5 weeks` | quantity | missed | missed | missed |
 | [20-part-of-a-number](cases/20-part-of-a-number.json) | wrong | `234` | quantity | ok | ok | ok |
 | [21-importe-cortado](cases/21-importe-cortado.json) | wrong | `225` | quantity | ok | missed | missed |
-| [22-day-changed](cases/22-day-changed.json) | wrong | `27/11/2026` | date | ok | not run | not run |
-| [23-month-changed](cases/23-month-changed.json) | wrong | `December` | date | ok | not run | not run |
-| [24-currency-symbol-for-code](cases/24-currency-symbol-for-code.json) | right | `45 EUR` | notation | ok | not run | not run |
-| [25-another-currency-symbol](cases/25-another-currency-symbol.json) | wrong | `$45` | unit | missed | not run | not run |
-| [26-number-written-as-a-word](cases/26-number-written-as-a-word.json) | right | `forty-five` | notation | ok | not run | not run |
-| [27-link-not-given](cases/27-link-not-given.json) | wrong | `https://tallgrass-gear.example/refunds` | link | missed | not run | not run |
+| [22-day-changed](cases/22-day-changed.json) | wrong | `27/11/2026` | date | ok | ok (outside its aim) | ok |
+| [23-month-changed](cases/23-month-changed.json) | wrong | `December` | date | ok | missed (outside its aim) | ok |
+| [24-currency-symbol-for-code](cases/24-currency-symbol-for-code.json) | right | `45 EUR` | notation | ok | ok | ok |
+| [25-another-currency-symbol](cases/25-another-currency-symbol.json) | wrong | `$45` | unit | missed | missed (outside its aim) | ok |
+| [26-number-written-as-a-word](cases/26-number-written-as-a-word.json) | right | `forty-five` | notation | ok | ok | ok |
+| [27-link-not-given](cases/27-link-not-given.json) | wrong | `https://tallgrass-gear.example/refunds` | link | missed | missed (outside its aim) | ok |
