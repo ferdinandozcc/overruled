@@ -4,6 +4,8 @@
 
 A grounding check lists the numbers, dates and ids an answer states that its source does not. The hard part is not comparing values. It is telling a claim (`45 EUR`) from a mark (`FR-11`, a list number, an error code a tool returned). These cases come from a record of real model answers that a check got wrong in both directions.
 
+![The command running on the 21 cases](docs/demo.gif)
+
 <!-- table:start -->
 | Checker | Version | Right answers it flagged | Wrong answers it passed | Cases run | Run |
 |---|---|---|---|---|---|
