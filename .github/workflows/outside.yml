@@ -26,7 +26,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install one pinned package, nothing else
-        run: pip install --no-deps --only-binary=:all: --require-hashes -r adapters/requirements/${{ matrix.checker }}.txt
+        run: |
+          pip install --no-deps --only-binary=:all: --require-hashes -r adapters/requirements/${{ matrix.checker }}.txt
       - name: Run it on every case with the network off
         run: |
           sudo unshare --net -- sudo -u "$USER" env "PATH=$PATH" \
