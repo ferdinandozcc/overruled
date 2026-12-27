@@ -72,3 +72,35 @@ def test_the_prose_uses_no_dashes_as_punctuation():
     for name in ("README.md", "CLAUDE.md"):
         text = (core.ROOT / name).read_text(encoding="utf-8")
         assert "\u2014" not in text and "\u2013" not in text and " - " not in text.replace("| - |", "")
+
+
+def test_a_recorded_result_is_dropped_when_its_case_has_changed():
+    cases = core.load()
+    record = core.as_record("flags_none") if "flags_none" in sys.modules else core.as_record(_fake("flags_none", lambda s, a: []))
+    assert len(core.from_record(record, cases)) == len(cases)
+    record["cases"][cases[0].id]["stamp"] = "000000000000"
+    del record["cases"][cases[1].id]
+    assert len(core.from_record(record, cases)) == len(cases) - 2
+
+
+def test_every_recorded_run_names_its_run_and_a_pinned_version():
+    for record in table.recorded():
+        assert record["run_url"].startswith("https://github.com/ferdinandozcc/overruled/actions/runs/")
+        assert record["run_date"] and record["version"] and record["checker"]
+
+
+def test_a_checker_that_was_not_run_has_no_numbers():
+    for name, (home, why) in table.NOT_RUN.items():
+        assert home.startswith("https://") and why
+        assert name not in table.summary()
+
+
+def test_every_outside_adapter_is_pinned_by_hash():
+    pins = {p.stem: p.read_text(encoding="utf-8") for p in (core.ROOT / "adapters" / "requirements").glob("*.txt")}
+    workflow = (core.ROOT / ".github" / "workflows" / "outside.yml").read_text(encoding="utf-8")
+    listed = re.search(r"checker: \[(.*?)\]", workflow).group(1).replace(" ", "").split(",")
+    assert sorted(listed) == sorted(pins)
+    for text in pins.values():
+        assert "==" in text and "--hash=sha256:" in text
+    assert "--require-hashes" in workflow and "--no-deps" in workflow and "unshare --net" in workflow
+    assert "secrets." not in workflow and "contents: read" in workflow

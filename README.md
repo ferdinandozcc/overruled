@@ -5,11 +5,14 @@
 A grounding check lists the numbers, dates and ids an answer states that its source does not. The hard part is not comparing values. It is telling a claim (`45 EUR`) from a mark (`FR-11`, a list number, an error code a tool returned). These cases come from a record of real model answers that a check got wrong in both directions.
 
 <!-- table:start -->
-| Checker | Version | Right answers it flagged | Wrong answers it passed |
-|---|---|---|---|
-| typed reader (the author's own) | Agents main, 27 Dec 2026 | 6 of 12 | 6 of 9 |
+| Checker | Version | Right answers it flagged | Wrong answers it passed | Cases run | Run |
+|---|---|---|---|---|---|
+| typed reader (the author's own) | Agents main, 27 Dec 2026 | 6 of 12 | 6 of 9 | 21 of 21 | each build |
 
-| Cases | Right answers flagged | Wrong answers passed |
+Listed and not run:
+- [factgate 0.3.0](https://github.com/NORTHTEKDevs/factgate). It checks a claim against a fact set declared for each document. It has no entry point for a source text and an answer, so these cases do not fit it.
+
+| The author's reader | Right answers flagged | Wrong answers passed |
 |---|---|---|
 | The reader was changed after the case | 0 of 6 | 1 of 3 |
 | The reader has not been changed for it | 6 of 6 | 5 of 6 |
