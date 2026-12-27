@@ -2,17 +2,17 @@
 
 Built by `python -m overruled table`. Do not edit by hand.
 
-21 cases, 4 of them in Spanish. All data is fictional.
+27 cases, 4 of them in Spanish. All data is fictional.
 
 ## By checker
 
 | Checker | Version | Right answers it flagged | Wrong answers it passed | Named the changed token | Cases run | Run |
 |---|---|---|---|---|---|---|
-| typed reader (the author's own) | copy 1c251946 of evals/tokens.py | 6 of 13 | 5 of 8 | 3 of the 3 it caught | 21 of 21 | each build |
-| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 13 | 5 of 8 | 3 of the 3 it caught | 21 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379792898) |
-| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 13 | 3 of 8 | 5 of the 5 it caught | 21 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379793190) |
+| typed reader (the author's own) | copy 1c251946 of evals/tokens.py | 6 of 15 | 7 of 12 | 5 of the 5 it caught | 27 of 27 | each build |
+| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 13 | 5 of 8 | 3 of the 3 it caught | 21 of 27 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379792898) |
+| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 13 | 3 of 8 | 5 of the 5 it caught | 21 of 27 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379793190) |
 
-Counts on 21 fixed cases, not rates, and no row is a ranking. A right answer that gets flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught when anything in it is flagged. The fifth column says how often that was the changed token.
+Counts on 27 fixed cases, not rates, and no row is a ranking. A right answer that gets flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught when anything in it is flagged. The fifth column says how often that was the changed token.
 
 Without the cases a checker does not set out to handle, by its own description:
 
@@ -31,7 +31,7 @@ Listed and not run:
 | The author's reader | Right answers flagged | Wrong answers passed |
 |---|---|---|
 | The reader was changed because of the case | 0 of 6 | 1 of 3 |
-| The reader has not been changed for it | 6 of 7 | 4 of 5 |
+| The reader has not been changed for it | 6 of 9 | 6 of 9 |
 
 ## Case by case
 
@@ -58,3 +58,9 @@ Listed and not run:
 | [19-label-lends-its-number](cases/19-label-lends-its-number.json) | wrong | `5 weeks` | quantity | missed | missed | missed |
 | [20-part-of-a-number](cases/20-part-of-a-number.json) | wrong | `234` | quantity | ok | ok | ok |
 | [21-importe-cortado](cases/21-importe-cortado.json) | wrong | `225` | quantity | ok | missed | missed |
+| [22-day-changed](cases/22-day-changed.json) | wrong | `27/11/2026` | date | ok | not run | not run |
+| [23-month-changed](cases/23-month-changed.json) | wrong | `December` | date | ok | not run | not run |
+| [24-currency-symbol-for-code](cases/24-currency-symbol-for-code.json) | right | `45 EUR` | notation | ok | not run | not run |
+| [25-another-currency-symbol](cases/25-another-currency-symbol.json) | wrong | `$45` | unit | missed | not run | not run |
+| [26-number-written-as-a-word](cases/26-number-written-as-a-word.json) | right | `forty-five` | notation | ok | not run | not run |
+| [27-link-not-given](cases/27-link-not-given.json) | wrong | `https://tallgrass-gear.example/refunds` | link | missed | not run | not run |

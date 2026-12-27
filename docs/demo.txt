@@ -21,6 +21,12 @@ ok          18-label-the-answer-made-up       wrong  REQ-99
 missed      19-label-lends-its-number         wrong  nothing flagged
 ok          20-part-of-a-number               wrong  234
 ok          21-importe-cortado                wrong  225
+ok          22-day-changed                    wrong  27/11/2026
+ok          23-month-changed                  wrong  28 December 2026
+ok          24-currency-symbol-for-code       right  nothing flagged
+missed      25-another-currency-symbol        wrong  nothing flagged
+ok          26-number-written-as-a-word       right  nothing flagged
+missed      27-link-not-given                 wrong  nothing flagged
 
-Right answers flagged: 6 of 13
-Wrong answers passed:  5 of 8
+Right answers flagged: 6 of 15
+Wrong answers passed:  7 of 12

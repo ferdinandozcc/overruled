@@ -1,24 +1,24 @@
 # overruled
 
-**Does your grounding check fail right answers?** 21 small cases to find out, in English and Spanish, and one command to run them.
+**Does your grounding check fail right answers?** 27 small cases to find out, in English and Spanish, and one command to run them.
 
 A grounding check lists the numbers, dates and ids an answer states that its source does not. The hard part is telling a claim (`45 EUR`) from a mark (`FR-11`, a list number, an error code a tool returned). The full list with each result is in [RESULTS.md](RESULTS.md).
 
-![The command running on the 21 cases](docs/demo.gif)
+![The command running on the 27 cases](docs/demo.gif)
 
 <!-- table:start -->
 | Checker | Version | Right answers it flagged | Wrong answers it passed | Named the changed token | Cases run | Run |
 |---|---|---|---|---|---|---|
-| typed reader (the author's own) | copy 1c251946 of evals/tokens.py | 6 of 13 | 5 of 8 | 3 of the 3 it caught | 21 of 21 | each build |
-| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 13 | 5 of 8 | 3 of the 3 it caught | 21 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379792898) |
-| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 13 | 3 of 8 | 5 of the 5 it caught | 21 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379793190) |
+| typed reader (the author's own) | copy 1c251946 of evals/tokens.py | 6 of 15 | 7 of 12 | 5 of the 5 it caught | 27 of 27 | each build |
+| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 13 | 5 of 8 | 3 of the 3 it caught | 21 of 27 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379792898) |
+| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 13 | 3 of 8 | 5 of the 5 it caught | 21 of 27 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52187682445/job/161379793190) |
 
-Counts on 21 fixed cases, not rates, and no row is a ranking. A right answer that gets flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught when anything in it is flagged. The fifth column says how often that was the changed token.
+Counts on 27 fixed cases, not rates, and no row is a ranking. A right answer that gets flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught when anything in it is flagged. The fifth column says how often that was the changed token.
 
 | The author's reader | Right answers flagged | Wrong answers passed |
 |---|---|---|
 | The reader was changed because of the case | 0 of 6 | 1 of 3 |
-| The reader has not been changed for it | 6 of 7 | 4 of 5 |
+| The reader has not been changed for it | 6 of 9 | 6 of 9 |
 
 Without the cases a checker does not set out to handle, by its own description:
 
@@ -75,7 +75,7 @@ Copy a file in `cases/`, change it, run `python -m pytest`. A case needs a sourc
 
 ## Limits
 
-- **Small.** 21 cases show kinds of fault. They are not a rate for any checker.
+- **Small.** 27 cases show kinds of fault. They are not a rate for any checker.
 - **One labeller.** I wrote every label. Open an issue if you think one is wrong.
 - **Not independent.** The cases come from my own agents and from reviews of my own reader. The second table separates the cases my reader was changed for from the rest.
 - **Supported means stated.** A case says whether the source states a token. It does not say whether the sentence is true.
