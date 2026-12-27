@@ -2,30 +2,38 @@
 
 **Does your grounding check fail right answers?** 21 small cases to find out, in English and Spanish, and one command to run them.
 
-A grounding check lists the numbers, dates and ids an answer states that its source does not. The hard part is not comparing values. It is telling a claim (`45 EUR`) from a mark (`FR-11`, a list number, an error code a tool returned). These cases come from a record of real model answers that a check got wrong in both directions.
+A grounding check lists the numbers, dates and ids an answer states that its source does not. The hard part is telling a claim (`45 EUR`) from a mark (`FR-11`, a list number, an error code a tool returned). The full list with each result is in [RESULTS.md](RESULTS.md).
 
 ![The command running on the 21 cases](docs/demo.gif)
 
 <!-- table:start -->
-| Checker | Version | Right answers it flagged | Wrong answers it passed | Cases run | Run |
-|---|---|---|---|---|---|
-| typed reader (the author's own) | Agents main, 27 Dec 2026 | 6 of 12 | 6 of 9 | 21 of 21 | each build |
-| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 12 | 6 of 9 | 21 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52183507107/job/161366279854) |
-| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 12 | 4 of 9 | 21 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52183507107/job/161366280167) |
+| Checker | Version | Right answers it flagged | Wrong answers it passed | Named the changed token | Cases run | Run |
+|---|---|---|---|---|---|---|
+| typed reader (the author's own) | copy 1c251946 of evals/tokens.py | 6 of 12 | 6 of 9 | 3 of the 3 it caught | 21 of 21 | each build |
+| [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 0 of 0 | 0 of 0 | 0 of the 0 it caught | 0 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52183507107/job/161366279854) |
+| [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 0 of 0 | 0 of 0 | 0 of the 0 it caught | 0 of 21 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52183507107/job/161366280167) |
 
-- **numaudit.** It checks numbers only. Its own page says it skips dates, list markers and numbers that are part of a name, so the cases about a unit, a currency, a date or a label are outside what it sets out to do.
-- **SHOR.** It matches entities by their text. Its own page says it does not match equivalents written another way.
-
-Listed and not run:
-- [factgate 0.3.0](https://github.com/NORTHTEKDevs/factgate). It checks a claim against a fact set declared for each document. It has no entry point for a source text and an answer, so these cases do not fit it.
+Counts on 21 fixed cases, not rates, and no row is a ranking. A right answer that gets flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught when anything in it is flagged. The fifth column says how often that was the changed token.
 
 | The author's reader | Right answers flagged | Wrong answers passed |
 |---|---|---|
-| The reader was changed after the case | 0 of 6 | 1 of 3 |
+| The reader was changed because of the case | 0 of 6 | 1 of 3 |
 | The reader has not been changed for it | 6 of 6 | 5 of 6 |
+
+Without the cases a checker does not set out to handle, by its own description:
+
+| Checker | Cases left out | Right answers it flagged | Wrong answers it passed |
+|---|---|---|---|
+| [numaudit](https://github.com/tsurutanmen/numaudit) | 0 | 0 of 0 | 0 of 0 |
+
+- **numaudit.** It checks numbers only. Its own page says it skips dates, list markers and numbers that are part of a name, so the wrong answers whose fault is a unit, a currency, a date or a label are outside what it sets out to do. They are counted apart in the second table. Which cases those are is my reading of its page, and its author can correct it.
+- **SHOR.** It matches entities by their text. Its own page says it does not match equivalents written another way, which covers the cases about notation. Dates are among the entities it reads, so no case is counted as outside its aim.
+
+Listed and not run:
+- [factgate 0.3.0](https://github.com/NORTHTEKDevs/factgate). As far as its documentation shows, it expects a fact set declared for each document. These cases give a free source text and an answer, so running it would mean writing a fact set per case. It is left unscored so as not to misrepresent it, and no adapter exists for it. A pull request with one is welcome.
 <!-- table:end -->
 
-The first row is my own reader. It passes the cases it was changed for and fails most of the ones it had not seen. That is the reason this repo exists. No row is a ranking.
+The first row is my own reader. On the cases it was changed for it does well, and on the ones it had not seen it flags every right answer. So few cases prove nothing. They are why the list is public.
 
 ## Try it
 
@@ -35,15 +43,15 @@ cd overruled
 python -m overruled run --checker adapters.typed_reader
 ```
 
-Python 3.10 or later. Nothing to install, no key, no model, no network.
+Python 3.10 or later. This run needs nothing installed, no key, no model and no network. The rows of the other checkers were made in CI, each from one pinned package.
 
 ## Run your own checker
 
 1. Copy `adapters/template.py` to `adapters/yours.py`.
-2. Make `check(source, answer)` return the tokens your checker flags.
+2. Make `check(seen, answer)` return the list of tokens your checker flags. `seen` is the source plus anything a tool returned to the author of the answer.
 3. Run `python -m overruled run --checker adapters.yours`.
 
-A right answer should come back with nothing flagged. A wrong answer should come back with something. Add `--strict` to exit 1 when a case is not ok, so it can run in your CI.
+A right answer should come back with nothing flagged. A wrong answer should come back with something. Passing every case does not mean a checker is correct. It means it passed these. Add `--strict` to exit 1 when a case is not ok, so it can run in your CI.
 
 ## What a case looks like
 
@@ -59,11 +67,11 @@ A right answer should come back with nothing flagged. A wrong answer should come
 }
 ```
 
-Every case is one file in [`cases/`](cases). The full list with each result is in [RESULTS.md](RESULTS.md).
+Every case is one file in [`cases/`](cases).
 
 ## Add a case
 
-Copy a file in `cases/`, change it, run `python -m pytest`. A case needs a source, an answer, the token in question, what that token is, and one sentence on why. Wrong answers are made by changing one token in a right one, so nobody has to argue about the truth. Fictional data only.
+Copy a file in `cases/`, change it, run `python -m pytest`. A case needs a source, an answer, the token in question, what that token is, and one sentence on why. A wrong answer is usually a right one with one token changed, so the truth is known by how it was made. Where a case is not made that way, its file says so. Fictional data only.
 
 ## Limits
 
@@ -72,10 +80,12 @@ Copy a file in `cases/`, change it, run `python -m pytest`. A case needs a sourc
 - **Not independent.** The cases come from my own agents and from reviews of my own reader. The second table separates the cases my reader was changed for from the rest.
 - **Supported means stated.** A case says whether the source states a token. It does not say whether the sentence is true.
 - **Easy errors.** One changed token is the simple end of what goes wrong. A checker built for subtler faults is not rewarded here.
-- **Defaults only.** Every checker runs with its default settings, at the version shown, in a job with the network off. A better setup may exist. If you maintain one of them, a pull request to its adapter is welcome and your adapter replaces mine.
-- **Caught means anything flagged.** A wrong answer counts as caught when the checker flags something in it, even if for another reason.
-- **Not every case fits every checker.** A tool that only checks numbers is not built for the cases about a unit or a label. The notes under the table say so.
-- **Not first.** Many tools check numbers against a source. What is new here is a public list of the cases a check gets wrong.
+- **Defaults only.** Every checker runs with its default settings, at the version shown, with the network off while it runs. Installing it uses the network, and the switch is not a sandbox. Only tools that need no other package can be listed this way. A row changes only through a commit I merge. A better setup may exist. If you maintain one of them, a pull request to its adapter is welcome and your adapter replaces mine.
+- **Caught means anything flagged.** A wrong answer counts as caught when the checker flags something in it, even if for another reason. The table says how often it was the changed token.
+- **No way to say unsure.** A checker cannot answer "not checked" here yet, so a careful tool that abstains is counted as if it had passed the answer.
+- **Not every case fits every checker.** A tool that only checks numbers is not built for the cases about a unit or a label. Those are counted apart under the main table, and which cases they are is my reading of each tool's own page.
+- **Not first.** Many tools check numbers against a source. What I could not find elsewhere is a public list of the cases a check gets wrong, with each label and its reason.
+- **A snapshot.** Each row carries the date of its run. Tools change after that date.
 
 ## How it is built
 

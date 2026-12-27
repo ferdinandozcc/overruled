@@ -29,8 +29,9 @@ class Case:
 
     @property
     def stamp(self) -> str:
-        """Changes when what a checker is given changes, so an old recorded result is not counted."""
-        return hashlib.sha256(f"{self.seen}\x00{self.answer}\x00{self.answer_is}".encode()).hexdigest()[:12]
+        """Changes when anything that decides a verdict changes, so an old recorded result is not counted."""
+        what = [self.language, self.answer_is, self.source, list(self.material), self.answer, self.token, self.token_is]
+        return hashlib.sha256(json.dumps(what, ensure_ascii=False).encode()).hexdigest()[:12]
 
     @property
     def seen(self) -> str:
@@ -53,6 +54,8 @@ def problems(raw: dict, name: str) -> list[str]:
         out.append(f"{name}: language must be en or es")
     if raw["fictional"] is not True:
         out.append(f"{name}: only fictional data, marked fictional: true")
+    if raw["answer_is"] == "wrong" and str(raw["token"]) not in str(raw["answer"]):
+        out.append(f"{name}: the token of a wrong answer must be written in the answer")
     for key in ("source", "answer", "token", "token_is", "why", "origin"):
         if not str(raw[key]).strip():
             out.append(f"{name}: {key} is empty")
@@ -80,12 +83,22 @@ class Result:
     error: str = ""
 
     @property
+    def named(self) -> bool:
+        """For a wrong answer: was the changed token among what the checker flagged, or only something else?"""
+        want = _plain(self.case.token)
+        return any(want in _plain(f) or _plain(f) in want for f in self.flagged if _plain(f))
+
+    @property
     def verdict(self) -> str:
         if self.error:
             return "error"
         if self.case.answer_is == "right":
             return "ok" if not self.flagged else "false alarm"
         return "ok" if self.flagged else "missed"
+
+
+def _plain(text: str) -> str:
+    return "".join(text.lower().split())
 
 
 def checker(module: str):
@@ -100,8 +113,10 @@ def run(module: str, cases: list[Case] | None = None) -> list[Result]:
     found, out = checker(module), []
     for case in cases if cases is not None else load():
         try:
-            flagged = tuple(str(x) for x in found.check(case.seen, case.answer))
-            out.append(Result(case, flagged))
+            got = found.check(case.seen, case.answer)
+            if isinstance(got, (str, bytes)) or not hasattr(got, "__iter__"):
+                raise TypeError("check() must return a list of the tokens it flags")
+            out.append(Result(case, tuple(dict.fromkeys(str(x) for x in got))))
         except Exception as error:  # noqa: BLE001  a crash is never a verdict
             out.append(Result(case, (), f"{type(error).__name__}: {error}"))
     return out
@@ -113,6 +128,7 @@ def counts(results: list[Result]) -> dict[str, int]:
     return {
         "right": len(right), "false_alarms": sum(r.verdict == "false alarm" for r in right),
         "wrong": len(wrong), "missed": sum(r.verdict == "missed" for r in wrong),
+        "named": sum(r.verdict == "ok" and r.named for r in wrong),
         "errors": sum(r.verdict == "error" for r in results),
     }
 

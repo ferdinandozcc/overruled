@@ -29,11 +29,11 @@ def _strings(found, out: list[str]) -> None:
             _strings(value, out)
 
 
-def check(source: str, answer: str) -> list[str]:
+def check(seen: str, answer: str) -> list[str]:
     with tempfile.TemporaryDirectory() as folder:
         doc, data = Path(folder) / "answer.md", Path(folder) / "source.txt"
         doc.write_text(answer, encoding="utf-8")
-        data.write_text(source, encoding="utf-8")
+        data.write_text(seen, encoding="utf-8")
         done = subprocess.run(["numaudit", str(doc), "--data", str(data), "--json"],
                               capture_output=True, text=True, timeout=60, check=False)
     if done.returncode == 0:

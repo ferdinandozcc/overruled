@@ -1,4 +1,4 @@
-typed reader (the author's own), Agents main, 27 Dec 2026
+typed reader (the author's own), copy 1c251946 of evals/tokens.py
 
 ok          01-label-read-as-number           right  nothing flagged
 ok          02-same-amount-other-notation     right  nothing flagged

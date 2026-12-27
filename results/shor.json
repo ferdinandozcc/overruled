@@ -6,7 +6,7 @@
  "run_date": "2026-12-27",
  "commit": "2b514ff0092e9fb72519f271e4704629109f937a",
  "settings": "defaults",
- "note": "It matches entities by their text. Its own page says it does not match equivalents written another way.",
+ "note": "It matches entities by their text. Its own page says it does not match equivalents written another way, which covers the cases about notation. Dates are among the entities it reads, so no case is counted as outside its aim.",
  "cases": {
   "01-label-read-as-number": {
    "error": "",

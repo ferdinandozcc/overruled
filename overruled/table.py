@@ -1,11 +1,12 @@
 """Every number in the README and in RESULTS.md is built here.
 
 The author's reader is run each time. Other checkers are never installed to build the table:
-their results are read from results/, where each file is one run in an isolated CI job.
+their results are read from results/, where each file is one run in its own CI job.
 """
 from __future__ import annotations
 
 import json
+from functools import lru_cache
 
 from overruled import core
 
@@ -13,8 +14,10 @@ OWN = "adapters.typed_reader"
 RESULTS = core.ROOT / "results"
 NOT_RUN = {  # listed, with the reason it has no row of numbers
     "factgate 0.3.0": ("https://github.com/NORTHTEKDevs/factgate",
-                       ("It checks a claim against a fact set declared for each document. "
-                        "It has no entry point for a source text and an answer, so these cases do not fit it.")),
+                       ("As far as its documentation shows, it expects a fact set declared for each document. These "
+                        "cases give a free source text and an answer, so running it would mean writing a fact set "
+                        "per case. It is left unscored so as not to misrepresent it, and no adapter exists for it. "
+                        "A pull request with one is welcome.")),
 }
 START, END = "<!-- table:start -->", "<!-- table:end -->"
 
@@ -23,22 +26,54 @@ def recorded() -> list[dict]:
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(RESULTS.glob("*.json"))]
 
 
-def _row(name: str, version: str, results: list[core.Result], where: str) -> str:
-    c = core.counts(results)
-    crashed = f", {c['errors']} crashed" if c["errors"] else ""
-    return (f"| {name} | {version} | {c['false_alarms']} of {c['right']} | {c['missed']} of {c['wrong']} | "
-            f"{len(results)} of {len(core.load())}{crashed} | {where} |")
+@lru_cache(maxsize=1)
+def own() -> tuple[core.Result, ...]:
+    return tuple(core.run(OWN))
+
+
+def entries() -> list[tuple[str, str, list[core.Result], str, dict]]:
+    """Name, version, results, where it ran, and the cases outside what the checker sets out to do."""
+    mine = core.checker(OWN)
+    out = [(mine.NAME, mine.VERSION, list(own()), "each build", {})]
+    for record in recorded():
+        name = f"[{record['checker']}]({record['home']})" if record.get("home") else record["checker"]
+        where = f"[{record['run_date']}]({record['run_url']})"
+        out.append((name, record["version"], core.from_record(record), where, record.get("out_of_scope", {})))
+    return out
 
 
 def summary() -> str:
-    rows = ["| Checker | Version | Right answers it flagged | Wrong answers it passed | Cases run | Run |",
-            "|---|---|---|---|---|---|"]
-    own = core.checker(OWN)
-    rows.append(_row(own.NAME, own.VERSION, core.run(OWN), "each build"))
-    for record in recorded():
-        name = f"[{record['checker']}]({record['home']})" if record.get("home") else record["checker"]
-        rows.append(_row(name, record["version"], core.from_record(record), f"[{record['run_date']}]({record['run_url']})"))
+    total = len(core.load())
+    rows = ["| Checker | Version | Right answers it flagged | Wrong answers it passed | Named the changed token | Cases run | Run |",
+            "|---|---|---|---|---|---|---|"]
+    for name, version, results, where, _ in entries():
+        c = core.counts(results)
+        caught = c["wrong"] - c["missed"]
+        crashed = f", {c['errors']} crashed" if c["errors"] else ""
+        rows.append(f"| {name} | {version} | {c['false_alarms']} of {c['right']} | {c['missed']} of {c['wrong']} | "
+                    f"{c['named']} of the {caught} it caught | {len(results)} of {total}{crashed} | {where} |")
     return "\n".join(rows)
+
+
+def legend() -> str:
+    return (f"Counts on {len(core.load())} fixed cases, not rates, and no row is a ranking. A right answer that gets "
+            "flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught "
+            "when anything in it is flagged. The fifth column says how often that was the changed token.")
+
+
+def in_scope() -> str:
+    """The same counts without the cases a checker does not set out to handle, by its own description."""
+    rows = []
+    for name, _, results, _, outside in entries():
+        if not outside:
+            continue
+        kept = [r for r in results if r.case.id not in outside]
+        c = core.counts(kept)
+        rows.append(f"| {name} | {len(results) - len(kept)} | {c['false_alarms']} of {c['right']} | {c['missed']} of {c['wrong']} |")
+    if not rows:
+        return ""
+    return "\n".join(["Without the cases a checker does not set out to handle, by its own description:", "",
+                      "| Checker | Cases left out | Right answers it flagged | Wrong answers it passed |", "|---|---|---|---|", *rows])
 
 
 def notes() -> str:
@@ -55,38 +90,41 @@ def not_run() -> str:
 
 def fresh() -> str:
     """The author's reader on the cases it was changed for, and on the ones it was not."""
-    results = core.run(OWN)
     rows = ["| The author's reader | Right answers flagged | Wrong answers passed |", "|---|---|---|"]
-    for label, flag in (("The reader was changed after the case", True), ("The reader has not been changed for it", False)):
-        c = core.counts([r for r in results if r.case.reader_changed_after is flag])
+    for label, flag in (("The reader was changed because of the case", True), ("The reader has not been changed for it", False)):
+        c = core.counts([r for r in own() if r.case.reader_changed_after is flag])
         rows.append(f"| {label} | {c['false_alarms']} of {c['right']} | {c['missed']} of {c['wrong']} |")
     return "\n".join(rows)
 
 
 def per_case() -> str:
-    columns = [("The author's reader", {r.case.id: r.verdict for r in core.run(OWN)})]
-    columns += [(rec["checker"], {r.case.id: r.verdict for r in core.from_record(rec)}) for rec in recorded()]
-    rows = ["| Case | The answer is | The token | What it is | " + " | ".join(n for n, _ in columns) + " |",
+    def cell(r: core.Result) -> str:
+        if r.case.answer_is == "wrong" and r.verdict == "ok" and not r.named:
+            return "ok, by another token"
+        return r.verdict
+
+    columns = [(name.split("]")[0].lstrip("["), {r.case.id: cell(r) for r in results}, outside)
+               for name, _, results, _, outside in entries()]
+    rows = ["| Case | The answer is | The token | What it is | " + " | ".join(n for n, _, _ in columns) + " |",
             "|---|---|---|---|" + "---|" * len(columns)]
     for c in core.load():
-        cells = " | ".join(v.get(c.id, "not run") for _, v in columns)
+        cells = " | ".join(v.get(c.id, "not run") + (" (outside its aim)" if c.id in outside else "") for _, v, outside in columns)
         rows.append(f"| [{c.id}](cases/{c.id}.json) | {c.answer_is} | `{c.token}` | {c.token_is} | {cells} |")
     return "\n".join(rows)
 
 
 def block() -> str:
-    parts = [summary(), notes(), not_run(), fresh()]
+    parts = [summary(), legend(), fresh(), in_scope(), notes(), not_run()]
     return START + "\n" + "\n\n".join(p for p in parts if p) + "\n" + END
 
 
 def results_page() -> str:
     cases = core.load()
-    return (
-        "# Results\n\nBuilt by `python -m overruled table`. Do not edit by hand.\n\n"
-        f"{len(cases)} cases, {sum(c.language == 'es' for c in cases)} of them in Spanish. All data is fictional.\n\n"
-        f"## By checker\n\n{summary()}\n\n{notes()}\n\n{not_run()}\n\n## The author's reader, old cases and new ones\n\n{fresh()}\n\n"
-        f"## Case by case\n\n{per_case()}\n"
-    )
+    parts = ["# Results\n\nBuilt by `python -m overruled table`. Do not edit by hand.",
+             f"{len(cases)} cases, {sum(c.language == 'es' for c in cases)} of them in Spanish. All data is fictional.",
+             f"## By checker\n\n{summary()}", legend(), in_scope(), notes(), not_run(),
+             f"## The author's reader, old cases and new ones\n\n{fresh()}", f"## Case by case\n\n{per_case()}"]
+    return "\n\n".join(p for p in parts if p) + "\n"
 
 
 def write(check: bool = False) -> int:

@@ -1,6 +1,7 @@
 name: Outside checkers
 # Runs other people's checkers on the cases. Each one in its own job: a read-only token, no secrets,
-# one hash-pinned package installed with no dependencies, and no network while it runs.
+# one hash-pinned wheel installed with no dependencies (the install uses the network), and no network while
+# the checker runs. That is a network switch, not a sandbox: the checker can still read the checkout.
 on:
   workflow_dispatch:
   pull_request:
@@ -9,6 +10,8 @@ permissions:
   contents: read
 jobs:
   run:
+    # Only by hand, or from a branch of this repository. A pull request from a fork never starts it.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     strategy:
@@ -23,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install one pinned package, nothing else
-        run: pip install --no-deps --require-hashes -r adapters/requirements/${{ matrix.checker }}.txt
+        run: pip install --no-deps --only-binary=:all: --require-hashes -r adapters/requirements/${{ matrix.checker }}.txt
       - name: Run it on every case with the network off
         run: |
           sudo unshare --net -- sudo -u "$USER" env "PATH=$PATH" \

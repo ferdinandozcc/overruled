@@ -6,7 +6,7 @@
  "run_date": "2026-12-27",
  "commit": "2b514ff0092e9fb72519f271e4704629109f937a",
  "settings": "defaults",
- "note": "It checks numbers only. Its own page says it skips dates, list markers and numbers that are part of a name, so the cases about a unit, a currency, a date or a label are outside what it sets out to do.",
+ "note": "It checks numbers only. Its own page says it skips dates, list markers and numbers that are part of a name, so the wrong answers whose fault is a unit, a currency, a date or a label are outside what it sets out to do. They are counted apart in the second table. Which cases those are is my reading of its page, and its author can correct it.",
  "cases": {
   "01-label-read-as-number": {
    "error": "",
@@ -155,5 +155,12 @@
    "stamp": "14c38efe9ec4",
    "verdict": "missed"
   }
+ },
+ "out_of_scope": {
+  "13-currency-changed": "The fault is not a number, and numaudit's page says it checks numbers only.",
+  "14-unit-changed": "The fault is not a number, and numaudit's page says it checks numbers only.",
+  "15-day-and-month-swapped": "Its page says it skips dates.",
+  "16-year-added": "Its page says it skips dates.",
+  "18-label-the-answer-made-up": "Its page says it skips numbers that are part of a name."
  }
 }

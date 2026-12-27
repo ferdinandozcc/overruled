@@ -8,8 +8,8 @@ VERSION = "reshimu-shor 0.2.0, defaults"
 HOME = "https://github.com/reshimu/shor"
 
 
-def check(source: str, answer: str) -> list[str]:
+def check(seen: str, answer: str) -> list[str]:
     from reshimu_shor import classify
 
-    result = classify(answer, source)
+    result = classify(answer, seen)  # classify(output, context), as its README gives it
     return [entity.text for entity in result.entities if not entity.found]
