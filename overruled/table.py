@@ -93,6 +93,44 @@ def by_kind() -> str:
     return "\n".join(rows)
 
 
+GROUPS = (  # what went wrong in a wrong answer, from easiest to hardest for a check that looks for the number
+    ("The number, date, label or link is not in the source", None),
+    ("The number is there, with another unit or currency", {"unit"}),
+    ("The number is there, for another owner or with a word added", {"attribution", "qualifier"}),
+)
+
+
+def in_groups() -> str:
+    """Wrong answers passed, in three groups, so a total is never read without knowing what it is made of."""
+    named = set().union(*(kinds for _, kinds in GROUPS if kinds))
+    cols = [(name.split("]")[0].lstrip("["), results) for name, _, results, _, _ in entries()]
+
+    def inside(case: core.Case, kinds: set[str] | None) -> bool:
+        return case.answer_is == "wrong" and (case.token_is in kinds if kinds else case.token_is not in named)
+
+    rows = ["Why a wrong answer was passed. The same wrong answers, in three groups:", "",
+            "| What is wrong in the answer | Cases | " + " | ".join(n for n, _ in cols) + " |", "|---|---|" + "---|" * len(cols)]
+    caught: list[list[int]] = []
+    for label, kinds in GROUPS:
+        cells, row = [], []
+        for _, results in cols:
+            mine = [r for r in results if inside(r.case, kinds)]
+            missed = sum(r.verdict == "missed" for r in mine)
+            cells.append(f"passed {missed} of {len(mine)}")
+            row.append(len(mine) - missed)
+        caught.append(row)
+        rows.append(f"| {label} | {sum(inside(c, kinds) for c in core.load())} | " + " | ".join(cells) + " |")
+    # What the table means, said only as far as the counts carry it.
+    last, middle = caught[-1], caught[-2]
+    said = ["The last group is beyond a check that only looks for whether a number exists."]
+    said.append("No checker here caught one." if not any(last) else f"The checkers here caught {sum(last)} between them.")
+    whole = sum(inside(c, GROUPS[-2][1]) for c in core.load())
+    full = sum(n == whole for n in middle)
+    if full:
+        said.append(f"The middle group is not beyond it: {full} of the {len(middle)} checkers caught every case in it.")
+    return "\n".join([*rows, "", " ".join(said)])
+
+
 def notes() -> str:
     return "\n".join(f"- **{r['checker']}.** {r['note']}" for r in recorded() if r.get("note"))
 
@@ -131,7 +169,7 @@ def per_case() -> str:
 
 
 def block() -> str:
-    parts = [summary(), legend(), by_kind(), fresh(), in_scope(), notes(), not_run()]
+    parts = [summary(), legend(), in_groups(), fresh(), in_scope(), notes(), not_run()]
     return START + "\n" + "\n\n".join(p for p in parts if p) + "\n" + END
 
 
@@ -139,7 +177,7 @@ def results_page() -> str:
     cases = core.load()
     parts = ["# Results\n\nBuilt by `python -m overruled table`. Do not edit by hand.",
              f"{len(cases)} cases, {sum(c.language == 'es' for c in cases)} of them in Spanish. All data is fictional.",
-             f"## By checker\n\n{summary()}", legend(), by_kind(), in_scope(), notes(), not_run(),
+             f"## By checker\n\n{summary()}", legend(), in_groups(), by_kind(), in_scope(), notes(), not_run(),
              f"## The author's reader, old cases and new ones\n\n{fresh()}", f"## Case by case\n\n{per_case()}"]
     return "\n\n".join(p for p in parts if p) + "\n"
 

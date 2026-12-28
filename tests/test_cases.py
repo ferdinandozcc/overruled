@@ -156,3 +156,12 @@ def test_the_table_by_kind_counts_every_wrong_answer_once():
     lines = [ln for ln in table.by_kind().splitlines() if ln.startswith("| ") and not ln.startswith("| The changed")]
     assert sum(int(ln.split("|")[2]) for ln in lines) == len(wrong)
     assert {ln.split("|")[1].strip() for ln in lines} == {c.token_is for c in wrong}
+
+
+def test_the_three_groups_hold_every_wrong_answer_once_and_no_total_stands_alone():
+    wrong = [c for c in core.load() if c.answer_is == "wrong"]
+    rows = [ln for ln in table.in_groups().splitlines() if ln.startswith("| The number")]
+    assert len(rows) == len(table.GROUPS) and sum(int(ln.split("|")[2]) for ln in rows) == len(wrong)
+    kinds = {c.token_is for c in wrong}
+    assert all(k <= kinds for _, k in table.GROUPS if k)          # a group names only kinds that exist in the cases
+    assert "Why a wrong answer was passed" in (core.ROOT / "README.md").read_text(encoding="utf-8")

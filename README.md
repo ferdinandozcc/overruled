@@ -2,7 +2,9 @@
 
 **Does your grounding check fail right answers?** 38 small cases to find out, in English and Spanish, and one command to run them.
 
-A grounding check lists the numbers, dates and ids an answer states that its source does not. The hard part is telling a claim (`45 EUR`) from a mark (`FR-11`, a list number, an error code a tool returned). Some cases go one step further on purpose. The number is in the source, with another unit or for another owner. A check that only looks for the number cannot catch those, by design, and the table by kind of fault shows them apart. The full list with each result is in [RESULTS.md](RESULTS.md).
+A grounding check lists the numbers, dates and ids an answer states that its source does not. The hard part is telling a claim (`45 EUR`) from a mark (`FR-11`, a list number, an error code a tool returned). Some cases go one step further on purpose. The number is in the source, with another unit or for another owner. A check that only looks for the number cannot catch those, by design, and the tables show them apart.
+
+A grounding check can run live on every reply, or as a grader before a release. Either way, these cases say how far to trust it. The full list with each result is in [RESULTS.md](RESULTS.md).
 
 ![The command running on the 38 cases](docs/demo.gif)
 
@@ -15,18 +17,15 @@ A grounding check lists the numbers, dates and ids an answer states that its sou
 
 Counts on 38 fixed cases, not rates, and no row is a ranking. A right answer that gets flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught when anything in it is flagged. The fifth column says how often that was the changed token.
 
-Wrong answers passed, by what the changed token is:
+Why a wrong answer was passed. The same wrong answers, in three groups:
 
-| The changed token is | Cases | typed reader (the author's own) | numaudit | SHOR |
+| What is wrong in the answer | Cases | typed reader (the author's own) | numaudit | SHOR |
 |---|---|---|---|---|
-| attribution | 3 | 3 of 3 | 3 of 3 | 3 of 3 |
-| date | 3 | 1 of 3 | 1 of 3 | 1 of 3 |
-| label | 1 | 0 of 1 | 1 of 1 | 0 of 1 |
-| link | 1 | 1 of 1 | 1 of 1 | 0 of 1 |
-| qualifier | 1 | 1 of 1 | 1 of 1 | 1 of 1 |
-| quantity | 4 | 1 of 4 | 2 of 4 | 2 of 4 |
-| sign | 1 | 1 of 1 | 0 of 1 | 0 of 1 |
-| unit | 5 | 4 of 5 | 5 of 5 | 0 of 5 |
+| The number, date, label or link is not in the source | 10 | passed 4 of 10 | passed 5 of 10 | passed 3 of 10 |
+| The number is there, with another unit or currency | 5 | passed 4 of 5 | passed 5 of 5 | passed 0 of 5 |
+| The number is there, for another owner or with a word added | 4 | passed 4 of 4 | passed 4 of 4 | passed 4 of 4 |
+
+The last group is beyond a check that only looks for whether a number exists. No checker here caught one. The middle group is not beyond it: 1 of the 3 checkers caught every case in it.
 
 | The author's reader | Right answers flagged | Wrong answers passed |
 |---|---|---|
