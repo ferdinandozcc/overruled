@@ -14,6 +14,16 @@ Built by `python -m overruled table`. Do not edit by hand.
 
 Counts on 38 fixed cases, not rates, and no row is a ranking. A right answer that gets flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught when anything in it is flagged. The fifth column says how often that was the changed token.
 
+Why a wrong answer was passed. The same wrong answers, in three groups:
+
+| What is wrong in the answer | Cases | typed reader (the author's own) | numaudit | SHOR |
+|---|---|---|---|---|
+| The number, date, label or link is not in the source | 10 | passed 4 of 10 | passed 5 of 10 | passed 3 of 10 |
+| The number is there, with another unit or currency | 5 | passed 4 of 5 | passed 5 of 5 | passed 0 of 5 |
+| The number is there, for another owner or with a word added | 4 | passed 4 of 4 | passed 4 of 4 | passed 4 of 4 |
+
+The last group is beyond a check that only looks for whether a number exists. No checker here caught one. The middle group is not beyond it: 1 of the 3 checkers caught every case in it.
+
 Wrong answers passed, by what the changed token is:
 
 | The changed token is | Cases | typed reader (the author's own) | numaudit | SHOR |
