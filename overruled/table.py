@@ -152,12 +152,14 @@ def fresh() -> str:
     return "\n".join(rows)
 
 
-def per_case() -> str:
-    def cell(r: core.Result) -> str:
-        if r.case.answer_is == "wrong" and r.verdict == "ok" and not r.named:
-            return "ok, by another token"
-        return r.verdict
+def cell(r: core.Result) -> str:
+    """One checker on one case, in a word or two. The case-by-case table and the demo page both say it this way."""
+    if r.case.answer_is == "wrong" and r.verdict == "ok" and not r.named:
+        return "ok, by another token"
+    return r.verdict
 
+
+def per_case() -> str:
     columns = [(name.split("]")[0].lstrip("["), {r.case.id: cell(r) for r in results}, outside)
                for name, _, results, _, outside in entries()]
     rows = ["| Case | The answer is | The token | What it is | " + " | ".join(n for n, _, _ in columns) + " |",

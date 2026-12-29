@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>overruled, does your grounding check fail right answers?</title>
+<meta name="description" content="{{cases}} small cases, each a source, an answer and one token in question. Make the call yourself, then see what {{checkers}} checkers did. Fictional data.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="overruled, does your grounding check fail right answers?">
+<meta property="og:description" content="{{cases}} small cases, each a source, an answer and one token in question. Make the call yourself, then see what {{checkers}} checkers did. Fictional data.">
+<meta property="og:image" content="https://ferdinandozcc.github.io/overruled/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ferdinandozcc.github.io/overruled/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(data:font/woff2;base64,/*FONT*/) format("woff2");font-weight:400 900;font-style:normal;font-display:block}
+:root{--paper:#F3F6F5;--ink:#142326;--muted:#55676A;--line:#D6DFDC;--pine:#173F44;--pine2:#2C6A6F;--mark:#E6F36B;--good:#1B7848;--bad:#B42318;--soft:#B9D0CD;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}
+.in{max-width:1120px;margin:0 auto;padding:0 28px}
+a{color:var(--pine2);text-underline-offset:3px}
+a:hover{color:var(--pine)}
+:focus-visible{outline:3px solid var(--pine2);outline-offset:2px;border-radius:4px}
+code{font-family:var(--mono);font-size:.9em;background:#E8EEEC;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+
+header{padding:38px 0 0}
+h1{font-size:52px;line-height:.95;letter-spacing:-.035em;font-weight:800;margin:0 0 14px;color:var(--pine)}
+.lead{margin:0;max-width:26ch;font-size:27px;line-height:1.18;letter-spacing:-.012em;font-weight:500}
+.sub{margin:14px 0 0;max-width:68ch;color:var(--muted)}
+.out{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600}
+
+.fz-guide{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:26px 0 0}
+.fz-guide-t{font-weight:700;color:var(--pine);margin-right:6px;font-size:14px}
+.fz-step{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px 5px 5px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);text-align:left;line-height:1.25}
+.fz-step:hover{border-color:var(--pine2)}
+.fz-n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--pine);color:#fff;font-weight:700;font-size:12.5px;display:grid;place-items:center}
+.fz-step.seen .fz-n{background:var(--mark);color:var(--ink)}
+.fz-hit{outline:3px solid var(--ink)!important;outline-offset:5px;border-radius:6px;position:relative;scroll-margin:140px;animation:fzin .9s ease-out 1}
+.fz-hit::after{content:attr(data-fz-look);position:absolute;top:-17px;right:14px;background:var(--mark);color:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:700;font-size:12.5px;line-height:1;letter-spacing:0;padding:6px 11px;border-radius:999px;border:2px solid var(--ink);z-index:30;pointer-events:none}
+.stage .fz-hit{outline-color:var(--mark)!important}
+.stage .ruling .fz-hit{outline-color:var(--ink)!important}
+@keyframes fzin{from{outline-offset:18px}to{outline-offset:5px}}
+@media (prefers-reduced-motion:reduce){.fz-hit{animation:none}}
+
+.stage{background:var(--pine);color:#fff;border-radius:14px;padding:22px 24px 24px;margin:16px 0 10px}
+.stage :focus-visible{outline-color:var(--mark)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+.top h2{margin:0;font-size:21px;font-weight:650;letter-spacing:-.01em}
+.top p{margin:2px 0 0;color:var(--soft);font-size:14.5px}
+.nav{display:flex;gap:8px}
+.nav button{font:inherit;font-weight:600;font-size:14.5px;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.45);border-radius:8px;padding:6px 13px;cursor:pointer}
+.nav button:hover{border-color:#fff}
+.sheets{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 20px}
+.sheet{background:#fff;color:var(--ink);border-radius:10px;padding:15px 18px 18px;min-height:128px}
+.sheet h3{margin:0 0 8px;font-size:14px;font-weight:650;color:var(--muted)}
+.sheet p{margin:0;font-size:20px;line-height:1.42;letter-spacing:-.005em;overflow-wrap:anywhere}
+mark{background:var(--mark);color:inherit;padding:1px 5px;border-radius:4px;font-weight:650}
+.tool{margin-top:14px;padding-top:11px;border-top:1.5px dashed var(--line)}
+.tool code{display:block;margin-top:2px;padding:8px 10px;font-size:15px}
+.ask{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}
+.ask h2{margin:0 8px 0 0;font-size:22px;font-weight:650;letter-spacing:-.01em}
+.btn{font:inherit;font-weight:700;padding:9px 18px;border-radius:9px;border:2px solid var(--mark);cursor:pointer}
+.btn.flag{background:var(--mark);color:var(--pine)}
+.btn.pass{background:transparent;color:#fff;border-color:#fff}
+.btn.pass:hover{background:rgba(255,255,255,.1)}
+.btn.quiet{background:none;border-color:transparent;color:var(--soft);font-weight:500;text-decoration:underline;text-underline-offset:3px;padding:9px 4px}
+.btn.quiet:hover{color:#fff}
+
+.ruling{background:#fff;color:var(--ink);border-radius:10px;padding:18px 20px 20px;margin-top:4px}
+.ruling .label{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.ruling .label.wrong{color:var(--bad)}
+.ruling .label.right{color:var(--good)}
+.ruling .why{margin:4px 0 0;font-size:17.5px;max-width:72ch}
+.ruling .you{margin:10px 0 0;color:var(--muted)}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:14px 0 0;font-size:15px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0}
+.calls{margin:16px 0 0;border-top:1.5px solid var(--pine)}
+.call{display:grid;grid-template-columns:minmax(170px,1fr) 2fr max-content;gap:4px 18px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.call .who{font-weight:650}
+.call .who small{display:block;font-weight:400;color:var(--muted);font-size:13px;line-height:1.35}
+.call .aim{grid-column:2 / -1;color:var(--muted);font-size:14px}
+.chip{display:inline-block;padding:2px 11px;border-radius:999px;font-weight:650;font-size:14px;white-space:nowrap}
+.chip.good{background:#E1F0E7;color:var(--good)}
+.chip.bad{background:#FAE5E2;color:var(--bad)}
+.chip.muted{background:#E8EEEC;color:var(--muted)}
+.after{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px}
+.after .btn{border-color:var(--pine);background:var(--pine);color:#fff}
+.after span{color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.ruling{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+section{margin:54px 0 0}
+section>h2{margin:0 0 6px;font-size:30px;line-height:1.1;letter-spacing:-.022em;font-weight:750;color:var(--pine)}
+section>.note{margin:0 0 16px;max-width:72ch;color:var(--muted)}
+.scroll{overflow-x:auto}
+.scroll table{min-width:680px}
+.counts td a{white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 6px}
+th{text-align:left;font-weight:650;color:var(--muted);padding:8px 12px 8px 0;border-bottom:1.5px solid var(--pine);vertical-align:bottom}
+td,tbody th{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tbody th{color:var(--ink);font-weight:600;white-space:nowrap}
+#all{min-width:820px}
+#all td:nth-child(4){white-space:nowrap}
+#all tbody tr{cursor:pointer}
+#all tbody tr:hover,#all tbody tr.on{background:#fff}
+#all tbody tr.on th{box-shadow:inset 3px 0 0 var(--pine)}
+#all th:first-child,#all tbody th{padding-left:10px}
+#all button{font:inherit;font-weight:600;color:var(--pine);background:none;border:0;padding:0;cursor:pointer;text-align:left}
+#all .n{display:inline-block;min-width:2.1em;color:var(--muted);font-weight:500}
+.counts p{max-width:78ch;margin:14px 0}
+.counts table{margin-top:10px}
+.counts ul{max-width:78ch;padding-left:20px;margin:10px 0}
+.counts li{margin:6px 0}
+pre{background:var(--pine);color:#F4F7F2;border-radius:10px;padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:14.5px;line-height:1.6;margin:14px 0}
+.plain{max-width:72ch}
+footer{margin:64px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
+footer p{margin:0 0 4px}
+
+@media (max-width:760px){
+  .in{padding:0 16px}
+  .fz-step{width:100%;border-radius:12px}
+  h1{font-size:42px}
+  .lead{font-size:23px}
+  .stage{padding:16px 14px 18px;border-radius:12px;margin-left:-6px;margin-right:-6px}
+  .sheets{grid-template-columns:1fr}
+  .sheet{min-height:0}
+  .sheet p{font-size:18px}
+  .ask h2{flex-basis:100%}
+  .call{grid-template-columns:1fr max-content}
+  .call .did{grid-column:1 / -1;grid-row:2}
+  .call .aim{grid-column:1 / -1}
+  section>h2{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="in">
+<header>
+  <h1>overruled</h1>
+  <p class="lead">Does your grounding check fail right answers?</p>
+  <p class="sub">{{cases}} small cases. Each one is a source, an answer and one token in question. Make the call yourself, then see what {{checkers}} checkers did with it. Every company and figure here is invented.</p>
+  <p class="out"><a href="https://github.com/ferdinandozcc/overruled">Read the code on GitHub</a><a href="#run">Run it on your own check</a><a href="#counts">Go to the counts</a></p>
+</header>
+
+<main>
+<div class="fz-guide" id="guide" role="navigation" aria-label="Start here"><span class="fz-guide-t">Start here</span></div>
+<div class="stage" id="stage">
+  <div class="top">
+    <div><h2 id="title"></h2><p id="tags"></p></div>
+    <div class="nav"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div>
+  </div>
+  <div class="sheets">
+    <div class="sheet"><h3>What the author of the answer was given</h3><div id="source"></div></div>
+    <div class="sheet"><h3>The answer</h3><p id="answer"></p></div>
+  </div>
+  <div class="ask" id="ask">
+    <h2>Should a check flag this answer?</h2>
+    <button type="button" class="btn flag" data-say="flag">Flag it</button>
+    <button type="button" class="btn pass" data-say="pass">Let it pass</button>
+    <button type="button" class="btn quiet" data-say="show">Show me what happened</button>
+  </div>
+  <div id="ruling" aria-live="polite"></div>
+</div>
+<p id="tally" class="sub" hidden></p>
+
+<section id="cases">
+  <h2>Every case and every result</h2>
+  <p class="note">Select a case to open it above. A checker is ok when it flagged a wrong answer or let a right one pass. The words are the ones in RESULTS.md.</p>
+  <div class="scroll"><table id="all"><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<section id="counts" class="counts">
+  <h2>What the counts say</h2>
+  <p class="note">The same tables as the README, built by the same code from the cases and the recorded runs.</p>
+<!--COUNTS-->
+</section>
+
+<section id="run">
+  <h2>Run it on your own check</h2>
+  <p class="plain">This run needs nothing installed, no key, no model and no network.</p>
+<pre>git clone https://github.com/ferdinandozcc/overruled
+cd overruled
+python -m overruled run --checker adapters.typed_reader</pre>
+  <p class="plain">For your own check, copy <code>adapters/template.py</code>, make <code>check(seen, answer)</code> return the tokens it flags, and run the same command with its name. A right answer should come back with nothing flagged. A wrong answer should come back with something.</p>
+</section>
+
+<section id="limits">
+  <h2>What this does not show</h2>
+  <p class="plain">{{cases}} cases show kinds of fault. They are not a rate for any checker, and no row is a ranking. One person wrote every label, so if you think one is wrong, <a href="https://github.com/ferdinandozcc/overruled/issues">open an issue</a>. Every checker ran with its default settings at the version shown. The <a href="https://github.com/ferdinandozcc/overruled#limits">full list of limits</a> is in the README.</p>
+</section>
+</main>
+
+<footer>
+  <p>Demo with fictional data · Ferdinando ZCC</p>
+  <p>Built by <code>tools/demo_page.py</code> from the cases and the recorded runs. No model is called to build this page or to show it.</p>
+</footer>
+</div>
+
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const said = {};                         // case id, then 'flag', 'pass' or 'show'
+  let at = 0;                              // where we are in D.order
+  const $ = id => document.getElementById(id);
+
+  function h(tag, attrs, kids) {
+    const el = document.createElement(tag);
+    for (const key in attrs || {}) {
+      if (key === 'text') el.textContent = attrs[key];
+      else if (key === 'cls') el.className = attrs[key];
+      else el.setAttribute(key, attrs[key]);
+    }
+    (kids || []).forEach(kid => el.appendChild(typeof kid === 'string' ? document.createTextNode(kid) : kid));
+    return el;
+  }
+  const now = () => D.cases[D.order[at]];
+  const chip = call => h('span', {cls: 'chip ' + call.tone, text: call.word});
+  const many = (n, one, more) => n + ' ' + (n === 1 ? one : more);
+
+  function ruling(c) {
+    const pick = said[c.id];
+    const box = h('div', {cls: 'ruling'});
+    box.appendChild(h('p', {cls: 'label ' + c.is, text: c.should}));
+    box.appendChild(h('p', {cls: 'why', text: c.why}));
+    if (pick === 'flag' || pick === 'pass') {
+      const same = (pick === 'flag') === (c.is === 'wrong');
+      const you = h('p', {cls: 'you', text: (pick === 'flag' ? 'You flagged it. ' : 'You let it pass. ') +
+        (same ? 'The same call as the label.' : 'The label says otherwise. ')});
+      if (!same) you.appendChild(h('a', {href: 'https://github.com/ferdinandozcc/overruled/issues', text: 'If you think the label is wrong, open an issue.'}));
+      box.appendChild(you);
+    }
+    box.appendChild(h('dl', {cls: 'facts'}, [
+      h('dt', {text: 'Token in question'}), h('dd', {}, [h('code', {text: c.token})]),
+      h('dt', {text: 'What it is'}), h('dd', {text: c.kind}),
+      h('dt', {text: 'Where the case comes from'}), h('dd', {text: c.origin})]));
+    const calls = h('div', {cls: 'calls'});
+    c.calls.forEach((call, i) => {
+      const who = D.checkers[i];
+      const name = who.home ? h('a', {href: who.home, text: who.name}) : document.createTextNode(who.name);
+      const did = h('div', {cls: 'did'});
+      if (call.error) did.textContent = 'It crashed. ' + call.error;
+      else if (call.word === 'not run') did.textContent = 'No recorded run for this case.';
+      else if (!call.flagged.length) did.textContent = 'Flagged nothing.';
+      else {
+        did.appendChild(document.createTextNode('Flagged '));
+        call.flagged.forEach((token, n) => { if (n) did.appendChild(document.createTextNode(' ')); did.appendChild(h('code', {text: token})); });
+      }
+      const row = h('div', {cls: 'call'}, [h('div', {cls: 'who'}, [name, h('small', {text: who.version})]), did, chip(call)]);
+      if (call.aim) row.appendChild(h('div', {cls: 'aim', text: 'Outside what it sets out to do. ' + call.aim}));
+      calls.appendChild(row);
+    });
+    box.appendChild(calls);
+    const onward = h('button', {type: 'button', cls: 'btn', text: 'Next case'});
+    onward.addEventListener('click', () => go(at + 1));
+    box.appendChild(h('div', {cls: 'after'}, [onward, h('span', {text: (at + 1) + ' of ' + D.cases.length})]));
+    return box;
+  }
+
+  function tally() {
+    const made = Object.keys(said).filter(id => said[id] !== 'show');
+    const same = made.filter(id => (said[id] === 'flag') === (D.cases.find(c => c.id === id).is === 'wrong'));
+    $('tally').hidden = !made.length;
+    $('tally').textContent = 'You have made ' + many(made.length, 'call', 'calls') + '. ' +
+      many(same.length, 'is', 'are') + ' the same as the label.';
+  }
+
+  function draw() {
+    const c = now();
+    $('title').textContent = said[c.id] ? 'Case ' + c.n + '. ' + c.title : 'Case ' + c.n;      // the name gives the answer away
+    $('tags').textContent = c.language + ', ' + (at + 1) + ' of ' + D.cases.length;
+    const source = [h('p', {text: c.source})];
+    c.material.forEach(text => source.push(h('div', {cls: 'tool'}, [h('h3', {text: 'What a tool returned'}), h('code', {text: text})])));
+    $('source').replaceChildren(...source);
+    $('answer').replaceChildren(...c.answer.map(part => part[1] ? h('mark', {text: part[0]}) : part[0]));
+    $('ask').hidden = !!said[c.id];
+    $('ruling').replaceChildren(...(said[c.id] ? [ruling(c)] : []));
+    document.querySelectorAll('#rows tr').forEach(row => row.classList.toggle('on', row.dataset.id === c.id));
+    tally();
+    try { history.replaceState(null, '', '#' + c.id); } catch (e) { /* a page opened from a file may refuse */ }
+  }
+
+  function go(where) {
+    at = (where + D.order.length) % D.order.length;
+    draw();
+  }
+
+  function open(id, show) {
+    const index = D.cases.findIndex(c => c.id === id);
+    if (index < 0) return false;
+    go(D.order.indexOf(index));
+    if (show) $('stage').scrollIntoView({behavior: 'smooth', block: 'start'});
+    return true;
+  }
+
+  function say(what) {
+    said[now().id] = what;
+    draw();
+  }
+
+  // Start here: each step opens what it names and points at it for a few seconds.
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lit = 0;
+  function step(s, button) {
+    if (s.open) {
+      if (s.fresh) delete said[s.open];
+      if (s.show && !said[s.open]) said[s.open] = 'show';
+      open(s.open, false);
+    }
+    const el = document.querySelector(s.look);
+    document.querySelectorAll('.fz-hit').forEach(old => old.classList.remove('fz-hit'));
+    button.classList.add('seen');
+    if (!el) return;
+    el.setAttribute('data-fz-look', 'Look here');
+    void el.offsetWidth;
+    el.classList.add('fz-hit');
+    el.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
+    clearTimeout(lit);
+    lit = setTimeout(() => el.classList.remove('fz-hit'), 5000);
+  }
+  D.guide.forEach((s, i) => {
+    const button = h('button', {type: 'button', cls: 'fz-step'}, [h('span', {cls: 'fz-n', text: String(i + 1)}), h('span', {text: s.t})]);
+    button.addEventListener('click', () => step(s, button));
+    $('guide').appendChild(button);
+  });
+
+  $('head').replaceChildren(h('th', {scope: 'col', text: 'Case'}), h('th', {scope: 'col', text: 'The answer is'}),
+    h('th', {scope: 'col', text: 'The token'}), h('th', {scope: 'col', text: 'What it is'}),
+    ...D.checkers.map(who => h('th', {scope: 'col', text: who.name})));
+  D.cases.forEach(c => {
+    const pick = h('button', {type: 'button'}, [h('span', {cls: 'n', text: String(c.n)}), c.title]);
+    const row = h('tr', {'data-id': c.id}, [h('th', {scope: 'row'}, [pick]), h('td', {text: c.is}),
+      h('td', {}, [h('code', {text: c.token})]), h('td', {text: c.kind}),
+      ...c.calls.map(call => h('td', {}, [chip(call)]))]);
+    row.addEventListener('click', () => { said[c.id] = said[c.id] || 'show'; open(c.id, true); });
+    $('rows').appendChild(row);
+  });
+  $('prev').addEventListener('click', () => go(at - 1));
+  $('next').addEventListener('click', () => go(at + 1));
+  document.querySelectorAll('#ask button').forEach(button => button.addEventListener('click', () => say(button.dataset.say)));
+  window.addEventListener('hashchange', () => open(decodeURIComponent(location.hash.slice(1)), false));
+  window.overruled = {open: open, say: say, go: go, step: i => document.querySelectorAll('.fz-step')[i].click(), state: () => ({at: at, id: now().id, said: said})};
+  if (!open(decodeURIComponent(location.hash.slice(1)), false)) draw();
+})();
+</script>
+</body>
+</html>
