@@ -32,7 +32,9 @@ h1{font-size:52px;line-height:.95;letter-spacing:-.035em;font-weight:800;margin:
 .sub{margin:14px 0 0;max-width:68ch;color:var(--muted)}
 .out{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600}
 
-.fz-guide{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:26px 0 0}
+.fz-guide{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:18px -28px 0;padding:10px 28px;position:sticky;top:0;z-index:15;background:var(--paper);border-bottom:1px solid var(--line)}
+.fz-next{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:15;justify-content:space-between;align-items:center;gap:10px;background:var(--pine);color:#fff;border-radius:12px;padding:9px 9px 9px 16px;font-weight:650;box-shadow:0 8px 24px rgba(20,35,38,.28)}
+.fz-next button{border:0;background:var(--mark);color:var(--ink);border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
 .fz-guide-t{font-weight:700;color:var(--pine);margin-right:6px;font-size:14px}
 .fz-step{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px 5px 5px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);text-align:left;line-height:1.25}
 .fz-step:hover{border-color:var(--pine2)}
@@ -121,6 +123,9 @@ footer p{margin:0 0 4px}
 
 @media (max-width:760px){
   .in{padding:0 16px}
+  .fz-guide{position:static;margin:20px 0 0;padding:0;border-bottom:0}
+  .fz-next.on{display:flex}
+  footer{padding-bottom:96px}
   .fz-step{width:100%;border-radius:12px}
   h1{font-size:42px}
   .lead{font-size:23px}
@@ -193,6 +198,7 @@ python -m overruled run --checker adapters.typed_reader</pre>
 </section>
 </main>
 
+<div class="fz-next" id="fz-next"><span id="fz-at"></span><button type="button" id="fz-go">Next step</button></div>
 <footer>
   <p>Demo with fictional data · Ferdinando ZCC</p>
   <p>Built by <code>tools/demo_page.py</code> from the cases and the recorded runs. No model is called to build this page or to show it.</p>
@@ -302,9 +308,12 @@ python -m overruled run --checker adapters.typed_reader</pre>
   }
 
   // Start here: each step opens what it names and points at it for a few seconds.
+  // On a wide screen the steps stay at the top of the window. On a narrow one a small bar offers the next step.
   const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let lit = 0;
-  function step(s, button) {
+  let lit = 0, next = 0;
+  function step(i) {
+    const s = D.guide[i], button = document.querySelectorAll('.fz-step')[i];
+    if (!s) return;
     if (s.open) {
       if (s.fresh) delete said[s.open];
       if (s.show && !said[s.open]) said[s.open] = 'show';
@@ -313,19 +322,26 @@ python -m overruled run --checker adapters.typed_reader</pre>
     const el = document.querySelector(s.look);
     document.querySelectorAll('.fz-hit').forEach(old => old.classList.remove('fz-hit'));
     button.classList.add('seen');
+    next = i + 1;
+    $('fz-next').classList.toggle('on', !!D.guide[next]);
+    $('fz-at').textContent = 'Step ' + (i + 1) + ' of ' + D.guide.length;
     if (!el) return;
     el.setAttribute('data-fz-look', 'Look here');
     void el.offsetWidth;
     el.classList.add('fz-hit');
-    el.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
+    const stuck = getComputedStyle($('guide')).position === 'sticky';
+    const top = s.open ? $('stage') : el;                         // a case is read from its top, with the answer in view
+    top.style.scrollMarginTop = ((stuck ? $('guide').offsetHeight : 0) + 28) + 'px';
+    top.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'start'});
     clearTimeout(lit);
     lit = setTimeout(() => el.classList.remove('fz-hit'), 5000);
   }
   D.guide.forEach((s, i) => {
     const button = h('button', {type: 'button', cls: 'fz-step'}, [h('span', {cls: 'fz-n', text: String(i + 1)}), h('span', {text: s.t})]);
-    button.addEventListener('click', () => step(s, button));
+    button.addEventListener('click', () => step(i));
     $('guide').appendChild(button);
   });
+  $('fz-go').addEventListener('click', () => step(next));
 
   $('head').replaceChildren(h('th', {scope: 'col', text: 'Case'}), h('th', {scope: 'col', text: 'The answer is'}),
     h('th', {scope: 'col', text: 'The token'}), h('th', {scope: 'col', text: 'What it is'}),
@@ -342,7 +358,7 @@ python -m overruled run --checker adapters.typed_reader</pre>
   $('next').addEventListener('click', () => go(at + 1));
   document.querySelectorAll('#ask button').forEach(button => button.addEventListener('click', () => say(button.dataset.say)));
   window.addEventListener('hashchange', () => open(decodeURIComponent(location.hash.slice(1)), false));
-  window.overruled = {open: open, say: say, go: go, step: i => document.querySelectorAll('.fz-step')[i].click(), state: () => ({at: at, id: now().id, said: said})};
+  window.overruled = {open: open, say: say, go: go, step: step, state: () => ({at: at, id: now().id, said: said})};
   if (!open(decodeURIComponent(location.hash.slice(1)), false)) draw();
 })();
 </script>
