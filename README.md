@@ -2,6 +2,8 @@
 
 **Does your grounding check fail right answers?** 38 small cases to find out, in English and Spanish, and one command to run them.
 
+**[Open the live demo](https://ferdinandozcc.github.io/overruled/)** and make the call on a few cases yourself, then see what each checker did.
+
 A grounding check lists the numbers, dates and ids an answer states that its source does not. The hard part is telling a claim (`45 EUR`) from a mark (`FR-11`, a list number, an error code a tool returned). Some cases go one step further on purpose. The number is in the source, with another unit or for another owner. A check that only looks for the number cannot catch those, by design, and the tables show them apart.
 
 A grounding check can run live on every reply, or as a grader before a release. Either way, these cases say how far to trust it. The full list with each result is in [RESULTS.md](RESULTS.md).
@@ -109,6 +111,6 @@ Copy a file in `cases/`, change it, run `python -m pytest`. A case needs a sourc
 
 ## How it is built
 
-Code computes every number on this page, and CI fails if the table is not what the code builds. Rules for a coding agent are in [CLAUDE.md](CLAUDE.md).
+Code computes every number on this page and on the [live demo](https://ferdinandozcc.github.io/overruled/), and CI fails if the table or the demo page is not what the code builds. `python tools/demo_page.py` rebuilds the page. Rules for a coding agent are in [CLAUDE.md](CLAUDE.md).
 
 MIT licence. Demo with fictional data · Ferdinando ZCC
