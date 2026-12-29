@@ -24,7 +24,7 @@ from overruled import core, table
 PAGE = ROOT / "docs" / "index.html"
 TEMPLATE = Path(__file__).with_name("demo_page.html")
 FONT = ROOT / "tools" / "fonts" / "schibsted-grotesk.woff2"
-FIRST = ("13-currency-changed", "06-inline-list-marks", "36-support-amount-of-another-order")  # shown first, my choice
+FIRST = ("13-currency-changed", "11-thousands-with-a-space", "36-support-amount-of-another-order")  # shown first, my choice
 GUIDE = (  # the steps under "Start here". `every` is what each checker has to have done for the step's words to be true
     {"t": "Make the call on one answer", "open": FIRST[0], "fresh": True, "look": "#ask"},
     {"t": "See what each checker did with it", "open": FIRST[0], "show": True, "look": "#ruling .calls"},
@@ -32,6 +32,7 @@ GUIDE = (  # the steps under "Start here". `every` is what each checker has to h
      "every": "false alarm"},
     {"t": "A wrong answer every checker here passed", "open": FIRST[2], "show": True, "look": "#ruling .calls",
      "every": "missed"},
+    {"t": "See where a check sits in an agent", "look": "#agent h2"},
     {"t": "Read the counts", "look": "#counts h2"},
     {"t": "Run it on your own check", "look": "#run h2"},
 )
@@ -140,9 +141,14 @@ def render() -> str:
     found = data()
     payload = json.dumps(found, ensure_ascii=False, sort_keys=True, separators=(",", ":")).replace("</", "<\\/")
     page = TEMPLATE.read_text(encoding="utf-8")
+    own, reader = core.counts(list(table.own())), core.checker("adapters.typed_reader").SOURCE
     fills = (("/*FONT*/", base64.b64encode(FONT.read_bytes()).decode("ascii")), ("/*DATA*/", payload),
              ("<!--COUNTS-->", counts()), ("{{cases}}", str(len(found["cases"]))),
-             ("{{checkers}}", str(len(found["checkers"]))))
+             ("{{checkers}}", str(len(found["checkers"]))),
+             # the author's own reader, for the part of the page on where a check sits in an agent
+             ("{{own_alarms}}", str(own["false_alarms"])), ("{{own_right}}", str(own["right"])),
+             ("{{own_missed}}", str(own["missed"])), ("{{own_wrong}}", str(own["wrong"])),
+             ("{{reader_commit}}", reader["commit"][:7]), ("{{reader_path}}", reader["path"]))
     for token, value in fills:
         if token not in page:
             raise SystemExit(f"tools/demo_page.html has lost {token}")
