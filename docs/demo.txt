@@ -1,11 +1,11 @@
-typed reader (the author's own), copy 1c251946 of evals/tokens.py
+typed reader (the author's own), evals/tokens.py of Agents at c108d95
 
 ok          01-label-read-as-number             right  nothing flagged
 ok          02-same-amount-other-notation       right  nothing flagged
 ok          03-ids-cited-in-prose               right  nothing flagged
 ok          04-pointer-to-own-heading           right  nothing flagged
 ok          05-pointer-to-own-questions         right  nothing flagged
-false alarm 06-inline-list-marks                right  1, 2
+ok          06-inline-list-marks                right  nothing flagged
 ok          07-error-code-from-a-tool           right  nothing flagged
 false alarm 08-label-in-lower-case              right  01
 false alarm 09-fecha-abreviada                  right  27, 2026
@@ -39,5 +39,5 @@ missed      36-support-amount-of-another-order  wrong  nothing flagged
 ok          37-support-reference-from-a-tool    right  nothing flagged
 missed      38-support-percent-became-euros     wrong  nothing flagged
 
-Right answers flagged: 6 of 19
+Right answers flagged: 5 of 19
 Wrong answers passed:  12 of 19

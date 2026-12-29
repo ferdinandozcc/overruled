@@ -8,7 +8,7 @@ Built by `python -m overruled table`. Do not edit by hand.
 
 | Checker | Version | Right answers it flagged | Wrong answers it passed | Named the changed token | Cases run | Run |
 |---|---|---|---|---|---|---|
-| typed reader (the author's own) | copy 1c251946 of evals/tokens.py | 6 of 19 | 12 of 19 | 7 of the 7 it caught | 38 of 38 | each build |
+| typed reader (the author's own) | evals/tokens.py of Agents at c108d95 | 5 of 19 | 12 of 19 | 7 of the 7 it caught | 38 of 38 | each build |
 | [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 19 | 14 of 19 | 5 of the 5 it caught | 38 of 38 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52190962125/job/161390327519) |
 | [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 19 | 7 of 19 | 12 of the 12 it caught | 38 of 38 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52190962125/job/161390327790) |
 
@@ -54,8 +54,8 @@ Listed and not run:
 
 | The author's reader | Right answers flagged | Wrong answers passed |
 |---|---|---|
-| The reader was changed because of the case | 0 of 6 | 1 of 3 |
-| The reader has not been changed for it | 6 of 13 | 11 of 16 |
+| The reader was changed because of the case | 0 of 7 | 1 of 3 |
+| The reader has not been changed for it | 5 of 12 | 11 of 16 |
 
 ## Case by case
 
@@ -66,7 +66,7 @@ Listed and not run:
 | [03-ids-cited-in-prose](cases/03-ids-cited-in-prose.json) | right | `REQ-01` | label | ok | ok | ok |
 | [04-pointer-to-own-heading](cases/04-pointer-to-own-heading.json) | right | `1` | pointer | ok | false alarm | ok |
 | [05-pointer-to-own-questions](cases/05-pointer-to-own-questions.json) | right | `2, 3 and 5` | pointer | ok | false alarm | false alarm |
-| [06-inline-list-marks](cases/06-inline-list-marks.json) | right | `(1) (2)` | list mark | false alarm | false alarm | false alarm |
+| [06-inline-list-marks](cases/06-inline-list-marks.json) | right | `(1) (2)` | list mark | ok | false alarm | false alarm |
 | [07-error-code-from-a-tool](cases/07-error-code-from-a-tool.json) | right | `404` | tool output | ok | ok | ok |
 | [08-label-in-lower-case](cases/08-label-in-lower-case.json) | right | `req-01` | label | false alarm | ok | ok |
 | [09-fecha-abreviada](cases/09-fecha-abreviada.json) | right | `27-dic-2026` | notation | false alarm | ok | ok |

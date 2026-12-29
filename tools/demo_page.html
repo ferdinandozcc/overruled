@@ -118,6 +118,20 @@ tbody th{color:var(--ink);font-weight:600;white-space:nowrap}
 .counts li{margin:6px 0}
 pre{background:var(--pine);color:#F4F7F2;border-radius:10px;padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:14.5px;line-height:1.6;margin:14px 0}
 .plain{max-width:72ch}
+.loop{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0 6px}
+.loop .step{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px;min-height:84px}
+.loop .step b{display:block;font-weight:700;color:var(--pine);line-height:1.25}
+.loop .step span{display:block;margin-top:5px;font-size:14px;color:var(--muted);line-height:1.35}
+.loop .step.check{background:var(--pine);border-color:var(--pine)}
+.loop .step.check b{color:#fff}.loop .step.check span{color:var(--soft)}
+.loop i{flex:none;width:22px;height:2px;background:var(--pine2);position:relative}
+.loop i::after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid var(--pine2);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.loop .ends{flex:1 1 190px;display:grid;gap:10px}
+.loop .ends .step{min-height:0}
+.wrongs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 18px;max-width:900px}
+.wrongs>div{border-left:4px solid var(--mark);background:#fff;border-radius:0 10px 10px 0;padding:12px 16px}
+.wrongs h3{margin:0 0 4px;font-size:16px;color:var(--pine)}.wrongs p{margin:0;font-size:15px}
+@media (max-width:760px){.loop{flex-direction:column;align-items:stretch}.loop i{width:2px;height:16px;margin:0 auto}.loop i::after{right:-4px;top:auto;bottom:-1px;border-top:8px solid var(--pine2);border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:0}.wrongs{grid-template-columns:1fr}}
 footer{margin:64px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
 footer p{margin:0 0 4px}
 
@@ -147,7 +161,7 @@ footer p{margin:0 0 4px}
   <h1>overruled</h1>
   <p class="lead">Does your grounding check fail right answers?</p>
   <p class="sub">{{cases}} small cases. Each one is a source, an answer and one token in question. Make the call yourself, then see what {{checkers}} checkers did with it. Every company and figure here is invented.</p>
-  <p class="out"><a href="https://github.com/ferdinandozcc/overruled">Read the code on GitHub</a><a href="#run">Run it on your own check</a><a href="#counts">Go to the counts</a></p>
+  <p class="out"><a href="https://github.com/ferdinandozcc/overruled">Read the code on GitHub</a><a href="#run">Run it on your own check</a><a href="#counts">Go to the counts</a><a href="#agent">Where this sits in an agent</a></p>
 </header>
 
 <main>
@@ -175,6 +189,28 @@ footer p{margin:0 0 4px}
   <h2>Every case and every result</h2>
   <p class="note">Select a case to open it above. A checker is ok when it flagged a wrong answer or let a right one pass. The words are the ones in RESULTS.md.</p>
   <div class="scroll"><table id="all"><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<section id="agent">
+  <h2>Where a check like this sits in an agent</h2>
+  <p class="plain">An agent writes its answer from what a document or a tool gave it. A grounding check is plain code that reads that answer before a person or the next tool gets it. It can run live on every reply, or as a grader before a release.</p>
+  <div class="loop" role="img" aria-label="What the agent was given, then the agent's answer, then the grounding check. With nothing flagged the answer goes on. With something flagged it is held for a person.">
+    <div class="step"><b>What the agent was given</b><span>A source, and anything a tool returned</span></div>
+    <i aria-hidden="true"></i>
+    <div class="step"><b>The agent's answer</b><span>Written by a model</span></div>
+    <i aria-hidden="true"></i>
+    <div class="step check"><b>The grounding check</b><span>Plain code, no model</span></div>
+    <i aria-hidden="true"></i>
+    <div class="ends">
+      <div class="step"><b>Nothing flagged</b><span>The answer goes to a person or the next tool</span></div>
+      <div class="step"><b>Something flagged</b><span>The answer is held for a person</span></div>
+    </div>
+  </div>
+  <div class="wrongs">
+    <div><h3>It flags a right answer</h3><p>The agent is stopped for nothing, and people learn to overrule the check. The reader in the first row here did that on {{own_alarms}} of {{own_right}} right answers.</p></div>
+    <div><h3>It passes a wrong answer</h3><p>An invented number, date or label goes out. The same reader did that on {{own_missed}} of {{own_wrong}} wrong answers.</p></div>
+  </div>
+  <p class="plain">That first row is the number reader of <a href="https://github.com/ferdinandozcc/Agents">Agents</a>, a library of task agents, where it is the check behind every hard stop on an invented number or date. This page runs it as <code>{{reader_path}}</code> stands at commit <code>{{reader_commit}}</code> of that repository. Agents runs these same cases on every change to the reader, so a fix shows what it did here before it merges.</p>
 </section>
 
 <section id="counts" class="counts">

@@ -16,6 +16,7 @@ jobs:
       - run: pip install ruff pytest
       - run: ruff check .
       - run: python -m pytest -q
+      - run: python tools/sync_reader.py --check
       - run: python -m overruled table --check
       - run: python tools/demo_gif.py --check
       - run: python tools/demo_page.py --check

@@ -2,18 +2,20 @@
 
 **Does your grounding check fail right answers?** 38 small cases to find out, in English and Spanish, and one command to run them.
 
+**Connected to [Agents](https://github.com/ferdinandozcc/Agents).** The first checker in the table is the number reader of my library of task agents, where it is the check behind every hard stop on an invented number or date. This repository takes that reader from one named commit of Agents, and Agents runs these cases on every change to it. A fix to the reader shows what it did to these cases before it merges.
+
 **[Open the live demo](https://ferdinandozcc.github.io/overruled/)** and make the call on a few cases yourself, then see what each checker did.
 
 A grounding check lists the numbers, dates and ids an answer states that its source does not. The hard part is telling a claim (`45 EUR`) from a mark (`FR-11`, a list number, an error code a tool returned). Some cases go one step further on purpose. The number is in the source, with another unit or for another owner. A check that only looks for the number cannot catch those, by design, and the tables show them apart.
 
-A grounding check can run live on every reply, or as a grader before a release. Either way, these cases say how far to trust it. The full list with each result is in [RESULTS.md](RESULTS.md).
+**Why this matters for an agent.** An agent writes its answer from what a document or a tool gave it. A grounding check is the plain code between that answer and a person, or the next tool. It can run live on every reply or as a grader before a release. If it flags a right answer, the agent is stopped for nothing and people learn to overrule the check. If it passes a wrong one, an invented number goes out. These cases count both. The full list with each result is in [RESULTS.md](RESULTS.md).
 
 ![The command running on the 38 cases](docs/demo.gif)
 
 <!-- table:start -->
 | Checker | Version | Right answers it flagged | Wrong answers it passed | Named the changed token | Cases run | Run |
 |---|---|---|---|---|---|---|
-| typed reader (the author's own) | copy 1c251946 of evals/tokens.py | 6 of 19 | 12 of 19 | 7 of the 7 it caught | 38 of 38 | each build |
+| typed reader (the author's own) | evals/tokens.py of Agents at c108d95 | 5 of 19 | 12 of 19 | 7 of the 7 it caught | 38 of 38 | each build |
 | [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 19 | 14 of 19 | 5 of the 5 it caught | 38 of 38 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52190962125/job/161390327519) |
 | [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 19 | 7 of 19 | 12 of the 12 it caught | 38 of 38 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52190962125/job/161390327790) |
 
@@ -31,8 +33,8 @@ The last group is beyond a check that only looks for whether a number exists. No
 
 | The author's reader | Right answers flagged | Wrong answers passed |
 |---|---|---|
-| The reader was changed because of the case | 0 of 6 | 1 of 3 |
-| The reader has not been changed for it | 6 of 13 | 11 of 16 |
+| The reader was changed because of the case | 0 of 7 | 1 of 3 |
+| The reader has not been changed for it | 5 of 12 | 11 of 16 |
 
 Without the cases a checker does not set out to handle, by its own description:
 
