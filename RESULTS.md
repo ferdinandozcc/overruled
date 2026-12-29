@@ -54,8 +54,8 @@ Listed and not run:
 
 | The author's reader | Right answers flagged | Wrong answers passed |
 |---|---|---|
-| The reader was changed because of the case | 0 of 6 | 1 of 3 |
-| The reader has not been changed for it | 5 of 13 | 11 of 16 |
+| The reader was changed because of the case | 0 of 7 | 1 of 3 |
+| The reader has not been changed for it | 5 of 12 | 11 of 16 |
 
 ## Case by case
 

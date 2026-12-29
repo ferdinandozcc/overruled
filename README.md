@@ -33,8 +33,8 @@ The last group is beyond a check that only looks for whether a number exists. No
 
 | The author's reader | Right answers flagged | Wrong answers passed |
 |---|---|---|
-| The reader was changed because of the case | 0 of 6 | 1 of 3 |
-| The reader has not been changed for it | 5 of 13 | 11 of 16 |
+| The reader was changed because of the case | 0 of 7 | 1 of 3 |
+| The reader has not been changed for it | 5 of 12 | 11 of 16 |
 
 Without the cases a checker does not set out to handle, by its own description:
 
