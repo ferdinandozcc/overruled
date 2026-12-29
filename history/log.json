@@ -1,0 +1,38 @@
+[
+ {
+  "day": "2026-12-30",
+  "checker": "typed reader (the author's own)",
+  "version": "evals/tokens.py of Agents at c108d95",
+  "set": "8b05bf67f762",
+  "cases": 38,
+  "right": 19,
+  "false_alarms": 5,
+  "wrong": 19,
+  "missed": 12,
+  "ran": "at each build"
+ },
+ {
+  "day": "2026-12-30",
+  "checker": "numaudit",
+  "version": "numaudit 0.1.0, defaults",
+  "set": "8b05bf67f762",
+  "cases": 38,
+  "right": 19,
+  "false_alarms": 6,
+  "wrong": 19,
+  "missed": 14,
+  "ran": "2026-12-27, https://github.com/ferdinandozcc/overruled/actions/runs/52190962125/job/161390327519"
+ },
+ {
+  "day": "2026-12-30",
+  "checker": "SHOR",
+  "version": "reshimu-shor 0.2.0, defaults",
+  "set": "8b05bf67f762",
+  "cases": 38,
+  "right": 19,
+  "false_alarms": 5,
+  "wrong": 19,
+  "missed": 7,
+  "ran": "2026-12-27, https://github.com/ferdinandozcc/overruled/actions/runs/52190962125/job/161390327790"
+ }
+]

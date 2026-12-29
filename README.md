@@ -115,4 +115,6 @@ Copy a file in `cases/`, change it, run `python -m pytest`. A case needs a sourc
 
 Code computes every number on this page and on the [live demo](https://ferdinandozcc.github.io/overruled/), and CI fails if the table or the demo page is not what the code builds. `python tools/demo_page.py` rebuilds the page. Rules for a coding agent are in [CLAUDE.md](CLAUDE.md).
 
+A change to the reader that gets one of these cases wrong, where the reader on the main branch of Agents had it right, fails the build there. The test is [`test_a_worse_reader_is_refused_whatever_the_record_in_the_pull_request_says`](https://github.com/ferdinandozcc/Agents/blob/main/tests/test_public_cases.py). Each checker's row is also kept by the day it was recorded, in [RESULTS.md](RESULTS.md#by-date), and CI fails when a row changes with no dated line for it.
+
 MIT licence. Demo with fictional data · Ferdinando ZCC

@@ -57,6 +57,16 @@ Listed and not run:
 | The reader was changed because of the case | 0 of 7 | 1 of 3 |
 | The reader has not been changed for it | 5 of 12 | 11 of 16 |
 
+## By date
+
+| Recorded on | Checker | Version | Cases | Right answers it flagged | Wrong answers it passed | Run |
+|---|---|---|---|---|---|---|
+| 2026-12-30 | typed reader (the author's own) | evals/tokens.py of Agents at c108d95 | 38 | 5 of 19 | 12 of 19 | at each build |
+| 2026-12-30 | numaudit | numaudit 0.1.0, defaults | 38 | 6 of 19 | 14 of 19 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52190962125/job/161390327519) |
+| 2026-12-30 | SHOR | reshimu-shor 0.2.0, defaults | 38 | 5 of 19 | 7 of 19 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52190962125/job/161390327790) |
+
+A line is added when a checker's row changes, which happens with a new case, a relabelled case or a new version of the checker. The day is the day the line was written down, and Run says when the checker itself ran. Rows from before this table was started are in the git history of this file and are not copied here, because nothing recorded them with a day.
+
 ## Case by case
 
 | Case | The answer is | The token | What it is | typed reader (the author's own) | numaudit | SHOR |
