@@ -12,10 +12,12 @@ Only what isn't obvious from the code. Each rule ends with the code or test that
 - `results/` holds each outside run as its CI job printed it, with the run it came from. A coding agent copies it from the job log and never changes a verdict in it. `overruled/core.py::from_record` `tests/test_cases.py::test_every_recorded_run_names_its_run_and_a_pinned_version` `tests/test_cases.py::test_a_recorded_result_is_dropped_when_its_case_has_changed`
 - A checker that could not be run is listed with the reason and gets no numbers. `overruled/table.py::NOT_RUN` `tests/test_cases.py::test_a_checker_that_was_not_run_has_no_numbers`
 - `docs/demo.gif` shows what the command prints today. `docs/demo.txt` is that text, and the check fails when it is stale. `tools/demo_gif.py::output` `tests/test_cases.py::test_the_picture_shows_what_the_command_prints_today`
+- The author's reader is taken from one named commit of Agents, and the build fails when the copy differs. `tools/sync_reader.py::problems` `tests/test_reader_source.py::test_a_copy_edited_here_or_a_record_that_names_nothing_fails_the_check`
+- Each checker's row is kept by the day it was recorded. `history/log.json` is written by `python -m overruled history --record --on <day>`, never by hand, no line is dated before the last one, and none is made up for a day nothing ran. `overruled/history.py::record` `tests/test_history.py::test_a_line_is_written_only_for_a_row_that_changed_and_only_with_a_day`
 - `docs/index.html` is built by `python tools/demo_page.py`, never edited by hand. Every verdict on it comes from the code that builds the table, and a step of its guide never says more than the results do. `tools/demo_page.py::render` `tests/test_demo_page.py::test_the_committed_page_is_what_the_code_builds_today` `tests/test_demo_page.py::test_a_step_that_says_more_than_the_results_do_stops_the_build`
 - The prose uses no dashes as punctuation. `tests/test_cases.py::test_the_prose_uses_no_dashes_as_punctuation`
 
-Done means `ruff check .`, `python -m pytest -q`, `python -m overruled table --check`, `python tools/demo_gif.py --check` and `python tools/demo_page.py --check` pass. `.github/workflows/ci.yml`
+Done means `ruff check .`, `python -m pytest -q`, `python tools/sync_reader.py --check`, `python -m overruled history --check`, `python -m overruled table --check`, `python tools/demo_gif.py --check` and `python tools/demo_page.py --check` pass. `.github/workflows/ci.yml`
 
 `tools/guard.py` is wired as a Claude Code hook (`.claude/settings.json`). It refuses a change to a case that exists,
 installing another checker on this machine, starting a workflow by hand, and edits to these rules, before they run.
