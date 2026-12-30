@@ -165,3 +165,13 @@ def test_the_three_groups_hold_every_wrong_answer_once_and_no_total_stands_alone
     kinds = {c.token_is for c in wrong}
     assert all(k <= kinds for _, k in table.GROUPS if k)          # a group names only kinds that exist in the cases
     assert "Why a wrong answer was passed" in (core.ROOT / "README.md").read_text(encoding="utf-8")
+
+
+def test_what_the_readme_says_of_the_pilot_is_what_the_results_show():
+    readme = (core.ROOT / "README.md").read_text(encoding="utf-8")
+    assert "the change that passes every checker here, a unit added to a right number" in readme
+    assert "It does not run these cases. They are invented and are no company's policies." in readme
+    (row,) = [line for line in (core.ROOT / "RESULTS.md").read_text(encoding="utf-8").splitlines() if "35-support-business-days-added" in line]
+    cells = [cell.strip() for cell in row.strip("|").split("|")]
+    assert cells[1] == "wrong" and cells[3] == "qualifier"
+    assert len(cells[4:]) >= 3 and all(cell.startswith("missed") for cell in cells[4:]), cells

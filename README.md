@@ -4,6 +4,8 @@
 
 **Connected to [Agents](https://github.com/ferdinandozcc/Agents).** The first checker in the table is the number reader of my library of task agents, where it is the check behind every hard stop on an invented number or date. This repository takes that reader from one named commit of Agents, and Agents runs these cases on every change to it. A fix to the reader shows what it did to these cases before it merges.
 
+**Connected to [contact-deflection-pilot](https://github.com/ferdinandozcc/contact-deflection-pilot).** That pilot answers support tickets, and plain code writes every number a customer reads. Its test on those numbers exists because of these cases, and it catches the change that passes every checker here, a unit added to a right number. It does not run these cases. They are invented and are no company's policies.
+
 **[Open the live demo](https://ferdinandozcc.github.io/overruled/)** and make the call on a few cases yourself, then see what each checker did.
 
 A grounding check lists the numbers, dates and ids an answer states that its source does not. The hard part is telling a claim (`45 EUR`) from a mark (`FR-11`, a list number, an error code a tool returned). Some cases go one step further on purpose. The number is in the source, with another unit or for another owner. A check that only looks for the number cannot catch those, by design, and the tables show them apart.
