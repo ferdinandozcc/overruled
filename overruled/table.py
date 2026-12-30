@@ -176,11 +176,14 @@ def block() -> str:
 
 
 def results_page() -> str:
+    from overruled import history  # it reads this module's rows, so it is brought in here and not at the top
+
     cases = core.load()
     parts = ["# Results\n\nBuilt by `python -m overruled table`. Do not edit by hand.",
              f"{len(cases)} cases, {sum(c.language == 'es' for c in cases)} of them in Spanish. All data is fictional.",
              f"## By checker\n\n{summary()}", legend(), in_groups(), by_kind(), in_scope(), notes(), not_run(),
-             f"## The author's reader, old cases and new ones\n\n{fresh()}", f"## Case by case\n\n{per_case()}"]
+             f"## The author's reader, old cases and new ones\n\n{fresh()}", f"## By date\n\n{history.by_date()}",
+             f"## Case by case\n\n{per_case()}"]
     return "\n\n".join(p for p in parts if p) + "\n"
 
 
