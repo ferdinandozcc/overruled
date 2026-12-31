@@ -18,6 +18,12 @@ NOT_RUN = {  # listed, with the reason it has no row of numbers
                         "cases give a free source text and an answer, so running it would mean writing a fact set "
                         "per case. It is left unscored so as not to misrepresent it, and no adapter exists for it. "
                         "A pull request with one is welcome.")),
+    "the grounding check of pmo-data-foundation (the author's own)": (
+        "https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/pmo/steering.py",
+        ("It checks a text against structured facts, a set of named values, and reads a date only as the facts write "
+         "it. These cases give a free source text, so running it would mean handing it prose as if it were one "
+         "fact. It is left unscored for the same reason as the checker above, and the author's own checker gets no "
+         "other rule than somebody else's.")),
 }
 START, END = "<!-- table:start -->", "<!-- table:end -->"
 
