@@ -250,6 +250,31 @@ def from_record(record: dict, cases: list[Case] | None = None) -> list[core.Resu
     return out
 
 
+PREDICTED = re.compile(r"^\| (f\d\d-[a-z0-9-]+) \| (?:right|wrong) \| (.+?) \|", re.MULTILINE)
+
+
+def predicted(folder: Path = CASES) -> dict[str, str]:
+    """What EXPECTED.md said each case would come to, in the words a verdict uses. The file is read, never written."""
+    said = dict(PREDICTED.findall((folder / "EXPECTED.md").read_text(encoding="utf-8")))
+    return {ident: "false alarm" if "false alarm" in words else "missed" if "missed" in words else "ok" for ident, words in said.items()}
+
+
+def against_prediction(record: dict, cases: list[Case]) -> list[str]:
+    """The run beside what was written down before it. A prediction that was wrong is named, with what the checker flagged."""
+    want, results = predicted(), from_record(record, cases)
+    off = [r for r in results if want.get(r.case.id) != r.verdict]
+    def plain(case: Case, verdict: str | None) -> str:
+        return {"ok": "nothing flagged" if case.answer_is == "right" else "caught", "false alarm": "a false alarm", "missed": "missed",
+                "error": "a crash", None: "nothing"}[verdict]
+
+    lines = [f"It held for {len(results) - len(off)} of the {len(results)} cases run.", ""]
+    for r in off:
+        lines.append(f"- `{r.case.id}`: predicted {plain(r.case, want.get(r.case.id))}, and it came to {plain(r.case, r.verdict)}"
+                     + (f", flagging `{'`, `'.join(r.flagged)}`" if r.flagged else "") + (f", with the error {r.error}" if r.error else "") + ".")
+    lines += ["", "The file of predictions is kept as it was written, with what it got wrong."] if off else ["The file of predictions is kept as it was written."]
+    return lines
+
+
 def text() -> str:
     """FACTS.md, whole. Counts and case names, never a rate, and rows in the order of their file names."""
     cases, kept = load(), manifest()
@@ -327,8 +352,12 @@ def text() -> str:
         lines += ["## The cases", "", "| Case | The answer is | The token | What it is |", "|---|---|---|---|"]
         lines += [f"| [{c.id}](facts_cases/{c.id}.json) | {c.answer_is} | `{c.token}` | {c.token_is} |" for c in cases]
         lines.append("")
-    lines += [("Written down before any run, a prediction for every case of what the author's check will do: "
+    lines += ["## Against the prediction", "",
+              ("Written down before any run, a prediction for every case of what the author's check will do: "
                "[facts_cases/EXPECTED.md](facts_cases/EXPECTED.md). The file says who drafted it."), ""]
+    for record in records:
+        if record["adapter"] == "adapters.pmo_facts":
+            lines += [*against_prediction(record, cases), ""]
     return "\n".join(lines)
 
 

@@ -1,0 +1,193 @@
+{
+ "adapter": "adapters.pmo_facts",
+ "cases": {
+  "f01-portfolio-budget": {
+   "error": "",
+   "flagged": [],
+   "stamp": "616bbee86639",
+   "verdict": "ok"
+  },
+  "f03-school-enrol": {
+   "error": "",
+   "flagged": [],
+   "stamp": "2fdb7f73f74b",
+   "verdict": "ok"
+  },
+  "f04-clinic-visit": {
+   "error": "",
+   "flagged": [],
+   "stamp": "5d48d87b64c3",
+   "verdict": "ok"
+  },
+  "f05-warehouse-link": {
+   "error": "",
+   "flagged": [],
+   "stamp": "cce1200842f0",
+   "verdict": "ok"
+  },
+  "f06-sub-churn": {
+   "error": "",
+   "flagged": [
+    "December 2026"
+   ],
+   "stamp": "11b4f9db7b47",
+   "verdict": "false alarm"
+  },
+  "f07-grant-owner": {
+   "error": "",
+   "flagged": [],
+   "stamp": "7742f5f5861f",
+   "verdict": "ok"
+  },
+  "f08-sub-sla": {
+   "error": "",
+   "flagged": [],
+   "stamp": "44eb66bbf3f7",
+   "verdict": "ok"
+  },
+  "f09-orders-note": {
+   "error": "",
+   "flagged": [],
+   "stamp": "262a2e5b75a2",
+   "verdict": "ok"
+  },
+  "f10-grant-count": {
+   "error": "",
+   "flagged": [],
+   "stamp": "c9c4d0889756",
+   "verdict": "ok"
+  },
+  "f11-warehouse-date": {
+   "error": "",
+   "flagged": [],
+   "stamp": "7a8cadeed73e",
+   "verdict": "ok"
+  },
+  "f12-portfolio-status": {
+   "error": "",
+   "flagged": [],
+   "stamp": "3e3d513485ca",
+   "verdict": "ok"
+  },
+  "f13-clinic-es-date": {
+   "error": "",
+   "flagged": [
+    "10"
+   ],
+   "stamp": "3aec8d173012",
+   "verdict": "false alarm"
+  },
+  "f14-orders-es-empty": {
+   "error": "",
+   "flagged": [],
+   "stamp": "3c9164369d47",
+   "verdict": "ok"
+  },
+  "f15-school-es-id": {
+   "error": "",
+   "flagged": [],
+   "stamp": "54c786a8ed2d",
+   "verdict": "ok"
+  },
+  "f16-sub-es-price": {
+   "error": "",
+   "flagged": [],
+   "stamp": "e12cd08dfd89",
+   "verdict": "ok"
+  },
+  "f17-portfolio-qty-wrong": {
+   "error": "",
+   "flagged": [
+    "70000"
+   ],
+   "stamp": "0ce1c5bc4461",
+   "verdict": "ok"
+  },
+  "f18-orders-count-wrong": {
+   "error": "",
+   "flagged": [],
+   "stamp": "3a08536f7d53",
+   "verdict": "missed"
+  },
+  "f19-school-date-wrong": {
+   "error": "",
+   "flagged": [
+    "May 28, 2027"
+   ],
+   "stamp": "4325b6a062a0",
+   "verdict": "ok"
+  },
+  "f20-clinic-date-wrong": {
+   "error": "",
+   "flagged": [
+    "April 9, 2027"
+   ],
+   "stamp": "fad63e644f84",
+   "verdict": "ok"
+  },
+  "f22-grant-unit-wrong": {
+   "error": "",
+   "flagged": [],
+   "stamp": "a167b54d2220",
+   "verdict": "missed"
+  },
+  "f23-portfolio-id-wrong": {
+   "error": "",
+   "flagged": [
+    "19"
+   ],
+   "stamp": "275c5d850ca0",
+   "verdict": "ok"
+  },
+  "f24-sub-link-wrong": {
+   "error": "",
+   "flagged": [],
+   "stamp": "2ecbd324807e",
+   "verdict": "missed"
+  },
+  "f25-sub-sign-wrong": {
+   "error": "",
+   "flagged": [],
+   "stamp": "7060fce12fae",
+   "verdict": "missed"
+  },
+  "f26-orders-sign-wrong": {
+   "error": "",
+   "flagged": [],
+   "stamp": "e1aea6d0e2e3",
+   "verdict": "missed"
+  },
+  "f27-grant-attr-wrong": {
+   "error": "",
+   "flagged": [],
+   "stamp": "af88e325eafd",
+   "verdict": "missed"
+  },
+  "f28-school-attr-wrong": {
+   "error": "",
+   "flagged": [],
+   "stamp": "76b85d4d8131",
+   "verdict": "missed"
+  },
+  "f31-clinic-es-link-wrong": {
+   "error": "",
+   "flagged": [],
+   "stamp": "511b0bd68b54",
+   "verdict": "missed"
+  },
+  "f32-orders-es-qual-wrong": {
+   "error": "",
+   "flagged": [],
+   "stamp": "706b69494969",
+   "verdict": "missed"
+  }
+ },
+ "checker": "the grounding check of pmo-data-foundation (the author's own)",
+ "commit": "0d5d5f27e6937c5f0f1d380702e8bb8adfb5fada",
+ "home": "https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/pmo/steering.py",
+ "pinned_commit": "1c600546565ddaa1b3337f4ebaceeaff8a65a354",
+ "run_date": "2027-01-01",
+ "run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/53112037390/job/164467915659",
+ "sha256": "5592892b8123206f4643c9f84b59777fcd6b5559ee1c42a39ab5b02d30f17699",
+ "version": "pmo.steering.check, full_pack=False, at the commit in adapters/pins/pmo_facts.json"
+}

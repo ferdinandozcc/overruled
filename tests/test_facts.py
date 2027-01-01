@@ -219,3 +219,32 @@ def test_a_prediction_for_every_case_is_kept_under_its_hash_and_says_who_drafted
     right, wrong = [c for c in facts.load() if c.answer_is == "right"], [c for c in facts.load() if c.answer_is == "wrong"]
     flagged, missed = sum("false alarm" in rows[c.id] for c in right), sum("missed" in rows[c.id] for c in wrong)
     assert f"{flagged} of the {len(right)} right answers flagged, {missed} of the {len(wrong)} wrong answers passed" in text
+
+
+def test_the_record_of_the_authors_check_is_what_its_job_printed_and_the_page_shows_it_beside_the_prediction():
+    """The record was copied from the log of the run it names. Only the run's address, its day and this repository's
+    commit were added, and the seal over the rest still fits."""
+    (record,) = [r for r in facts.recorded() if r["adapter"] == "adapters.pmo_facts"]
+    assert facts.record_problems(record, "pmo_facts.json") == [] and record["pinned_commit"] == facts.pinned()
+    cases = facts.load()
+    results = facts.from_record(record, cases)
+    assert len(results) == len(cases) and not [r for r in results if r.error], "every case ran, and none crashed"
+    page, c = facts.text(), core.counts(results)
+    assert f"| {c['false_alarms']} of {c['right']} | {c['missed']} of {c['wrong']} | {c['named']} of the {c['wrong'] - c['missed']} it caught |" in page
+    want = facts.predicted()
+    off = [r for r in results if want[r.case.id] != r.verdict]
+    assert f"It held for {len(results) - len(off)} of the {len(results)} cases run." in page
+    assert all(f"- `{r.case.id}`: predicted " in page for r in off) and page.count("\n- `f") >= len(off)
+    assert "No numbers yet for:" not in page, "it has run, so it is no longer listed as waiting"
+
+
+def test_a_prediction_that_was_wrong_is_named_and_the_file_of_predictions_is_not_rewritten(tmp_path):
+    record = _kept_record(_fake("flags_nothing_again", lambda f, a: []))
+    cases = facts.load()
+    lines = facts.against_prediction(record, cases)
+    want = facts.predicted()
+    wrong = [c for c in cases if want[c.id] != ("ok" if c.answer_is == "right" else "missed")]
+    assert lines[0] == f"It held for {len(cases) - len(wrong)} of the {len(cases)} cases run."
+    assert sum(line.startswith("- `") for line in lines) == len(wrong) and all(any(f"`{c.id}`: predicted" in line for line in lines) for c in wrong)
+    assert "predicted a false alarm, and it came to nothing flagged." in " ".join(lines), "said in plain words, for the one case predicted as flagged"
+    assert hashlib.sha256((facts.CASES / "EXPECTED.md").read_bytes()).hexdigest() == facts.manifest()["expected_sha256"]
