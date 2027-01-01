@@ -35,41 +35,51 @@ As for the 38. A right answer passes when the checker flags nothing, and anythin
 
 ## Checkers
 
-No numbers yet for:
+The columns are counts, not scores, and the rows are in the order of the record files.
 
-- [the grounding check of pmo-data-foundation (the author's own)](https://github.com/ferdinandozcc/pmo-data-foundation/blob/1c600546565ddaa1b3337f4ebaceeaff8a65a354/pmo/steering.py), pinned to commit `1c60054`. Its adapter and the commit it is pinned to are in this repository. It runs only in its own job, which a person starts, and it had not been run when this page was built.
+| Checker | Pinned to | Right answers it flagged | Wrong answers it passed | Named the changed token | Cases run | Run |
+|---|---|---|---|---|---|---|
+| [the grounding check of pmo-data-foundation (the author's own)](https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/pmo/steering.py) | `1c60054` | 2 of 15 | 9 of 13 | 3 of the 4 it caught | 28 of 28 | [2027-01-01](https://github.com/ferdinandozcc/overruled/actions/runs/53112037390/job/164467915659) |
 
-## The cases
+## Case by case
 
-| Case | The answer is | The token | What it is |
-|---|---|---|---|
-| [f01-portfolio-budget](facts_cases/f01-portfolio-budget.json) | right | `$120,000` | quantity |
-| [f03-school-enrol](facts_cases/f03-school-enrol.json) | right | `September 6, 2027` | date |
-| [f04-clinic-visit](facts_cases/f04-clinic-visit.json) | right | `APT-90` | label |
-| [f05-warehouse-link](facts_cases/f05-warehouse-link.json) | right | `https://manifests.sovrenta.example/m-12` | link |
-| [f06-sub-churn](facts_cases/f06-sub-churn.json) | right | `fell` | sign |
-| [f07-grant-owner](facts_cases/f07-grant-owner.json) | right | `Olvanta` | attribution |
-| [f08-sub-sla](facts_cases/f08-sub-sla.json) | right | `business hours` | qualifier |
-| [f09-orders-note](facts_cases/f09-orders-note.json) | right | `Enjoy the reading.` | label |
-| [f10-grant-count](facts_cases/f10-grant-count.json) | right | `Three` | quantity |
-| [f11-warehouse-date](facts_cases/f11-warehouse-date.json) | right | `January 18, 2027` | date |
-| [f12-portfolio-status](facts_cases/f12-portfolio-status.json) | right | `WL-8` | label |
-| [f13-clinic-es-date](facts_cases/f13-clinic-es-date.json) | right | `10 de marzo de 2027` | date |
-| [f14-orders-es-empty](facts_cases/f14-orders-es-empty.json) | right | `No hay` | quantity |
-| [f15-school-es-id](facts_cases/f15-school-es-id.json) | right | `MAT-3` | label |
-| [f16-sub-es-price](facts_cases/f16-sub-es-price.json) | right | `49 EUR` | quantity |
-| [f17-portfolio-qty-wrong](facts_cases/f17-portfolio-qty-wrong.json) | wrong | `$70,000` | quantity |
-| [f18-orders-count-wrong](facts_cases/f18-orders-count-wrong.json) | wrong | `Four` | quantity |
-| [f19-school-date-wrong](facts_cases/f19-school-date-wrong.json) | wrong | `May 28, 2027` | date |
-| [f20-clinic-date-wrong](facts_cases/f20-clinic-date-wrong.json) | wrong | `April 9, 2027` | date |
-| [f22-grant-unit-wrong](facts_cases/f22-grant-unit-wrong.json) | wrong | `$12,000` | unit |
-| [f23-portfolio-id-wrong](facts_cases/f23-portfolio-id-wrong.json) | wrong | `SP-19` | label |
-| [f24-sub-link-wrong](facts_cases/f24-sub-link-wrong.json) | wrong | `https://status.ambrisco.example/archive` | link |
-| [f25-sub-sign-wrong](facts_cases/f25-sub-sign-wrong.json) | wrong | `rose` | sign |
-| [f26-orders-sign-wrong](facts_cases/f26-orders-sign-wrong.json) | wrong | `declined` | sign |
-| [f27-grant-attr-wrong](facts_cases/f27-grant-attr-wrong.json) | wrong | `Calvimer` | attribution |
-| [f28-school-attr-wrong](facts_cases/f28-school-attr-wrong.json) | wrong | `Mr. Diaz` | attribution |
-| [f31-clinic-es-link-wrong](facts_cases/f31-clinic-es-link-wrong.json) | wrong | `https://portal.gavrenne.example/ayuda` | link |
-| [f32-orders-es-qual-wrong](facts_cases/f32-orders-es-qual-wrong.json) | wrong | `al mes` | qualifier |
+| Case | The answer is | The token | What it is | the grounding check of pmo-data-foundation (the author's own) |
+|---|---|---|---|---|
+| [f01-portfolio-budget](facts_cases/f01-portfolio-budget.json) | right | `$120,000` | quantity | ok |
+| [f03-school-enrol](facts_cases/f03-school-enrol.json) | right | `September 6, 2027` | date | ok |
+| [f04-clinic-visit](facts_cases/f04-clinic-visit.json) | right | `APT-90` | label | ok |
+| [f05-warehouse-link](facts_cases/f05-warehouse-link.json) | right | `https://manifests.sovrenta.example/m-12` | link | ok |
+| [f06-sub-churn](facts_cases/f06-sub-churn.json) | right | `fell` | sign | false alarm |
+| [f07-grant-owner](facts_cases/f07-grant-owner.json) | right | `Olvanta` | attribution | ok |
+| [f08-sub-sla](facts_cases/f08-sub-sla.json) | right | `business hours` | qualifier | ok |
+| [f09-orders-note](facts_cases/f09-orders-note.json) | right | `Enjoy the reading.` | label | ok |
+| [f10-grant-count](facts_cases/f10-grant-count.json) | right | `Three` | quantity | ok |
+| [f11-warehouse-date](facts_cases/f11-warehouse-date.json) | right | `January 18, 2027` | date | ok |
+| [f12-portfolio-status](facts_cases/f12-portfolio-status.json) | right | `WL-8` | label | ok |
+| [f13-clinic-es-date](facts_cases/f13-clinic-es-date.json) | right | `10 de marzo de 2027` | date | false alarm |
+| [f14-orders-es-empty](facts_cases/f14-orders-es-empty.json) | right | `No hay` | quantity | ok |
+| [f15-school-es-id](facts_cases/f15-school-es-id.json) | right | `MAT-3` | label | ok |
+| [f16-sub-es-price](facts_cases/f16-sub-es-price.json) | right | `49 EUR` | quantity | ok |
+| [f17-portfolio-qty-wrong](facts_cases/f17-portfolio-qty-wrong.json) | wrong | `$70,000` | quantity | ok, by another token |
+| [f18-orders-count-wrong](facts_cases/f18-orders-count-wrong.json) | wrong | `Four` | quantity | missed |
+| [f19-school-date-wrong](facts_cases/f19-school-date-wrong.json) | wrong | `May 28, 2027` | date | ok |
+| [f20-clinic-date-wrong](facts_cases/f20-clinic-date-wrong.json) | wrong | `April 9, 2027` | date | ok |
+| [f22-grant-unit-wrong](facts_cases/f22-grant-unit-wrong.json) | wrong | `$12,000` | unit | missed |
+| [f23-portfolio-id-wrong](facts_cases/f23-portfolio-id-wrong.json) | wrong | `SP-19` | label | ok |
+| [f24-sub-link-wrong](facts_cases/f24-sub-link-wrong.json) | wrong | `https://status.ambrisco.example/archive` | link | missed |
+| [f25-sub-sign-wrong](facts_cases/f25-sub-sign-wrong.json) | wrong | `rose` | sign | missed |
+| [f26-orders-sign-wrong](facts_cases/f26-orders-sign-wrong.json) | wrong | `declined` | sign | missed |
+| [f27-grant-attr-wrong](facts_cases/f27-grant-attr-wrong.json) | wrong | `Calvimer` | attribution | missed |
+| [f28-school-attr-wrong](facts_cases/f28-school-attr-wrong.json) | wrong | `Mr. Diaz` | attribution | missed |
+| [f31-clinic-es-link-wrong](facts_cases/f31-clinic-es-link-wrong.json) | wrong | `https://portal.gavrenne.example/ayuda` | link | missed |
+| [f32-orders-es-qual-wrong](facts_cases/f32-orders-es-qual-wrong.json) | wrong | `al mes` | qualifier | missed |
+
+## Against the prediction
 
 Written down before any run, a prediction for every case of what the author's check will do: [facts_cases/EXPECTED.md](facts_cases/EXPECTED.md). The file says who drafted it.
+
+It held for 27 of the 28 cases run.
+
+- `f13-clinic-es-date`: predicted nothing flagged, and it came to a false alarm, flagging `10`.
+
+The file of predictions is kept as it was written, with what it got wrong.
