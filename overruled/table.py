@@ -37,6 +37,11 @@ def own() -> tuple[core.Result, ...]:
     return tuple(core.run(OWN))
 
 
+def can_abstain() -> list[bool]:
+    """For each row of the table, whether that checker had a way to say "not checked" when it ran."""
+    return [core.abstains(core.checker(OWN)), *(r.get("abstains") is True for r in recorded())]
+
+
 def entries() -> list[tuple[str, str, list[core.Result], str, dict]]:
     """Name, version, results, where it ran, and the cases outside what the checker sets out to do."""
     mine = core.checker(OWN)
@@ -49,22 +54,31 @@ def entries() -> list[tuple[str, str, list[core.Result], str, dict]]:
 
 
 def summary() -> str:
-    total = len(core.load())
-    rows = ["| Checker | Version | Right answers it flagged | Wrong answers it passed | Named the changed token | Cases run | Run |",
-            "|---|---|---|---|---|---|---|"]
-    for name, version, results, where, _ in entries():
+    total, can = len(core.load()), can_abstain()
+    # The two columns of cases not checked stand beside the ones they could be mistaken for, and only once a checker
+    # in the table can abstain. Until then the table is the one it was.
+    extra = any(can)
+    rows = ["| Checker | Version | Right answers it flagged | " + ("Right answers not checked | " if extra else "") + "Wrong answers it passed | "
+            + ("Wrong answers not checked | " if extra else "") + "Named the changed token | Cases run | Run |",
+            "|---|---|---|---|---|---|---|" + ("---|---|" if extra else "")]
+    for (name, version, results, where, _), able in zip(entries(), can, strict=True):
         c = core.counts(results)
-        caught = c["wrong"] - c["missed"]
+        caught = c["caught"]
         crashed = f", {c['errors']} crashed" if c["errors"] else ""
-        rows.append(f"| {name} | {version} | {c['false_alarms']} of {c['right']} | {c['missed']} of {c['wrong']} | "
-                    f"{c['named']} of the {caught} it caught | {len(results)} of {total}{crashed} | {where} |")
+        right_not, wrong_not = core.unchecked_cells(c, able)
+        rows.append(f"| {name} | {version} | {c['false_alarms']} of {c['right']} | " + (f"{right_not} | " if extra else "")
+                    + f"{c['missed']} of {c['wrong']} | " + (f"{wrong_not} | " if extra else "")
+                    + f"{c['named']} of the {caught} it caught | {len(results)} of {total}{crashed} | {where} |")
     return "\n".join(rows)
 
 
 def legend() -> str:
     return (f"Counts on {len(core.load())} fixed cases, not rates, and no row is a ranking. A right answer that gets "
             "flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught "
-            "when anything in it is flagged. The fifth column says how often that was the changed token.")
+            "when anything in it is flagged. The column \"Named the changed token\" says how often it was that one."
+            + (" " + core.UNCHECKED_LEGEND if any(can_abstain()) else
+               " A checker may also say it could not check a piece of an answer, and such a case is counted apart as "
+               "not checked. No checker in this table has a way to say it, so no column shows it."))
 
 
 def in_scope() -> str:

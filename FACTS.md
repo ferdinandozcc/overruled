@@ -31,7 +31,7 @@ Dropped:
 
 ## How a case is judged
 
-As for the 38. A right answer passes when the checker flags nothing, and anything flagged is a false alarm. A wrong answer is caught when the checker flags anything, and is missed when it flags nothing. Whether the changed piece was among what it flagged is counted apart. A crash is an error, never a verdict.
+As for the 38. A right answer passes when the checker flags nothing, and anything flagged is a false alarm. A wrong answer is caught when the checker flags anything, and is missed when it flags nothing. Whether the changed piece was among what it flagged is counted apart. A crash is an error, never a verdict. A checker may also say it could not check a piece of an answer. With nothing flagged, that case is not checked, which is counted apart and is neither a pass nor a catch.
 
 ## Checkers
 

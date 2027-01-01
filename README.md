@@ -21,7 +21,7 @@ A grounding check lists the numbers, dates and ids an answer states that its sou
 | [numaudit](https://github.com/tsurutanmen/numaudit) | numaudit 0.1.0, defaults | 6 of 19 | 14 of 19 | 5 of the 5 it caught | 38 of 38 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52190962125/job/161390327519) |
 | [SHOR](https://github.com/reshimu/shor) | reshimu-shor 0.2.0, defaults | 5 of 19 | 7 of 19 | 12 of the 12 it caught | 38 of 38 | [2026-12-27](https://github.com/ferdinandozcc/overruled/actions/runs/52190962125/job/161390327790) |
 
-Counts on 38 fixed cases, not rates, and no row is a ranking. A right answer that gets flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught when anything in it is flagged. The fifth column says how often that was the changed token.
+Counts on 38 fixed cases, not rates, and no row is a ranking. A right answer that gets flagged is a false alarm. A wrong answer with nothing flagged is missed. A wrong answer counts as caught when anything in it is flagged. The column "Named the changed token" says how often it was that one. A checker may also say it could not check a piece of an answer, and such a case is counted apart as not checked. No checker in this table has a way to say it, so no column shows it.
 
 Why a wrong answer was passed. The same wrong answers, in three groups:
 
@@ -73,7 +73,9 @@ Python 3.10 or later. This run needs nothing installed, no key, no model and no 
 2. Make `check(seen, answer)` return the list of tokens your checker flags. `seen` is the source plus anything a tool returned to the author of the answer.
 3. Run `python -m overruled run --checker adapters.yours`.
 
-A right answer should come back with nothing flagged. A wrong answer should come back with something. Passing every case does not mean a checker is correct. It means it passed these. Add `--strict` to exit 1 when a case is not ok, so it can run in your CI.
+If your checker can say that it could not check something, add `unsure(seen, answer)` beside it, returning each such piece as it is written in the answer, in whole words. With nothing flagged, that case is counted as not checked, apart from passed and caught.
+
+A right answer should come back with nothing flagged. A wrong answer should come back with something. Passing every case does not mean a checker is correct. It means it passed these. Add `--strict` to exit 1 when a case is not ok, so it can run in your CI. A case not checked is not ok.
 
 ## What a case looks like
 
@@ -111,7 +113,7 @@ Copy a file in `cases/`, change it, run `python -m pytest`. A case needs a sourc
 - **Easy errors.** One changed token is the simple end of what goes wrong. A checker built for subtler faults is not rewarded here.
 - **Defaults only.** Every checker runs with its default settings, at the version shown, with the network off while it runs. Installing it uses the network, and the switch is not a sandbox. Only tools that need no other package can be listed this way. A row changes only through a commit I merge. A better setup may exist. If you maintain one of them, a pull request to its adapter is welcome and your adapter replaces mine.
 - **Caught means anything flagged.** A wrong answer counts as caught when the checker flags something in it, even if for another reason. The table says how often it was the changed token.
-- **No way to say unsure.** A checker cannot answer "not checked" here yet, so a careful tool that abstains is counted as if it had passed the answer.
+- **Nobody has said "not checked" yet.** An adapter may now report what its checker could not check, and such a case is counted apart, as neither passed nor caught. No adapter here reports one, mine included, so no table shows the count and the rule has only been tried in tests. A checker that abstains on everything would pass no wrong answer and check none, which is why the count stands beside the wrong answers passed and never inside them.
 - **Not every case fits every checker.** A tool that only checks numbers is not built for the cases about a unit or a label. Those are counted apart under the main table, and which cases they are is my reading of each tool's own page.
 - **Not first.** Many tools check numbers against a source. What I could not find elsewhere is a public list of the cases a check gets wrong, with each label and its reason.
 - **A snapshot.** Each row carries the date of its run. Tools change after that date.
