@@ -5,6 +5,15 @@ It also gets the answer. It returns a list of the tokens your checker says are n
 An empty list means the answer passes.
 
 A checker that is a command line tool can be called with subprocess.run here.
+
+If your checker can say that it could not check something, add a second function beside check():
+
+    def unsure(seen: str, answer: str) -> list[str]:
+        return [...]   # each piece exactly as it is written in the answer: a token, or the sentence it stands in
+
+With nothing flagged, a case with something in that list is counted as not checked, apart from passed and caught. A
+piece is flagged or not checked, never both. Leave the function out if your checker has no such answer: a checker
+without it is shown as one that cannot say it, which is not a zero.
 """
 NAME = "your checker"
 VERSION = "the version you ran"

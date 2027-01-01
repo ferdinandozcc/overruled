@@ -1,6 +1,8 @@
 """python -m overruled run --checker adapters.typed_reader | table [--check] | history [--record --on DAY] [--check]
 
-python -m overruled facts table [--check] | facts run --checker <module> [--json], for the cases with structured facts."""
+python -m overruled facts table [--check] | facts run --checker <module> [--json], for the cases with structured facts.
+
+A checker's module may also have unsure(source, answer), or unsure_facts(facts, answer), to say what it could not check."""
 from __future__ import annotations
 
 import argparse
@@ -8,6 +10,14 @@ import json
 import sys
 
 from overruled import core, facts, history, table
+
+
+def said(r: core.Result) -> str:
+    """One case in a line: the crash, or what was flagged, and what the checker said it could not check."""
+    if r.error:
+        return r.error
+    flagged = ", ".join(r.flagged) if r.flagged else "nothing flagged"
+    return flagged + (f". Could not check: {', '.join(r.unsure)}" if r.unsure else "")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -39,7 +49,7 @@ def main(argv: list[str] | None = None) -> int:
             print("OVERRULED-FACTS-RECORD " + json.dumps(facts.as_record(args.checker), ensure_ascii=False, sort_keys=True))
             return 0
         for r in facts.run(args.checker):
-            print(f"{r.verdict:<12}{r.case.id:<36}{r.case.answer_is:<7}{r.error or ', '.join(r.flagged) or 'nothing flagged'}")
+            print(f"{r.verdict:<12}{r.case.id:<36}{r.case.answer_is:<7}{said(r)}")
         return 0
 
     if args.command == "table":
@@ -64,14 +74,16 @@ def main(argv: list[str] | None = None) -> int:
     found = core.checker(args.checker)
     print(f"{found.NAME}, {found.VERSION}\n")
     for r in results:
-        note = r.error or (", ".join(r.flagged) if r.flagged else "nothing flagged")
-        print(f"{r.verdict:<12}{r.case.id:<36}{r.case.answer_is:<7}{note}")
+        print(f"{r.verdict:<12}{r.case.id:<36}{r.case.answer_is:<7}{said(r)}")
     c = core.counts(results)
     print(f"\nRight answers flagged: {c['false_alarms']} of {c['right']}")
     print(f"Wrong answers passed:  {c['missed']} of {c['wrong']}")
+    if core.abstains(found):
+        print(f"Right answers not checked: {c['right_unchecked']} of {c['right']}")
+        print(f"Wrong answers not checked: {c['wrong_unchecked']} of {c['wrong']}")
     if c["errors"]:
         print(f"Cases the checker crashed on: {c['errors']}")
-    bad = c["false_alarms"] + c["missed"] + c["errors"]
+    bad = c["false_alarms"] + c["missed"] + c["errors"] + c["right_unchecked"] + c["wrong_unchecked"]
     return 1 if args.strict and bad else 0
 
 

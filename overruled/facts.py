@@ -36,6 +36,7 @@ AGREE = ("the label alone: a right answer has no wrong piece", "the same piece",
          "a piece inside the drafter's token", "a slip of the keyboard, which the labeller confirmed after the comparison")
 HEX = re.compile(r"[0-9a-f]{64}")
 RECORD = {"checker", "version", "home", "adapter", "pinned_commit", "cases", "sha256", "run_url", "run_date", "commit"}
+CASE = {"stamp", "verdict", "flagged", "error"}       # one case in a record. A checker that can abstain adds "unsure"
 
 
 @dataclass(frozen=True)
@@ -176,7 +177,10 @@ def run(module: str, cases: list[Case] | None = None) -> list[core.Result]:
             got = found.check_facts(json.loads(json.dumps(case.facts)), case.answer)      # a copy: a checker cannot change a case
             if not isinstance(got, list | tuple) or not all(isinstance(x, str) for x in got):
                 raise TypeError("check_facts() must return a list of the tokens it flags, each as text")
-            out.append(core.Result(case, tuple(dict.fromkeys(str(x) for x in got))))   # type: ignore[arg-type]
+            flagged = tuple(dict.fromkeys(str(x) for x in got))
+            unsure = (core.heard(flagged, core.texts(found.unsure_facts(json.loads(json.dumps(case.facts)), case.answer), "unsure_facts()"), case.answer)
+                      if core.abstains(found, "unsure_facts") else ())
+            out.append(core.Result(case, flagged, "", unsure))   # type: ignore[arg-type]
         except Exception as error:  # noqa: BLE001  a crash is never a verdict
             out.append(core.Result(case, (), f"{type(error).__name__}: {error}"))      # type: ignore[arg-type]
     return out
@@ -193,28 +197,34 @@ def seal(record: dict) -> str:
     It shows that a record was not changed by accident after it was printed. It is no proof against a person, who can
     work out a new hash. The job prints the hash in its log, and that public log is the witness."""
     what = {k: record[k] for k in ("checker", "version", "home", "adapter", "pinned_commit", "cases")}
+    if "abstains" in record:                              # only in a record of a checker that can say "not checked"
+        what["abstains"] = record["abstains"]
     return hashlib.sha256(json.dumps(what, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
 def as_record(module: str) -> dict:
     """What the job prints. run_url, run_date and commit are added when it is copied from the job log."""
-    found = checker(module)
+    found, results = checker(module), run(module)
     record = {"checker": found.NAME, "version": found.VERSION, "home": getattr(found, "HOME", ""), "adapter": module, "pinned_commit": pinned(),
               "cases": {r.case.id: {"stamp": r.case.stamp, "verdict": r.verdict, "flagged": list(r.flagged), "error": r.error}
-                        for r in run(module)}}
+                        for r in results}}
+    if core.abstains(found, "unsure_facts"):
+        core.with_unsure(record, results)                 # type: ignore[arg-type]
     record["sha256"] = seal(record)
     return record
 
 
 def record_problems(record: object, name: str) -> list[str]:
     """What is wrong with one kept record, in plain words. Nothing is read from a record that has a problem."""
-    if not isinstance(record, dict) or set(record) != RECORD:
+    can = isinstance(record, dict) and record.get("abstains") is True
+    if not isinstance(record, dict) or set(record) - ({"abstains"} if can else set()) != RECORD or ("abstains" in record and not can):
         have = set(record) if isinstance(record, dict) else set()
         return [f"{name}: a record has exactly these lines, missing {sorted(RECORD - have)}, not expected {sorted(have - RECORD)}"]
     out = []
     cases = record["cases"]
-    if not isinstance(cases, dict) or not all(isinstance(c, dict) and set(c) == {"stamp", "verdict", "flagged", "error"} and isinstance(c["flagged"], list)
-                                              and c["verdict"] in ("ok", "false alarm", "missed", "error") for c in cases.values()):
+    keys, verdicts = (CASE | {"unsure"}, ("ok", "false alarm", "missed", "error", core.NOT_CHECKED)) if can else (CASE, ("ok", "false alarm", "missed", "error"))
+    if not isinstance(cases, dict) or not all(isinstance(c, dict) and set(c) == keys and isinstance(c["flagged"], list)
+                                              and isinstance(c.get("unsure", []), list) and c["verdict"] in verdicts for c in cases.values()):
         return [f"{name}: its cases are not in the form the job prints"]
     if record["sha256"] != seal(record):
         out.append(f"{name}: it is not what the job printed. Its hash does not fit its content")
@@ -246,7 +256,8 @@ def from_record(record: dict, cases: list[Case] | None = None) -> list[core.Resu
     for case in cases if cases is not None else load():
         kept = record["cases"].get(case.id)
         if kept and kept["stamp"] == case.stamp:
-            out.append(core.Result(case, tuple(kept["flagged"]), kept["error"]))      # type: ignore[arg-type]
+            unsure = tuple(kept["unsure"]) if record.get("abstains") is True else ()
+            out.append(core.Result(case, tuple(kept["flagged"]), kept["error"], unsure))      # type: ignore[arg-type]
     return out
 
 
@@ -319,19 +330,26 @@ def text() -> str:
     lines += ["", "## How a case is judged", "",
               ("As for the 38. A right answer passes when the checker flags nothing, and anything flagged is a false alarm. "
               "A wrong answer is caught when the checker flags anything, and is missed when it flags nothing. Whether the "
-              "changed piece was among what it flagged is counted apart. A crash is an error, never a verdict."), "",
+              "changed piece was among what it flagged is counted apart. A crash is an error, never a verdict. A checker "
+              "may also say it could not check a piece of an answer. With nothing flagged, that case is not checked, "
+              "which is counted apart and is neither a pass nor a catch."), "",
               "## Checkers", ""]
     records = recorded()
     if records:
+        extra = any(r.get("abstains") is True for r in records)      # the two columns appear once a recorded checker can abstain
         lines += ["The columns are counts, not scores, and the rows are in the order of the record files.", "",
-                  "| Checker | Pinned to | Right answers it flagged | Wrong answers it passed | Named the changed token | Cases run | Run |", "|---|---|---|---|---|---|---|"]
+                  "| Checker | Pinned to | Right answers it flagged | " + ("Right answers not checked | " if extra else "") + "Wrong answers it passed | "
+                  + ("Wrong answers not checked | " if extra else "") + "Named the changed token | Cases run | Run |", "|---|---|---|---|---|---|---|" + ("---|---|" if extra else "")]
         for record in records:
             results = from_record(record, cases)
             c = core.counts(results)
             crashed = f", {c['errors']} crashed" if c["errors"] else ""
             name = f"[{record['checker']}]({record['home']})" if record.get("home") else record["checker"]
-            lines.append(f"| {name} | `{record['pinned_commit'][:7]}` | {c['false_alarms']} of {c['right']} | {c['missed']} of {c['wrong']} | "
-                         f"{c['named']} of the {c['wrong'] - c['missed']} it caught | {len(results)} of {len(cases)}{crashed} | [{record['run_date']}]({record['run_url']}) |")
+            right_not, wrong_not = core.unchecked_cells(c, record.get("abstains") is True)
+            lines.append(f"| {name} | `{record['pinned_commit'][:7]}` | {c['false_alarms']} of {c['right']} | " + (f"{right_not} | " if extra else "")
+                         + f"{c['missed']} of {c['wrong']} | " + (f"{wrong_not} | " if extra else "")
+                         + f"{c['named']} of the {c['caught']} it caught | {len(results)} of {len(cases)}{crashed} | [{record['run_date']}]({record['run_url']}) |")
+        lines += ["", core.UNCHECKED_LEGEND] if extra else []
         lines.append("")
     ran = {r.get("adapter") for r in records}
     waiting = [(m, why) for m, why in NOT_RUN.items() if m not in ran]

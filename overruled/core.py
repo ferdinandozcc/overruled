@@ -81,6 +81,7 @@ class Result:
     case: Case
     flagged: tuple[str, ...]
     error: str = ""
+    unsure: tuple[str, ...] = ()  # pieces of the answer the checker said it could not check
 
     @property
     def named(self) -> bool:
@@ -89,16 +90,57 @@ class Result:
         return any(want in _plain(f) or _plain(f) in want for f in self.flagged if _plain(f))
 
     @property
+    def among_unsure(self) -> bool:
+        """For a wrong answer: was the changed token inside what the checker said it could not check?"""
+        want = _plain(self.case.token)
+        return any(want in _plain(u) or _plain(u) in want for u in self.unsure if _plain(u))
+
+    @property
     def verdict(self) -> str:
+        """A flag is a claim and decides the verdict. With nothing flagged, a checker that said it could not check
+        something has not passed the answer and has not caught it: the case is not checked."""
         if self.error:
             return "error"
-        if self.case.answer_is == "right":
-            return "ok" if not self.flagged else "false alarm"
-        return "ok" if self.flagged else "missed"
+        if self.flagged:
+            return "false alarm" if self.case.answer_is == "right" else "ok"
+        if self.unsure:
+            return NOT_CHECKED
+        return "ok" if self.case.answer_is == "right" else "missed"
+
+
+NOT_CHECKED = "not checked"
 
 
 def _plain(text: str) -> str:
     return "".join(text.lower().split())
+
+
+def abstains(found, name: str = "unsure") -> bool:
+    """A checker can say "not checked" when its adapter has the second function. One without it cannot, which is not
+    the same as one that can and never does."""
+    return callable(getattr(found, name, None))
+
+
+def texts(got, what: str) -> tuple[str, ...]:
+    if not isinstance(got, list | tuple) or not all(isinstance(x, str) for x in got):
+        raise TypeError(f"{what} must return a list, each piece as text")
+    return tuple(dict.fromkeys(got))
+
+
+def heard(flagged: tuple[str, ...], unsure: tuple[str, ...], answer: str) -> tuple[str, ...]:
+    """What a checker said it could not check, as long as it can be held against the answer.
+
+    Each piece is text written in the answer, so that it can be compared with the changed token and a sentence about
+    the answer in the checker's own words is never read as a token. A piece that is also flagged, or holds a flagged
+    token, or lies inside one, is the adapter saying two things of one piece, and that is an error and no verdict."""
+    where = _plain(answer)
+    for piece in unsure:
+        if not _plain(piece) or _plain(piece) not in where:
+            raise ValueError(f"unsure() returned {piece!r}, which is not written in the answer")
+        for flag in flagged:
+            if _plain(flag) and (_plain(flag) in _plain(piece) or _plain(piece) in _plain(flag)):
+                raise ValueError(f"{flag!r} is flagged and {piece!r} is not checked: a piece is one or the other")
+    return unsure
 
 
 def checker(module: str):
@@ -116,7 +158,9 @@ def run(module: str, cases: list[Case] | None = None) -> list[Result]:
             got = found.check(case.seen, case.answer)
             if isinstance(got, (str, bytes)) or not hasattr(got, "__iter__"):
                 raise TypeError("check() must return a list of the tokens it flags")
-            out.append(Result(case, tuple(dict.fromkeys(str(x) for x in got))))
+            flagged = tuple(dict.fromkeys(str(x) for x in got))
+            unsure = heard(flagged, texts(found.unsure(case.seen, case.answer), "unsure()"), case.answer) if abstains(found) else ()
+            out.append(Result(case, flagged, "", unsure))
         except Exception as error:  # noqa: BLE001  a crash is never a verdict
             out.append(Result(case, (), f"{type(error).__name__}: {error}"))
     return out
@@ -128,17 +172,46 @@ def counts(results: list[Result]) -> dict[str, int]:
     return {
         "right": len(right), "false_alarms": sum(r.verdict == "false alarm" for r in right),
         "wrong": len(wrong), "missed": sum(r.verdict == "missed" for r in wrong),
-        "named": sum(r.verdict == "ok" and r.named for r in wrong),
+        "named": sum(r.verdict == "ok" and r.named for r in wrong), "caught": sum(r.verdict == "ok" for r in wrong),
         "errors": sum(r.verdict == "error" for r in results),
+        "right_unchecked": sum(r.verdict == NOT_CHECKED for r in right),
+        "wrong_unchecked": sum(r.verdict == NOT_CHECKED for r in wrong),
+        "unchecked_named": sum(r.verdict == NOT_CHECKED and r.among_unsure for r in wrong),
     }
+
+
+def unchecked_cells(c: dict[str, int], can: bool) -> tuple[str, str]:
+    """The two counts of cases not checked, for one row. A checker that cannot say it gets words and never a zero."""
+    if not can:
+        return "cannot say it", "cannot say it"
+    inside = f", the changed token among them in {c['unchecked_named']}" if c["wrong_unchecked"] else ""
+    return f"{c['right_unchecked']} of {c['right']}", f"{c['wrong_unchecked']} of {c['wrong']}{inside}"
+
+
+UNCHECKED_LEGEND = ("A checker may say it could not check a piece of an answer. With nothing flagged, that case is not "
+                    "checked. It is not passed and it is not caught. A right answer not checked is work sent to a "
+                    "person for nothing. If every wrong answer is not checked, no wrong answer was checked. A row that "
+                    "says \"cannot say it\" is a checker with no way to abstain here, or a run recorded before there was "
+                    "one, and that is not a zero.")
 
 
 def as_record(module: str) -> dict:
     """One checker's results on every case, in the shape kept under results/."""
     found = checker(module)
-    return {"checker": found.NAME, "version": found.VERSION, "home": getattr(found, "HOME", ""),
-            "cases": {r.case.id: {"stamp": r.case.stamp, "verdict": r.verdict, "flagged": list(r.flagged),
-                                  "error": r.error} for r in run(module)}}
+    results = run(module)
+    record = {"checker": found.NAME, "version": found.VERSION, "home": getattr(found, "HOME", ""),
+              "cases": {r.case.id: {"stamp": r.case.stamp, "verdict": r.verdict, "flagged": list(r.flagged),
+                                    "error": r.error} for r in results}}
+    return with_unsure(record, results) if abstains(found) else record
+
+
+def with_unsure(record: dict, results: list[Result]) -> dict:
+    """A record of a checker that can abstain says so and keeps, for each case, what it could not check. A record of
+    one that cannot has the shape it always had."""
+    for r in results:
+        record["cases"][r.case.id]["unsure"] = list(r.unsure)
+    record["abstains"] = True
+    return record
 
 
 def from_record(record: dict, cases: list[Case] | None = None) -> list[Result]:
@@ -147,5 +220,5 @@ def from_record(record: dict, cases: list[Case] | None = None) -> list[Result]:
     for case in cases if cases is not None else load():
         kept = record["cases"].get(case.id)
         if kept and kept["stamp"] == case.stamp:
-            out.append(Result(case, tuple(kept["flagged"]), kept["error"]))
+            out.append(Result(case, tuple(kept["flagged"]), kept["error"], tuple(kept.get("unsure", ())) if record.get("abstains") else ()))
     return out
