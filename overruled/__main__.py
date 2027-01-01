@@ -15,9 +15,9 @@ from overruled import core, facts, history, table
 def said(r: core.Result) -> str:
     """One case in a line: the crash, or what was flagged, and what the checker said it could not check."""
     if r.error:
-        return r.error
+        return " ".join(r.error.split())
     flagged = ", ".join(r.flagged) if r.flagged else "nothing flagged"
-    return flagged + (f". Could not check: {', '.join(r.unsure)}" if r.unsure else "")
+    return " ".join((flagged + (f". Could not check: {', '.join(r.unsure)}" if r.unsure else "")).split())
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -26,7 +26,7 @@ def main(argv: list[str] | None = None) -> int:
     one = sub.add_parser("run", help="run one checker on every case")
     one.add_argument("--checker", required=True, help="a module with NAME, VERSION and check(source, answer)")
     one.add_argument("--json", action="store_true", help="print the results as one JSON object")
-    one.add_argument("--strict", action="store_true", help="exit 1 if any case is not ok")
+    one.add_argument("--strict", action="store_true", help="exit 1 if any case is not ok. A case not checked is not ok")
     built = sub.add_parser("table", help="rebuild RESULTS.md and the table in the README")
     built.add_argument("--check", action="store_true", help="fail if the committed files are not what the code builds")
     past = sub.add_parser("history", help="the same counts by date: show them, record today's rows, or check none is missing")

@@ -73,9 +73,9 @@ Python 3.10 or later. This run needs nothing installed, no key, no model and no 
 2. Make `check(seen, answer)` return the list of tokens your checker flags. `seen` is the source plus anything a tool returned to the author of the answer.
 3. Run `python -m overruled run --checker adapters.yours`.
 
-If your checker can say that it could not check something, add `unsure(seen, answer)` beside it, returning each such piece as it is written in the answer. With nothing flagged, that case is counted as not checked, apart from passed and caught.
+If your checker can say that it could not check something, add `unsure(seen, answer)` beside it, returning each such piece as it is written in the answer, in whole words. With nothing flagged, that case is counted as not checked, apart from passed and caught.
 
-A right answer should come back with nothing flagged. A wrong answer should come back with something. Passing every case does not mean a checker is correct. It means it passed these. Add `--strict` to exit 1 when a case is not ok, so it can run in your CI.
+A right answer should come back with nothing flagged. A wrong answer should come back with something. Passing every case does not mean a checker is correct. It means it passed these. Add `--strict` to exit 1 when a case is not ok, so it can run in your CI. A case not checked is not ok.
 
 ## What a case looks like
 

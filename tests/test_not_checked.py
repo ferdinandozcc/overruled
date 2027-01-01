@@ -54,11 +54,14 @@ def test_a_flag_decides_the_verdict_when_what_is_not_checked_is_another_piece():
     (lambda c: [c.token], lambda c: [_sentence(c)], "one or the other"),            # a flag inside a sentence it says it did not check
     (lambda c: [], lambda c: ["I could not read the claim about the total"], "not written in the answer"),   # its own words, not the answer's
     (lambda c: [], lambda c: [""], "not written in the answer"),
+    (lambda c: [_sentence(c)], lambda c: [c.token], "one or the other"),            # the other way round: not checked inside a flag
+    (lambda c: [], lambda c: [c.answer.split()[0][:-1]], "not written in the answer"),   # a word cut short is not a piece of the answer
 ])
 def test_a_checker_that_says_two_things_of_one_piece_or_speaks_in_its_own_words_is_an_error_and_no_verdict(flagged, unsure, why):
     name = _fake("contradicts", lambda s, a: flagged(WRONG), lambda s, a: unsure(WRONG))
     got = core.run(name, [WRONG])[0]
     assert got.verdict == "error" and why in got.error and not got.unsure and not got.flagged
+    assert got.error.startswith("Contract: "), "the adapter broke the rule, which is not the checker crashing"
 
 
 def test_what_is_not_checked_must_be_a_list_of_text():
@@ -139,3 +142,73 @@ def test_on_structured_facts_the_same_rule_holds_and_a_record_that_abstains_is_s
     assert facts.record_problems(claimed, "r.json")
     for kept in facts.recorded():
         assert "abstains" not in kept and facts.record_problems(kept, "kept") == [], "the record of 1 January stands as its job printed it"
+
+
+def test_a_letter_inside_the_changed_token_is_not_the_token():
+    """Whole words only. Of "cat", the piece "a" says nothing, though its letters are in it."""
+    assert core.within("28", "due on May 28, 2027") and core.within("May 28, 2027", "It is due on  may 28, 2027.")
+    assert not core.within("a", "cat") and not core.within("2", "28") and not core.within("", "cat")
+    case = next(c for c in core.load() if c.answer_is == "wrong" and len(c.token) > 2)
+    inside = core.Result(case, (), "", (case.token[1],))
+    assert inside.verdict == "not checked" and not inside.among_unsure
+    assert core.counts([inside])["unchecked_named"] == 0
+
+
+def test_a_record_that_can_abstain_is_refused_when_a_case_lost_what_it_could_not_check_or_its_verdict_no_longer_follows():
+    record = core.as_record(_fake("abstains_and_is_kept", lambda s, a: [], lambda s, a: [WRONG.token] if a == WRONG.answer else []))
+    for change, why in ((lambda c: c.pop("unsure"), "does not say what it could not check"), (lambda c: c.update(unsure=[]), "gives 'missed'"),
+                        (lambda c: c.update(unsure=[3]), "does not say what it could not check"), (lambda c: c.update(verdict="ok"), "gives 'not checked'")):
+        changed = copy.deepcopy(record)
+        change(changed["cases"][WRONG.id])
+        with pytest.raises(SystemExit, match=why):
+            core.from_record(changed)
+    loose = copy.deepcopy(record)
+    loose["abstains"] = "true"                             # only true itself says it
+    assert {r.case.id: r for r in core.from_record(loose)}[WRONG.id].verdict == "missed"
+
+
+def test_strict_fails_on_a_case_not_checked_and_a_line_says_what_was_not_checked(capsys):
+    from overruled import __main__ as cli
+
+    name = _fake("abstains_at_the_terminal", lambda s, a: [WRONG.token] if a != RIGHT.answer else [], lambda s, a: [a.split()[0]] if a == RIGHT.answer else [])
+    by_id = {r.case.id: r for r in core.run(name)}
+    assert by_id[RIGHT.id].verdict == "not checked"
+    assert cli.main(["run", "--checker", name, "--strict"]) == 1
+    printed = capsys.readouterr().out
+    assert "Right answers not checked: 1 of" in printed and "Could not check: " + RIGHT.answer.split()[0] in printed
+    assert cli.said(core.Result(RIGHT, (), "", ("two\nlines",))) == "nothing flagged. Could not check: two lines"
+
+
+@pytest.mark.parametrize("check_facts, unsure_facts, why", [
+    (lambda c: [c.token], lambda c: [c.token], "one or the other"), (lambda c: [], lambda c: ["in my own words"], "not written in the answer"),
+    (lambda c: [], lambda c: "the answer", "unsure_facts()"), (lambda c: [], lambda c: [None], "unsure_facts()")])
+def test_on_structured_facts_a_contradiction_or_a_piece_in_its_own_words_is_an_error_too(check_facts, unsure_facts, why):
+    wrong = next(c for c in facts.load() if c.answer_is == "wrong")
+    module = types.ModuleType("contradicts_on_facts")
+    module.NAME, module.VERSION, module.HOME = "contradicts_on_facts", "test", "https://example.example"
+    module.check_facts, module.unsure_facts = (lambda f, a: check_facts(wrong)), (lambda f, a: unsure_facts(wrong))
+    sys.modules["contradicts_on_facts"] = module
+    got = facts.run("contradicts_on_facts", [wrong])[0]
+    assert got.verdict == "error" and why in got.error and got.error.startswith("Contract: ")
+
+
+def test_the_facts_page_shows_words_for_the_run_that_could_not_abstain_and_counts_for_one_that_can(tmp_path, monkeypatch):
+    cases = facts.load()
+    wrong = next(c for c in cases if c.answer_is == "wrong")
+    module = types.ModuleType("abstains_on_the_page")
+    module.NAME, module.VERSION, module.HOME = "abstains_on_the_page", "test", "https://example.example"
+    module.check_facts, module.unsure_facts = (lambda f, a: []), (lambda f, a: [wrong.token] if a == wrong.answer else [])
+    sys.modules["abstains_on_the_page"] = module
+    record = facts.as_record("abstains_on_the_page") | {"run_url": "https://github.com/ferdinandozcc/overruled/actions/runs/1", "run_date": "2027-01-02", "commit": "a" * 40}
+    for kept in facts.RESULTS.glob("*.json"):
+        (tmp_path / kept.name).write_text(kept.read_text(encoding="utf-8"), encoding="utf-8")
+    (tmp_path / "zz.json").write_text(json.dumps(record), encoding="utf-8")
+    monkeypatch.setattr(facts, "RESULTS", tmp_path)
+    page = facts.text()
+    total = sum(c.answer_is == "wrong" for c in cases)
+    assert "| cannot say it |" in page and f"| 1 of {total}, the changed token among them in 1 |" in page and "that is not a zero" in page
+    for change, why in ((lambda r: r["cases"][wrong.id].update(unsure=[]), "does not follow"), (lambda r: r["cases"][wrong.id].update(unsure=[7]), "not in the form"),
+                        (lambda r: r.update(abstains="yes"), "exactly these lines")):
+        bad = copy.deepcopy(record)
+        change(bad)
+        assert why in " ".join(facts.record_problems(bad, "r.json"))

@@ -215,15 +215,20 @@ def as_record(module: str) -> dict:
 def record_problems(record: object, name: str) -> list[str]:
     """What is wrong with one kept record, in plain words. Nothing is read from a record that has a problem."""
     can = isinstance(record, dict) and record.get("abstains") is True
-    if not isinstance(record, dict) or set(record) - ({"abstains"} if can else set()) != RECORD or ("abstains" in record and not can):
+    lines = RECORD | ({"abstains"} if can else set())     # "abstains" is a line only when it is true
+    if not isinstance(record, dict) or set(record) != lines:
         have = set(record) if isinstance(record, dict) else set()
-        return [f"{name}: a record has exactly these lines, missing {sorted(RECORD - have)}, not expected {sorted(have - RECORD)}"]
+        return [f"{name}: a record has exactly these lines, missing {sorted(lines - have)}, not expected {sorted(have - lines)}"]
     out = []
     cases = record["cases"]
     keys, verdicts = (CASE | {"unsure"}, ("ok", "false alarm", "missed", "error", core.NOT_CHECKED)) if can else (CASE, ("ok", "false alarm", "missed", "error"))
     if not isinstance(cases, dict) or not all(isinstance(c, dict) and set(c) == keys and isinstance(c["flagged"], list)
-                                              and isinstance(c.get("unsure", []), list) and c["verdict"] in verdicts for c in cases.values()):
+                                              and isinstance(c.get("unsure", []), list) and all(isinstance(x, str) for x in c.get("unsure", []))
+                                              and c["verdict"] in verdicts for c in cases.values()):
         return [f"{name}: its cases are not in the form the job prints"]
+    for ident, c in cases.items():                        # "not checked" is kept with what was not checked, and only then
+        if not c["error"] and (c["verdict"] == core.NOT_CHECKED) != bool(c.get("unsure") and not c["flagged"]):
+            out.append(f"{name}: {ident} is kept as {c['verdict']!r}, which does not follow from what is kept beside it")
     if record["sha256"] != seal(record):
         out.append(f"{name}: it is not what the job printed. Its hash does not fit its content")
     if not re.fullmatch(r"https://github\.com/ferdinandozcc/overruled/actions/runs/\d+(/job/\d+)?", str(record["run_url"])):
@@ -254,8 +259,7 @@ def from_record(record: dict, cases: list[Case] | None = None) -> list[core.Resu
     for case in cases if cases is not None else load():
         kept = record["cases"].get(case.id)
         if kept and kept["stamp"] == case.stamp:
-            unsure = tuple(kept["unsure"]) if record.get("abstains") is True else ()
-            out.append(core.Result(case, tuple(kept["flagged"]), kept["error"], unsure))      # type: ignore[arg-type]
+            out.append(core.Result(case, tuple(kept["flagged"]), kept["error"], core.kept_unsure(record, case.id, kept, case.answer_is)))      # type: ignore[arg-type]
     return out
 
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import importlib
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -91,9 +92,9 @@ class Result:
 
     @property
     def among_unsure(self) -> bool:
-        """For a wrong answer: was the changed token inside what the checker said it could not check?"""
-        want = _plain(self.case.token)
-        return any(want in _plain(u) or _plain(u) in want for u in self.unsure if _plain(u))
+        """For a wrong answer: does a piece the checker could not check hold the changed token, or is it whole words
+        of that token? Whole words only, so "a" is never found inside "cat"."""
+        return any(within(self.case.token, u) or within(u, self.case.token) for u in self.unsure)
 
     @property
     def verdict(self) -> str:
@@ -115,6 +116,22 @@ def _plain(text: str) -> str:
     return "".join(text.lower().split())
 
 
+def _spaced(text: str) -> str:
+    return " ".join(text.lower().split())
+
+
+def within(small: str, big: str) -> bool:
+    """Is `small` written in `big` as whole words, whatever the capitals and the spacing?"""
+    small, big = _spaced(small), _spaced(big)
+    if not small:
+        return False
+    return re.search(r"(?<!\w)" + re.escape(small) + r"(?!\w)", big) is not None
+
+
+class Contract(ValueError):
+    """An adapter said something it may not say. Shown as an error with this name, apart from a checker that crashed."""
+
+
 def abstains(found, name: str = "unsure") -> bool:
     """A checker can say "not checked" when its adapter has the second function. One without it cannot, which is not
     the same as one that can and never does."""
@@ -123,23 +140,24 @@ def abstains(found, name: str = "unsure") -> bool:
 
 def texts(got, what: str) -> tuple[str, ...]:
     if not isinstance(got, list | tuple) or not all(isinstance(x, str) for x in got):
-        raise TypeError(f"{what} must return a list, each piece as text")
+        raise Contract(f"{what} must return a list, each piece as text")
     return tuple(dict.fromkeys(got))
 
 
 def heard(flagged: tuple[str, ...], unsure: tuple[str, ...], answer: str) -> tuple[str, ...]:
     """What a checker said it could not check, as long as it can be held against the answer.
 
-    Each piece is text written in the answer, so that it can be compared with the changed token and a sentence about
-    the answer in the checker's own words is never read as a token. A piece that is also flagged, or holds a flagged
-    token, or lies inside one, is the adapter saying two things of one piece, and that is an error and no verdict."""
-    where = _plain(answer)
+    Each piece is whole words of the answer, so that it can be compared with the changed token, and a sentence about
+    the answer in the checker's own words is never read as a token. A piece may be one token, a sentence or more. A
+    checker that returns the whole answer has checked none of it, and the counts show that. A piece that is also
+    flagged, or holds a flagged token, or lies inside one, is the adapter saying two things of one piece, and that is
+    an error and no verdict."""
     for piece in unsure:
-        if not _plain(piece) or _plain(piece) not in where:
-            raise ValueError(f"unsure() returned {piece!r}, which is not written in the answer")
+        if not within(piece, answer):
+            raise Contract(f"unsure() returned {piece!r}, which is not written in the answer as whole words")
         for flag in flagged:
-            if _plain(flag) and (_plain(flag) in _plain(piece) or _plain(piece) in _plain(flag)):
-                raise ValueError(f"{flag!r} is flagged and {piece!r} is not checked: a piece is one or the other")
+            if within(flag, piece) or within(piece, flag):
+                raise Contract(f"{flag!r} is flagged and {piece!r} is not checked: a piece is one or the other")
     return unsure
 
 
@@ -214,11 +232,26 @@ def with_unsure(record: dict, results: list[Result]) -> dict:
     return record
 
 
+def kept_unsure(record: dict, ident: str, kept: dict, answer_is: str) -> tuple[str, ...]:
+    """What a kept case says the checker could not check. Only a record that says it can abstain is read for it, and
+    such a record is refused whole when a case has lost that line or its verdict no longer follows from the rest."""
+    if record.get("abstains") is not True:
+        return ()
+    unsure = kept.get("unsure")
+    if not isinstance(unsure, list) or not all(isinstance(x, str) for x in unsure):
+        raise SystemExit(f"{record.get('checker')}, {ident}: the record says the checker can abstain and this case does not say what it could not check")
+    follows = ("error" if kept["error"] else ("false alarm" if answer_is == "right" else "ok") if kept["flagged"]
+               else NOT_CHECKED if unsure else "ok" if answer_is == "right" else "missed")
+    if kept["verdict"] != follows:
+        raise SystemExit(f"{record.get('checker')}, {ident}: the verdict kept is {kept['verdict']!r} and what is kept beside it gives {follows!r}")
+    return tuple(unsure)
+
+
 def from_record(record: dict, cases: list[Case] | None = None) -> list[Result]:
     """Recorded results, only for cases that are still what the checker was given."""
     out = []
     for case in cases if cases is not None else load():
         kept = record["cases"].get(case.id)
         if kept and kept["stamp"] == case.stamp:
-            out.append(Result(case, tuple(kept["flagged"]), kept["error"], tuple(kept.get("unsure", ())) if record.get("abstains") else ()))
+            out.append(Result(case, tuple(kept["flagged"]), kept["error"], kept_unsure(record, case.id, kept, case.answer_is)))
     return out
