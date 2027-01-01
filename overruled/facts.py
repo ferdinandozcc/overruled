@@ -197,8 +197,6 @@ def seal(record: dict) -> str:
     It shows that a record was not changed by accident after it was printed. It is no proof against a person, who can
     work out a new hash. The job prints the hash in its log, and that public log is the witness."""
     what = {k: record[k] for k in ("checker", "version", "home", "adapter", "pinned_commit", "cases")}
-    if "abstains" in record:                              # only in a record of a checker that can say "not checked"
-        what["abstains"] = record["abstains"]
     return hashlib.sha256(json.dumps(what, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
