@@ -30,7 +30,23 @@ jobs:
           ref: ${{ steps.pin.outputs.commit }}
           path: _pmo
           persist-credentials: false
+      - name: What is about to run, and that it can be loaded at all
+        run: |
+          python --version
+          echo "overruled at $(git rev-parse HEAD)"
+          echo "the check at $(git -C _pmo rev-parse HEAD), pinned to ${{ steps.pin.outputs.commit }}"
+          test "$(git -C _pmo rev-parse HEAD)" = "${{ steps.pin.outputs.commit }}"
+          PYTHONPATH="$PWD/_pmo" python -c "from pmo import steering; steering.check"
       - name: Run it on every case with the network off
         run: |
           sudo unshare --net -- sudo -u "$USER" env "PATH=$PATH" "PYTHONPATH=$PWD/_pmo" \
-            python -m overruled facts run --checker adapters.pmo_facts --json
+            python -m overruled facts run --checker adapters.pmo_facts --json | tee record.txt
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          record = json.loads(open("record.txt", encoding="utf-8").read().split("OVERRULED-FACTS-RECORD ", 1)[1])
+          verdicts = [c["verdict"] for c in record["cases"].values()]
+          print(f"{len(verdicts)} cases. " + ", ".join(f"{verdicts.count(v)} {v}" for v in ("ok", "false alarm", "missed", "error")) + f". sha256 {record['sha256']}")
+          PY
+      - name: A run in which every case crashed is a failed job, not a result
+        run: |
+          python -c "import json,sys; r=json.loads(open('record.txt',encoding='utf-8').read().split('OVERRULED-FACTS-RECORD ',1)[1]); sys.exit(all(c['verdict']=='error' for c in r['cases'].values()))"

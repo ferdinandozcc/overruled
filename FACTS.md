@@ -8,13 +8,19 @@ These cases are a set of their own. The 38 cases in [RESULTS.md](RESULTS.md) giv
 
 28 cases: 15 right answers and 13 wrong ones, 6 of them in Spanish. The wrong answers by kind: quantity 2, date 2, unit 1, label 1, link 2, sign 2, attribution 2, qualifier 1.
 
-It is a small set made by hand. It can show that a checker gets a case wrong. It cannot give a rate, and one case moves a count by one. Nothing is said here about one language or one kind from so few cases.
+It is a small set, drafted by a model and labelled by a person. It can show that a checker gets a case wrong. It cannot give a rate, and one case moves a count by one. Nothing is said here about one language or one kind from so few cases.
 
 ## Where the cases come from, and what that is worth
 
-A model drafted 32 cases from [the brief in this repository](facts_cases/BRIEF.md). The author of one of the checkers then labelled each one from a sheet that showed the facts and the answer and hid the model's label. A case is kept only where the two labels agree, and 4 were dropped. Nobody edited a case, with one exception that is recorded: 32 names of organisations were replaced by made-up words, because some of the drafted names match real businesses.
+A model drafted 32 cases from [the brief in this repository](facts_cases/BRIEF.md). The author of one of the checkers then labelled each one from a sheet that showed the facts and the answer and hid the model's label. A case is kept only where the two labels agree, and 4 were dropped.
 
-That is weaker than labels by a second person. The model that drafted the cases is the same product that had reviewed the code of that checker in another chat, and the labeller wrote the checker. [facts_cases/MANIFEST.json](facts_cases/MANIFEST.json) holds every drafted case with both labels and the reason it was kept or dropped.
+How the labels agree on the 28 kept: for the 15 right answers, by the label. For the wrong answers the labeller also named the piece that is wrong. In 6 it is the model's token, in 1 the same in other capitals, in 5 a piece inside that token, such as the day of a date, and in 1 a slip of the keyboard that he confirmed after the comparison. The model's token is the token of the case. No label was changed after the comparison.
+
+After labelling, one thing was changed by a script and nothing by hand: 32 names of organisations were replaced by made-up words, the same word everywhere, in the facts, the answer, the token, the reason and the host of a web address, because some of the drafted names match real businesses. No number, date, identifier or label changed. The made-up words were not checked against trademarks. For the same reason the model's return as sent, the pasted labels, the script and the map of names are not in this repository. The return's sha256 is `f5d6d8953e3c98239f42b0bb03c41a8ad12b79e9312d53e65e2d5e397ff58f2f`.
+
+## What this set cannot show
+
+It is weaker than labels by a second person, in four ways. The labeller is the author of the checker, so he knows what it reads. The model that drafted the cases is the same product that had reviewed the code of that checker in another chat. Cases on which the two disagreed or the labeller hesitated were dropped, which keeps the easy ones. And the 2 dropped for a differing label were both wrong answers by the model's label that the labeller marked right, of kinds a check of numbers is expected to miss, so dropping them leans the set towards that check. The counts here are not an estimate of how often a checker is right. [facts_cases/MANIFEST.json](facts_cases/MANIFEST.json) holds every drafted case with both labels and the reason it was kept or dropped.
 
 Dropped:
 
@@ -31,7 +37,7 @@ As for the 38. A right answer passes when the checker flags nothing, and anythin
 
 No numbers yet for:
 
-- [the grounding check of pmo-data-foundation (the author's own)](https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/pmo/steering.py), pmo.steering.check, full_pack=False, at the commit in adapters/pins/pmo_facts.json. Its adapter and the commit it is pinned to are in this repository. It runs only in its own job, which a person starts, and had not been run when these cases were merged.
+- [the grounding check of pmo-data-foundation (the author's own)](https://github.com/ferdinandozcc/pmo-data-foundation/blob/1c600546565ddaa1b3337f4ebaceeaff8a65a354/pmo/steering.py), pinned to commit `1c60054`. Its adapter and the commit it is pinned to are in this repository. It runs only in its own job, which a person starts, and it had not been run when this page was built.
 
 ## The cases
 
@@ -66,4 +72,4 @@ No numbers yet for:
 | [f31-clinic-es-link-wrong](facts_cases/f31-clinic-es-link-wrong.json) | wrong | `https://portal.gavrenne.example/ayuda` | link |
 | [f32-orders-es-qual-wrong](facts_cases/f32-orders-es-qual-wrong.json) | wrong | `al mes` | qualifier |
 
-Written down before any run, what the author expects his own check to get wrong: [facts_cases/EXPECTED.md](facts_cases/EXPECTED.md).
+Written down before any run, a prediction for every case of what the author's check will do: [facts_cases/EXPECTED.md](facts_cases/EXPECTED.md). The file says who drafted it.

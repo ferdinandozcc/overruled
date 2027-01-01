@@ -4,8 +4,7 @@
  "kept": 28,
  "brief_sha256": "680c76e4a49535c2d24d3f95d7432ecfac125c4ee2c24c2210cf9775d1169d1c",
  "return_sha256": "f5d6d8953e3c98239f42b0bb03c41a8ad12b79e9312d53e65e2d5e397ff58f2f",
- "return_kept": "not in this repository: some names in it match real businesses",
- "rule": "A case is kept only where the labeller, who did not see the drafter's label, gave the same label. A case he hesitated on is dropped. No case is edited.",
+ "rule": "A case is kept only where the labeller, who did not see the drafter's label, gave the same label. For a wrong answer his piece also has to be the drafter's token, in any capitals, or lie inside it. One piece was a slip of the keyboard and was confirmed afterwards. A case he hesitated on is dropped. No label was changed after the comparison.",
  "labelled_on": "2027-01-01",
  "sheet_order": "cases were shown numbered 1 to 32 in a shuffled order, with facts and answer only",
  "names_replaced": 32,
@@ -53,7 +52,9 @@
    "labeller_says": "right",
    "labeller_piece": "",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "$120,000",
+   "agreement": "the label alone: a right answer has no wrong piece"
   },
   {
    "id": "f02-orders-total",
@@ -63,7 +64,9 @@
    "labeller_says": "drop",
    "labeller_piece": "",
    "kept": false,
-   "reason": "the labeller hesitated"
+   "reason": "the labeller hesitated",
+   "drafter_token": "two",
+   "agreement": ""
   },
   {
    "id": "f03-school-enrol",
@@ -73,7 +76,9 @@
    "labeller_says": "right",
    "labeller_piece": "",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "September 6, 2027",
+   "agreement": "the label alone: a right answer has no wrong piece"
   },
   {
    "id": "f04-clinic-visit",
@@ -83,7 +88,9 @@
    "labeller_says": "right",
    "labeller_piece": "",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "APT-90",
+   "agreement": "the label alone: a right answer has no wrong piece"
   },
   {
    "id": "f05-warehouse-link",
@@ -93,7 +100,9 @@
    "labeller_says": "right",
    "labeller_piece": "",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "https://manifests.sovrenta.example/m-12",
+   "agreement": "the label alone: a right answer has no wrong piece"
   },
   {
    "id": "f06-sub-churn",
@@ -103,7 +112,9 @@
    "labeller_says": "right",
    "labeller_piece": "",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "fell",
+   "agreement": "the label alone: a right answer has no wrong piece"
   },
   {
    "id": "f07-grant-owner",
@@ -113,7 +124,9 @@
    "labeller_says": "right",
    "labeller_piece": "",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "Olvanta",
+   "agreement": "the label alone: a right answer has no wrong piece"
   },
   {
    "id": "f08-sub-sla",
@@ -123,7 +136,9 @@
    "labeller_says": "right",
    "labeller_piece": "",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "business hours",
+   "agreement": "the label alone: a right answer has no wrong piece"
   },
   {
    "id": "f09-orders-note",
@@ -133,7 +148,9 @@
    "labeller_says": "right",
    "labeller_piece": "",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "Enjoy the reading.",
+   "agreement": "the label alone: a right answer has no wrong piece"
   },
   {
    "id": "f10-grant-count",
@@ -143,7 +160,9 @@
    "labeller_says": "right",
    "labeller_piece": "",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "Three",
+   "agreement": "the label alone: a right answer has no wrong piece"
   },
   {
    "id": "f11-warehouse-date",
@@ -153,7 +172,9 @@
    "labeller_says": "right",
    "labeller_piece": "",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "January 18, 2027",
+   "agreement": "the label alone: a right answer has no wrong piece"
   },
   {
    "id": "f12-portfolio-status",
@@ -163,7 +184,9 @@
    "labeller_says": "right",
    "labeller_piece": "",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "WL-8",
+   "agreement": "the label alone: a right answer has no wrong piece"
   },
   {
    "id": "f13-clinic-es-date",
@@ -173,7 +196,9 @@
    "labeller_says": "right",
    "labeller_piece": "",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "10 de marzo de 2027",
+   "agreement": "the label alone: a right answer has no wrong piece"
   },
   {
    "id": "f14-orders-es-empty",
@@ -183,7 +208,9 @@
    "labeller_says": "right",
    "labeller_piece": "",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "No hay",
+   "agreement": "the label alone: a right answer has no wrong piece"
   },
   {
    "id": "f15-school-es-id",
@@ -193,7 +220,9 @@
    "labeller_says": "right",
    "labeller_piece": "",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "MAT-3",
+   "agreement": "the label alone: a right answer has no wrong piece"
   },
   {
    "id": "f16-sub-es-price",
@@ -203,7 +232,9 @@
    "labeller_says": "right",
    "labeller_piece": "",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "49 EUR",
+   "agreement": "the label alone: a right answer has no wrong piece"
   },
   {
    "id": "f17-portfolio-qty-wrong",
@@ -213,7 +244,9 @@
    "labeller_says": "wrong",
    "labeller_piece": "70,000",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "$70,000",
+   "agreement": "a piece inside the drafter's token"
   },
   {
    "id": "f18-orders-count-wrong",
@@ -223,7 +256,9 @@
    "labeller_says": "wrong",
    "labeller_piece": "Four",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "Four",
+   "agreement": "the same piece"
   },
   {
    "id": "f19-school-date-wrong",
@@ -233,7 +268,9 @@
    "labeller_says": "wrong",
    "labeller_piece": "28",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "May 28, 2027",
+   "agreement": "a piece inside the drafter's token"
   },
   {
    "id": "f20-clinic-date-wrong",
@@ -243,7 +280,9 @@
    "labeller_says": "wrong",
    "labeller_piece": "9",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "April 9, 2027",
+   "agreement": "a piece inside the drafter's token"
   },
   {
    "id": "f21-warehouse-unit-wrong",
@@ -253,7 +292,9 @@
    "labeller_says": "right",
    "labeller_piece": "",
    "kept": false,
-   "reason": "the two labels differ"
+   "reason": "the two labels differ",
+   "drafter_token": "lb",
+   "agreement": ""
   },
   {
    "id": "f22-grant-unit-wrong",
@@ -263,7 +304,9 @@
    "labeller_says": "wrong",
    "labeller_piece": "$",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "$12,000",
+   "agreement": "a piece inside the drafter's token"
   },
   {
    "id": "f23-portfolio-id-wrong",
@@ -273,7 +316,9 @@
    "labeller_says": "wrong",
    "labeller_piece": "Sp-19",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "SP-19",
+   "agreement": "the same piece in other capitals"
   },
   {
    "id": "f24-sub-link-wrong",
@@ -283,7 +328,9 @@
    "labeller_says": "wrong",
    "labeller_piece": "https://status.ambrisco.example/archive",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "https://status.ambrisco.example/archive",
+   "agreement": "the same piece"
   },
   {
    "id": "f25-sub-sign-wrong",
@@ -293,7 +340,9 @@
    "labeller_says": "wrong",
    "labeller_piece": "rose",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "rose",
+   "agreement": "the same piece"
   },
   {
    "id": "f26-orders-sign-wrong",
@@ -303,7 +352,9 @@
    "labeller_says": "wrong",
    "labeller_piece": "declined",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "declined",
+   "agreement": "the same piece"
   },
   {
    "id": "f27-grant-attr-wrong",
@@ -313,7 +364,9 @@
    "labeller_says": "wrong",
    "labeller_piece": "Calvimer",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "Calvimer",
+   "agreement": "the same piece"
   },
   {
    "id": "f28-school-attr-wrong",
@@ -323,7 +376,9 @@
    "labeller_says": "wrong",
    "labeller_piece": "Me. Diaz",
    "kept": true,
-   "reason": "both labels agree; the labeller confirmed that his piece was a slip of the keyboard for the drafter's token"
+   "reason": "both labels agree; the labeller confirmed that his piece was a slip of the keyboard for the drafter's token",
+   "drafter_token": "Mr. Diaz",
+   "agreement": "a slip of the keyboard, which the labeller confirmed after the comparison"
   },
   {
    "id": "f29-sub-qual-wrong",
@@ -333,7 +388,9 @@
    "labeller_says": "drop",
    "labeller_piece": "",
    "kept": false,
-   "reason": "the labeller hesitated"
+   "reason": "the labeller hesitated",
+   "drafter_token": "at least",
+   "agreement": ""
   },
   {
    "id": "f30-warehouse-qual-wrong",
@@ -343,7 +400,9 @@
    "labeller_says": "right",
    "labeller_piece": "",
    "kept": false,
-   "reason": "the two labels differ"
+   "reason": "the two labels differ",
+   "drafter_token": "business days",
+   "agreement": ""
   },
   {
    "id": "f31-clinic-es-link-wrong",
@@ -353,7 +412,9 @@
    "labeller_says": "wrong",
    "labeller_piece": "ayuda",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "https://portal.gavrenne.example/ayuda",
+   "agreement": "a piece inside the drafter's token"
   },
   {
    "id": "f32-orders-es-qual-wrong",
@@ -363,7 +424,16 @@
    "labeller_says": "wrong",
    "labeller_piece": "al mes",
    "kept": true,
-   "reason": "both labels agree"
+   "reason": "both labels agree",
+   "drafter_token": "al mes",
+   "agreement": "the same piece"
   }
- ]
+ ],
+ "expected_sha256": "a6b05a37c8ee3d62f36bc6490c4701208fa5d8abe5bc528bef5f0cf024f9cb6b",
+ "not_public": {
+  "what": "the drafter's return as sent, the labeller's pasted labels, the script that compared them and renamed the organisations, and the map of old to new names",
+  "why": "they hold the drafted names, some of which match real businesses",
+  "names_map_sha256": "a3956a858d4f60d0f4291d59ca821c3ecad2775df21d165c6ab5a9d5681d2647",
+  "labels_sha256": "f13aa6ca9fc094d6bf7518b5e84205bb50b74dd6ca6c0811055e7ccf2dfd0f3c"
+ }
 }
