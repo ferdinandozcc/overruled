@@ -1,0 +1,52 @@
+name: Checkers on structured facts
+# Runs a checker on the cases in facts_cases/. By hand only: the cases and their labels are merged first, and a person
+# decides to run. The author's check is fetched from its own repository at the commit in adapters/pins/pmo_facts.json,
+# nothing is installed, the token is read-only, there is no secret, and the network is off while the checker runs.
+# That is a network switch, not a sandbox: the checker can still read the checkout.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pmo_facts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Which commit the check is pinned to
+        id: pin
+        run: |
+          commit="$(python -c "import json,re,sys; c=json.load(open('adapters/pins/pmo_facts.json'))['commit']; sys.exit(0 if re.fullmatch('[0-9a-f]{40}', c) and not print(c) else 1)")"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - name: Fetch the check at that commit
+        uses: actions/checkout@v4
+        with:
+          repository: ferdinandozcc/pmo-data-foundation
+          ref: ${{ steps.pin.outputs.commit }}
+          path: _pmo
+          persist-credentials: false
+      - name: What is about to run, and that it can be loaded at all
+        run: |
+          python --version
+          echo "overruled at $(git rev-parse HEAD)"
+          echo "the check at $(git -C _pmo rev-parse HEAD), pinned to ${{ steps.pin.outputs.commit }}"
+          test "$(git -C _pmo rev-parse HEAD)" = "${{ steps.pin.outputs.commit }}"
+          PYTHONPATH="$PWD/_pmo" python -c "from pmo import steering; steering.check"
+      - name: Run it on every case with the network off
+        run: |
+          sudo unshare --net -- sudo -u "$USER" env "PATH=$PATH" "PYTHONPATH=$PWD/_pmo" \
+            python -m overruled facts run --checker adapters.pmo_facts --json | tee record.txt
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          record = json.loads(open("record.txt", encoding="utf-8").read().split("OVERRULED-FACTS-RECORD ", 1)[1])
+          verdicts = [c["verdict"] for c in record["cases"].values()]
+          print(f"{len(verdicts)} cases. " + ", ".join(f"{verdicts.count(v)} {v}" for v in ("ok", "false alarm", "missed", "error")) + f". sha256 {record['sha256']}")
+          PY
+      - name: A run in which every case crashed is a failed job, not a result
+        run: |
+          python -c "import json,sys; r=json.loads(open('record.txt',encoding='utf-8').read().split('OVERRULED-FACTS-RECORD ',1)[1]); sys.exit(all(c['verdict']=='error' for c in r['cases'].values()))"

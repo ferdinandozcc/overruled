@@ -21,7 +21,7 @@ INSTALL = re.compile(r"\b(?:pip3?|uv\s+pip|pipx)\s+install\b([^|;&\n]*)")
 NODE = re.compile(r"\b(?:npm\s+(?:install|i|exec)|npx|pnpm\s+(?:add|dlx)|yarn\s+add)\b")
 STARTS = re.compile(r"\bgh\s+workflow\s+run\b|actions/workflows/[^\s]+/dispatches")
 WRITES = re.compile(r"(^|\s|;|&)(rm|mv|cp|tee|truncate|touch|sed\s+-i|perl\s+-pi)\b|>>?|git\s+(checkout|restore)\s+--?\s")
-CASE = re.compile(r"(^|/)cases/[^/]+\.json$")
+CASE = re.compile(r"(^|/)(?:facts_)?cases/[^/]+\.json$")
 
 
 def _installs(cmd: str) -> list[str]:

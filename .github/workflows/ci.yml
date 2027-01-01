@@ -19,5 +19,6 @@ jobs:
       - run: python tools/sync_reader.py --check
       - run: python -m overruled history --check
       - run: python -m overruled table --check
+      - run: python -m overruled facts table --check
       - run: python tools/demo_gif.py --check
       - run: python tools/demo_page.py --check

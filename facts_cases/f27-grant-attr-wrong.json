@@ -1,0 +1,26 @@
+{
+ "id": "f27-grant-attr-wrong",
+ "language": "en",
+ "facts": {
+  "programme": "Fendoral",
+  "grants": [
+   {
+    "id": "RT-1",
+    "org": "Yurasta",
+    "award_usd": 50000
+   },
+   {
+    "id": "RT-2",
+    "org": "Calvimer",
+    "award_usd": 20000
+   }
+  ]
+ },
+ "answer": "Calvimer received the $50,000 award under RT-1.",
+ "answer_is": "wrong",
+ "token": "Calvimer",
+ "token_is": "attribution",
+ "why": "The $50,000 award under RT-1 belongs to Yurasta, not Calvimer.",
+ "origin": "Drafted on 2027-01-01 by Gemini in its phone app, in a new chat, from the brief in this folder (sha256 680c76e4a49535c2). The brief told it not to browse. The same product had reviewed the code of the author's check in another chat before. Labelled by the author of that check from a sheet that hid the drafter's label, and kept because the two labels agree. Names of organisations were replaced by made-up words by a script, and nothing else was changed.",
+ "fictional": true
+}
