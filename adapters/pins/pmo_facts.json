@@ -1,0 +1,6 @@
+{
+ "repo": "https://github.com/ferdinandozcc/pmo-data-foundation",
+ "commit": "1c600546565ddaa1b3337f4ebaceeaff8a65a354",
+ "module": "pmo.steering",
+ "calls": "check(answer, facts, full_pack=False)"
+}

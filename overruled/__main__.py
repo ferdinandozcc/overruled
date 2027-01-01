@@ -1,11 +1,13 @@
-"""python -m overruled run --checker adapters.typed_reader | table [--check] | history [--record --on DAY] [--check]"""
+"""python -m overruled run --checker adapters.typed_reader | table [--check] | history [--record --on DAY] [--check]
+
+python -m overruled facts table [--check] | facts run --checker <module> [--json], for the cases with structured facts."""
 from __future__ import annotations
 
 import argparse
 import json
 import sys
 
-from overruled import core, history, table
+from overruled import core, facts, history, table
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -21,7 +23,24 @@ def main(argv: list[str] | None = None) -> int:
     past.add_argument("--record", action="store_true", help="write a line for every checker whose row changed")
     past.add_argument("--on", help="the day to write on those lines, as 2026-12-30. Nothing reads the clock")
     past.add_argument("--check", action="store_true", help="fail if a checker's row today is not its latest line")
+    other = sub.add_parser("facts", help="the cases with structured facts: build FACTS.md, or run one checker on them")
+    other.add_argument("what", choices=("table", "run"))
+    other.add_argument("--check", action="store_true", help="fail if FACTS.md is not what the code builds")
+    other.add_argument("--checker", help="a module with NAME, VERSION and check_facts(facts, answer)")
+    other.add_argument("--json", action="store_true", help="print the results as one JSON object")
     args = parser.parse_args(argv)
+
+    if args.command == "facts":
+        if args.what == "table":
+            return facts.write(check=args.check)
+        if not args.checker:
+            parser.error("facts run needs --checker")
+        if args.json:
+            print("OVERRULED-FACTS-RECORD " + json.dumps(facts.as_record(args.checker), ensure_ascii=False, sort_keys=True))
+            return 0
+        for r in facts.run(args.checker):
+            print(f"{r.verdict:<12}{r.case.id:<36}{r.case.answer_is:<7}{r.error or ', '.join(r.flagged) or 'nothing flagged'}")
+        return 0
 
     if args.command == "table":
         return table.write(check=args.check)

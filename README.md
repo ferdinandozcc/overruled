@@ -53,6 +53,8 @@ Listed and not run:
 - [the grounding check of pmo-data-foundation (the author's own)](https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/pmo/steering.py). It checks a text against structured facts, a set of named values, and reads a date only as the facts write it. These cases give a free source text, so running it would mean handing it prose as if it were one fact. It is left unscored for the same reason as the checker above, and the author's own checker gets no other rule than somebody else's.
 <!-- table:end -->
 
+Checkers that read structured facts have a set of cases of their own, which is never added to this one. It is in [FACTS.md](FACTS.md), with where its cases come from and what that is worth.
+
 The first row is my own reader. On the cases it was changed for it does well, and on the ones it had not seen it does much worse. The second table has the counts. So few cases prove nothing. They are why the list is public.
 
 ## Try it
