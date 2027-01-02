@@ -24,3 +24,27 @@ def test_the_core_imports_only_the_standard_library():
                 assert all(a.name.split(".")[0] in allowed for a in node.names), path
             if isinstance(node, ast.ImportFrom):
                 assert (node.module or "").split(".")[0] in allowed, path
+
+
+def test_the_readme_a_visitor_sees_stays_short_and_the_rest_is_folded_not_gone():
+    """What shows on GitHub before anything is opened has a ceiling in words, so that it cannot grow back. The detail
+    is folded and still there."""
+    import re
+    from pathlib import Path
+
+    readme = (Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
+    seen, depth = [], 0
+    for part in re.split(r"(<details|</details>)", readme):
+        if part == "<details":
+            depth += 1
+        elif part == "</details>":
+            depth -= 1
+        elif depth == 0:
+            seen.append(part)
+    shown = "".join(seen)
+    assert depth == 0, "a folded part is opened and not closed"
+    assert len(shown.split()) <= 1100, f"{len(shown.split())} words show before anything is opened. Fold the new part under The detail"
+    for text in ("| Checker | Version |", "Why a wrong answer was passed", "## Try it", "## Run your own checker", "MIT licence"):
+        assert text in shown, text
+    for heading in ("## Limits", "## Add a case", "## How it is built", "Listed and not run:"):
+        assert heading in readme and heading not in shown, heading
