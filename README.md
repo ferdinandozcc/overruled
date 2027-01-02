@@ -33,6 +33,8 @@ Why a wrong answer was passed. The same wrong answers, in three groups:
 
 The last group is beyond a check that only looks for whether a number exists. No checker here caught one. The middle group is not beyond it: 1 of the 3 checkers caught every case in it.
 
+<details><summary><b>More counts: old cases and new ones, cases outside a checker's aim, notes, and what was not run</b></summary>
+
 | The author's reader | Right answers flagged | Wrong answers passed |
 |---|---|---|
 | The reader was changed because of the case | 0 of 7 | 1 of 3 |
@@ -51,11 +53,15 @@ Without the cases a checker does not set out to handle, by its own description:
 Listed and not run:
 - [factgate 0.3.0](https://github.com/NORTHTEKDevs/factgate). As far as its documentation shows, it expects a fact set declared for each document. These cases give a free source text and an answer, so running it would mean writing a fact set per case. It is left unscored so as not to misrepresent it, and no adapter exists for it. A pull request with one is welcome.
 - [the grounding check of pmo-data-foundation (the author's own)](https://github.com/ferdinandozcc/pmo-data-foundation/blob/main/pmo/steering.py). It checks a text against structured facts, a set of named values, and reads a date only as the facts write it. These cases give a free source text, so running it would mean handing it prose as if it were one fact. It is left unscored for the same reason as the checker above, and the author's own checker gets no other rule than somebody else's.
+
+</details>
 <!-- table:end -->
 
 Checkers that read structured facts have a set of cases of their own, which is never added to this one. It is in [FACTS.md](FACTS.md), with where its cases come from and what that is worth.
 
-The first row is my own reader. On the cases it was changed for it does well, and on the ones it had not seen it does much worse. The second table has the counts. So few cases prove nothing. They are why the list is public.
+The first row is my own reader. On the cases it was changed for it does well, and on the ones it had not seen it does much worse. The counts are in the part called More counts, folded under the table above. So few cases prove nothing. They are why the list is public.
+
+What these counts cannot show is listed under Limits, folded in The detail below. In short, a few fixed cases, one person's labels, and no rate for any checker.
 
 ## Try it
 
@@ -77,6 +83,12 @@ If your checker can say that it could not check something, add `unsure(seen, ans
 
 A right answer should come back with nothing flagged. A wrong answer should come back with something. Passing every case does not mean a checker is correct. It means it passed these. Add `--strict` to exit 1 when a case is not ok, so it can run in your CI. A case not checked is not ok.
 
+## The detail
+
+Each part below opens on its own.
+
+<details><summary><b>What a case looks like</b></summary>
+
 ## What a case looks like
 
 ```json
@@ -93,6 +105,10 @@ A right answer should come back with nothing flagged. A wrong answer should come
 
 Every case is one file in [`cases/`](cases).
 
+</details>
+
+<details><summary><b>Two kinds of document the later cases come from</b></summary>
+
 ## Two kinds of document
 
 The later cases come from two places where a wrong figure costs most.
@@ -100,9 +116,17 @@ The later cases come from two places where a wrong figure costs most.
 - **A report to a board, on a fictional group of schools** (cases 28 to 32). The hardest ones quote a real number for the wrong school, or give the plan as what happened. The number is in the source, so a check that only looks for the number passes it.
 - **A reply to a customer, on a fictional deals marketplace** (cases 33 to 38). A refund for the amount of another order, "14 days" that became "14 business days", a percentage that became euros.
 
+</details>
+
+<details><summary><b>How to add a case</b></summary>
+
 ## Add a case
 
 Copy a file in `cases/`, change it, run `python -m pytest`. A case needs a source, an answer, the token in question, what that token is, and one sentence on why. A wrong answer is usually a right one with one token of the checked kinds changed, so the truth is known by how it was made. Where a case is not made that way, its file says so. Fictional data only.
+
+</details>
+
+<details><summary><b>Limits of these cases and counts</b></summary>
 
 ## Limits
 
@@ -118,10 +142,16 @@ Copy a file in `cases/`, change it, run `python -m pytest`. A case needs a sourc
 - **Not first.** Many tools check numbers against a source. What I could not find elsewhere is a public list of the cases a check gets wrong, with each label and its reason.
 - **A snapshot.** Each row carries the date of its run. Tools change after that date.
 
+</details>
+
+<details><summary><b>How it is built</b></summary>
+
 ## How it is built
 
 Code computes every number on this page and on the [live demo](https://ferdinandozcc.github.io/overruled/), and CI fails if the table or the demo page is not what the code builds. `python tools/demo_page.py` rebuilds the page. Rules for a coding agent are in [CLAUDE.md](CLAUDE.md).
 
 A change to the reader that gets one of these cases wrong, where the reader on the main branch of Agents had it right, fails the build there. The test is [`test_a_worse_reader_is_refused_whatever_the_record_in_the_pull_request_says`](https://github.com/ferdinandozcc/Agents/blob/main/tests/test_public_cases.py). Each checker's row is also kept by the day it was recorded, in [RESULTS.md](RESULTS.md#by-date), and CI fails when a row changes with no dated line for it.
+
+</details>
 
 MIT licence. Demo with fictional data · Ferdinando ZCC

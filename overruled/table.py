@@ -191,8 +191,12 @@ def per_case() -> str:
 
 
 def block() -> str:
-    parts = [summary(), legend(), in_groups(), fresh(), in_scope(), notes(), not_run()]
-    return START + "\n" + "\n\n".join(p for p in parts if p) + "\n" + END
+    # What a visitor sees without a click is the counts, how to read them and why a wrong answer was passed. The rest
+    # of the block is folded under it and is all still there.
+    shown = [summary(), legend(), in_groups()]
+    folded = [fresh(), in_scope(), notes(), not_run()]
+    more = "<details><summary><b>More counts: old cases and new ones, cases outside a checker's aim, notes, and what was not run</b></summary>\n\n"
+    return START + "\n" + "\n\n".join(p for p in shown if p) + "\n\n" + more + "\n\n".join(p for p in folded if p) + "\n\n</details>\n" + END
 
 
 def results_page() -> str:
