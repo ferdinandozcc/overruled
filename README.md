@@ -59,7 +59,9 @@ Listed and not run:
 
 Checkers that read structured facts have a set of cases of their own, which is never added to this one. It is in [FACTS.md](FACTS.md), with where its cases come from and what that is worth.
 
-The first row is my own reader. On the cases it was changed for it does well, and on the ones it had not seen it does much worse. The second table has the counts. So few cases prove nothing. They are why the list is public.
+The first row is my own reader. On the cases it was changed for it does well, and on the ones it had not seen it does much worse. The counts are in the part called More counts, folded under the table above. So few cases prove nothing. They are why the list is public.
+
+What these counts cannot show is listed under Limits, folded in The detail below. In short, a few fixed cases, one person's labels, and no rate for any checker.
 
 ## Try it
 
@@ -116,7 +118,7 @@ The later cases come from two places where a wrong figure costs most.
 
 </details>
 
-<details><summary><b>Add a case</b></summary>
+<details><summary><b>How to add a case</b></summary>
 
 ## Add a case
 
@@ -124,7 +126,7 @@ Copy a file in `cases/`, change it, run `python -m pytest`. A case needs a sourc
 
 </details>
 
-<details><summary><b>Limits</b></summary>
+<details><summary><b>Limits of these cases and counts</b></summary>
 
 ## Limits
 
